@@ -40,3 +40,4 @@ extension/model/
 web/vendor/
 web/model/
 exported/
+third_party/
