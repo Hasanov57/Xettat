@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<title>Xəttat store assets</title>
+<style>
+  :root { --ink:#18201f; --muted:#6b7472; --line:#e2e6e5; --surface:#f3f5f4; --accent:#0f5f5c; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--ink); }
+  .frame { width:1280px; height:800px; background:var(--surface); padding:72px 88px; display:grid; grid-template-columns: 1fr 1.25fr; gap:64px; align-items:center; overflow:hidden; }
+  .frame.single { grid-template-columns: 1fr; align-content:center; justify-items:start; }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:600; font-size:20px; margin-bottom:28px; }
+  .brand img { width:32px; height:32px; border-radius:8px; }
+  h1 { font-size:46px; line-height:1.12; letter-spacing:-.015em; margin:0 0 18px; font-weight:700; }
+  .lead { font-size:21px; line-height:1.5; color:var(--muted); margin:0; max-width:30ch; }
+  kbd { font:600 17px/1 system-ui, sans-serif; padding:7px 10px; border:1px solid var(--line); border-bottom-width:2px; border-radius:7px; background:#fff; }
+  .keys { display:flex; gap:8px; margin-top:26px; align-items:center; color:var(--muted); font-size:17px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:16px; box-shadow: 0 1px 2px rgba(16,32,31,.04), 0 12px 32px rgba(16,32,31,.06); }
+  .composer { padding:22px 24px; }
+  .composer .label { font-size:14px; color:var(--muted); margin-bottom:10px; }
+  .composer .text { font-size:24px; line-height:1.5; }
+  .stack { display:grid; gap:18px; position:relative; }
+  .arrow { justify-self:center; color:var(--accent); font-size:28px; line-height:1; }
+  mark { background:none; color:var(--accent); font-weight:650; text-decoration: underline; text-decoration-thickness:3px; text-underline-offset:5px; }
+  .toast { position:absolute; right:-12px; bottom:-26px; background:var(--accent); color:#fff; font-size:16px; padding:11px 16px; border-radius:10px; box-shadow:0 8px 24px rgba(15,95,92,.25); }
+  .rows { display:grid; gap:14px; width:100%; }
+  .row { display:grid; grid-template-columns: 1fr auto 1fr; gap:18px; align-items:center; padding:20px 24px; }
+  .row .tag { font-size:13px; color:var(--muted); margin-bottom:6px; }
+  .row .t { font-size:21px; line-height:1.4; }
+  .popup-shot { width:540px; border-radius:16px; }
+  ul.points { list-style:none; padding:0; margin:28px 0 0; display:grid; gap:12px; font-size:19px; }
+  ul.points li::before { content:""; display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--accent); margin-right:12px; vertical-align:middle; }
+  .tile { width:440px; height:280px; background:var(--accent); color:#fff; padding:36px; display:flex; flex-direction:column; justify-content:space-between; }
+  .tile .brand { color:#fff; margin:0; font-size:26px; }
+  .tile .brand img { width:44px; height:44px; border-radius:10px; }
+  .tile .big { font-size:40px; font-weight:700; letter-spacing:-.01em; }
+  .tile .big span { opacity:.6; font-weight:500; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="module">
+import { diffSegments } from "../web/app-diff.js";
+const ex = await fetch("./examples.json").then((r) => r.json());
+const marked = (a, b) => diffSegments(a, b).map((s) => s.changed ? `<mark>${s.text}</mark>` : s.text).join("");
+const brand = `<div class="brand"><img src="../extension/icons/icon128.png" alt="">Xəttat</div>`;
+const shots = {
+  1: `<div class="frame"><div>${brand}<h1>İngilis klaviaturası ilə yazın, Xəttat düzəltsin.</h1>
+        <p class="lead">Hər saytda: mesajlarda, e-poçtda, sosial şəbəkələrdə.</p>
+        <div class="keys"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>Space</kbd><span>və ya sağ klik</span></div></div>
+      <div class="stack"><div class="card composer"><div class="label">Yazdığınız</div><div class="text">${ex.chat[0]}</div></div>
+        <div class="arrow">↓</div>
+        <div class="card composer"><div class="label">Xəttat</div><div class="text">${marked(ex.chat[0], ex.chat[1])}</div></div>
+        <div class="toast">Mətn düzəldildi ✓</div></div></div>`,
+  2: `<div class="frame"><div>${brand}<h1>Yapışdırın, bir kliklə düzəldin.</h1>
+        <p class="lead">Cümlənin mənasına baxır: səhər, yoxsa şəhər; uc, yoxsa üç.</p></div>
+      <div style="justify-self:center"><img class="popup-shot card" src="./popup-real.png" alt=""></div></div>`,
+  3: `<div class="frame single"><div style="width:100%">${brand}<h1>Necə yazırsınızsa, elə başa düşür.</h1>
+        <p class="lead" style="max-width:none;margin-bottom:34px">e, s, c ilə də, sh, ch ilə də, ə yerinə a ilə də.</p>
+        <div class="rows">${ex.rows.map(([a, b], i) => `<div class="card row"><div><div class="tag">${["e, s, c ilə", "sh, ch ilə", "ə yerinə a ilə"][i]}</div><div class="t">${a}</div></div>
+          <div class="arrow">→</div><div><div class="tag">Xəttat</div><div class="t">${marked(a, b)}</div></div></div>`).join("")}</div></div></div>`,
+  4: `<div class="frame"><div>${brand}<h1>Mətniniz kompüterinizdən çıxmır.</h1>
+        <ul class="points"><li>Model brauzerinizin içində işləyir</li><li>İnternet olmadan da işləyir</li><li>İngiliscə sözlərə, linklərə, @adlara toxunmur</li></ul></div>
+      <div class="stack"><div class="card composer"><div class="label">Yazdığınız</div><div class="text">${ex.eng[0]}</div></div>
+        <div class="arrow">↓</div>
+        <div class="card composer"><div class="label">Xəttat</div><div class="text">${marked(ex.eng[0], ex.eng[1])}</div></div></div></div>`,
+  tile: `<div class="tile"><div class="brand"><img src="../extension/icons/icon128.png" alt="">Xəttat</div>
+        <div class="big"><span>seher →</span> səhər</div></div>`,
+};
+document.getElementById("root").innerHTML = shots[new URLSearchParams(location.search).get("shot") ?? "1"];
+document.body.dataset.ready = "1";
+</script>
+</body>
+</html>
