@@ -5,11 +5,6 @@ chrome.runtime.onInstalled.addListener(() => {
   chrome.contextMenus.create({ id: MENU_ID, title: "Xəttat ilə düzəlt", contexts: ["editable", "selection"] });
 });
 
-async function getSettings() {
-  const { mode = "local", apiUrl = "http://localhost:8000" } = await chrome.storage.sync.get(["mode", "apiUrl"]);
-  return { mode, apiUrl: apiUrl.replace(/\/+$/, "") };
-}
-
 let creating = null;
 async function ensureOffscreen() {
   if (await chrome.offscreen.hasDocument()) return;
@@ -21,36 +16,17 @@ async function ensureOffscreen() {
   try { await creating; } finally { creating = null; }
 }
 
+// The model always runs locally (offscreen document, WebAssembly): text never leaves the computer.
 async function restore(text) {
-  const { mode, apiUrl } = await getSettings();
-  if (mode === "api") {
-    const r = await fetch(`${apiUrl}/restore`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ text, model: "accurate" }),
-    });
-    if (!r.ok) throw new Error(`Server xətası: ${r.status}`);
-    return (await r.json()).text;
-  }
   await ensureOffscreen();
   const res = await chrome.runtime.sendMessage({ target: "offscreen", type: "restore", text });
-  if (!res?.ok) throw new Error(res?.error ?? "Lokal model cavab vermədi");
+  if (!res?.ok) throw new Error(res?.error ?? "Düzəltmək alınmadı");
   return res.text;
 }
 
 async function status() {
-  const { mode, apiUrl } = await getSettings();
-  if (mode === "api") {
-    try {
-      const r = await fetch(`${apiUrl}/health`);
-      return { ok: r.ok, mode, detail: r.ok ? `Server: ${apiUrl}` : `Server cavab vermir (${r.status})` };
-    } catch {
-      return { ok: false, mode, detail: `Serverə qoşulmaq olmadı: ${apiUrl}` };
-    }
-  }
   await ensureOffscreen();
-  const res = await chrome.runtime.sendMessage({ target: "offscreen", type: "status" });
-  return { mode, ...(res ?? { ok: false, detail: "Lokal model cavab vermədi" }) };
+  return (await chrome.runtime.sendMessage({ target: "offscreen", type: "status" })) ?? { ok: false };
 }
 
 chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
@@ -62,6 +38,10 @@ chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
   if (msg?.type === "status") {
     status().then(sendResponse, (e) => sendResponse({ ok: false, detail: String(e.message ?? e) }));
     return true;
+  }
+  if (msg?.type === "open-shortcuts") {
+    chrome.tabs.create({ url: "chrome://extensions/shortcuts" });
+    return false;
   }
   return false;
 });

@@ -29,10 +29,6 @@ Bu əmrlərdən sonra `extension/model/` və `extension/vendor/` qovluqları yar
 3. **Load unpacked** basın və bu `extension` qovluğunu seçin.
 4. Xəttat ikonunu panelə bərkidin (🧩 → 📌).
 
-## Server rejimi
-
-Ayarlarda **Server** seçilərsə, mətn Docker API-yə göndərilir (daha böyük, daha dəqiq model).
-API-ni işə salmaq üçün kök qovluqdakı `README.md`-yə baxın.
 
 ## Məhdudiyyətlər
 

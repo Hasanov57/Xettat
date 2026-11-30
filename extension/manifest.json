@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Xəttat — Azərbaycan hərfləri",
   "short_name": "Xəttat",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "İngilis klaviaturası ilə yazılmış mətni düzgün Azərbaycan yazısına çevirir: seher → səhər. Model brauzerin içində işləyir.",
   "icons": {
     "16": "icons/icon16.png",
@@ -18,7 +18,6 @@
       "32": "icons/icon32.png"
     }
   },
-  "options_page": "options.html",
   "background": {
     "service_worker": "background.js",
     "type": "module"
@@ -29,10 +28,6 @@
     "offscreen",
     "activeTab",
     "scripting"
-  ],
-  "optional_host_permissions": [
-    "http://*/*",
-    "https://*/*"
   ],
   "commands": {
     "restore-text": {

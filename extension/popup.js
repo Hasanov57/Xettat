@@ -1,45 +1,60 @@
 const $ = (id) => document.getElementById(id);
+const text = $("text"), fix = $("fix"), copy = $("copy"), note = $("note");
 
-async function refreshStatus() {
-  const s = await chrome.runtime.sendMessage({ type: "status" }).catch((e) => ({ ok: false, detail: String(e) }));
-  $("dot").className = "dot " + (s?.ok ? "ok" : "err");
-  $("status").textContent = s?.detail ?? "Naməlum vəziyyət";
+function showNote(msg, isError = false) {
+  note.textContent = msg;
+  note.classList.toggle("error", isError);
+  note.hidden = !msg;
 }
 
-$("fix").addEventListener("click", async () => {
-  const text = $("text").value;
-  if (!text.trim()) return;
-  $("fix").disabled = true;
-  $("fix").textContent = "Düzəldilir…";
-  const res = await chrome.runtime.sendMessage({ type: "restore", text });
-  $("fix").disabled = false;
-  $("fix").textContent = "Düzəlt";
-  if (res?.ok) $("text").value = res.text;
-  else { $("dot").className = "dot err"; $("status").textContent = res?.error ?? "Xəta"; }
-});
+function sync() {
+  const has = text.value.trim().length > 0;
+  fix.disabled = !has;
+  copy.disabled = !has;
+}
 
-$("copy").addEventListener("click", async () => {
-  await navigator.clipboard.writeText($("text").value);
-  $("copy").textContent = "Kopyalandı ✓";
-  setTimeout(() => ($("copy").textContent = "Kopyala"), 1500);
-});
-
-$("text").addEventListener("keydown", (e) => {
-  if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) $("fix").click();
-});
-
-async function takePending() {
-  const { pendingText, pendingNote } = await chrome.storage.session.get(["pendingText", "pendingNote"]);
-  if (pendingText === undefined && !pendingNote) return;
-  await chrome.storage.session.remove(["pendingText", "pendingNote"]);
-  await chrome.action.setBadgeText({ text: "" });
-  if (pendingNote) $("note").textContent = pendingNote;
-  $("note").hidden = !pendingNote;
-  if (pendingText) {
-    $("text").value = pendingText;
-    $("fix").click();
+async function run() {
+  if (!text.value.trim()) return;
+  fix.disabled = true;
+  const res = await chrome.runtime.sendMessage({ type: "restore", text: text.value })
+    .catch((e) => ({ ok: false, error: String(e) }));
+  fix.disabled = false;
+  if (res?.ok) {
+    text.value = res.text;
+    showNote("");
+    fix.textContent = "Düzəldildi";
+    setTimeout(() => (fix.textContent = "Düzəlt"), 1200);
+  } else {
+    showNote(res?.error ?? "Düzəltmək alınmadı", true);
   }
 }
 
-refreshStatus();
-takePending();
+fix.addEventListener("click", run);
+text.addEventListener("input", sync);
+text.addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) run();
+});
+copy.addEventListener("click", async () => {
+  await navigator.clipboard.writeText(text.value);
+  copy.textContent = "Kopyalandı";
+  setTimeout(() => (copy.textContent = "Kopyala"), 1200);
+});
+$("shortcuts").addEventListener("click", () => chrome.runtime.sendMessage({ type: "open-shortcuts" }));
+
+// Only surface the model state when something is wrong (e.g. files missing).
+chrome.runtime.sendMessage({ type: "status" }).then((s) => {
+  if (!s?.ok) showNote(s?.detail ?? "Xəttat hazır deyil", true);
+}).catch(() => {});
+
+// Text handed over by the page shortcut when it could not edit the page itself.
+chrome.storage.session.get(["pendingText", "pendingNote"]).then(async ({ pendingText, pendingNote }) => {
+  if (pendingText === undefined && !pendingNote) return;
+  await chrome.storage.session.remove(["pendingText", "pendingNote"]);
+  await chrome.action.setBadgeText({ text: "" });
+  if (pendingNote) showNote(pendingNote);
+  if (pendingText) {
+    text.value = pendingText;
+    sync();
+    run();
+  }
+});
