@@ -70,6 +70,9 @@ Rationale: corrupting correctly typed text is the anti-goal and most users write
   `ber-bər` ×1) → weakness on rare/folk vocabulary (candidate fix: add aze-books literature corpus).
   User-typed `berildir` (i for ə) is a spelling error → out of scope by design.
 
+- English guard (2026-11-30): 20k Google list → 19 271 candidate words, 1 248 clash with a diacritic Azerbaijani
+  word (e.g. gel=gəl, son=sön), 18 023 protected. `curve` (user report: → cürvə) now untouched; `gel bura` → `gəl bura`.
+
 ## Deployment (Track 3)
 
 | Model | ONNX fp32 | ONNX int8 | int8 decision agreement | Used in extension |
