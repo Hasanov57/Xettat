@@ -37,6 +37,21 @@ Findings:
 - Real-use example fixed by mix data: `xatirlasan` → v1 `xatırlaşan` (wrong, a real word), mix `xatırlasan` ✓;
   `necesen` → v1 `neçəsən`, mix `necəsən` ✓. `agacin ucunda uc alma` → `ağacın ucunda üç alma` (both ✓).
 
+## External comparison (2026-11-30)
+
+`aztext` (HF `kamaalg/aztext`, `deasciify`; pure-Python, lexicon/heuristic) on the same sets and metric code
+(scripts/run_external.py), word acc / sentence acc:
+
+| System | wiki val | std | digraph | a | mixed | english |
+|---|---|---|---|---|---|---|
+| identity | 31.99 / 0.0 | – | – | – | – | – |
+| aztext | 41.85 / 0.59 | 41.86 / 0.58 | 40.42 / 0.54 | 34.16 / 0.30 | 41.32 / 1.10 | 48.01 / 0.58 |
+| Xəttat bilstm_v2 | 98.54 / 87.4 | 98.54 / 87.4 | 98.83 / 89.7 | 97.92 / 82.6 | 98.39 / 86.0 | 98.69 / 87.4 |
+
+Example: `sabah seher seherin merkezinde gorusek` → aztext `sabah səhər seherin merkezinde gorusek`.
+Fairness note for the report: aztext is a lightweight general utility, diacritic restoration is not its main
+goal; it is the only open Azerbaijani alternative we found (also: ADA thesis on seq2seq spelling correction, 2023).
+
 ## Writing-style robustness (data/variants/val_*.tsv, 5 000 sentences each)
 
 | Model | std | digraph (sh/ch/gh) | a (ə→a) | mixed | english (word / en-corruption) |
