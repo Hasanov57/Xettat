@@ -37,6 +37,24 @@ Findings:
 - Real-use example fixed by mix data: `xatirlasan` → v1 `xatırlaşan` (wrong, a real word), mix `xatırlasan` ✓;
   `necesen` → v1 `neçəsən`, mix `necəsən` ✓. `agacin ucunda uc alma` → `ağacın ucunda üç alma` (both ✓).
 
+## Real-user test set (2026-11-30)
+
+`data/real_test/real_user_samir.tsv`: 66 sentences / 837 words, verbatim messages typed by a team member
+(Samir) in this project's chat — natural English-keyboard Azerbaijani (colloquial forms, merged words, English
+words, typos). Gold written by hand without the model; then adjudicated by fixed rules after a first look
+(standard orthography `kompüter`; Azerbaijani suffix after English stems `-ye`→`-yə`) — 8 rows; author review pending.
+Dialect/colloquial forms and typos kept as typed (only letters restored). Never used for tuning.
+
+| Model | word acc | sentence acc | char acc | English corruption |
+|---|---|---|---|---|
+| identity | 34.38 | 0.0 | 57.77 | – |
+| bilstm_mix (v1, int8) | 97.53 | 78.8 | 98.78 | 20% (small n) |
+| **bilstm_v2 (int8, a_bias −1.5, guard)** | **98.57** | **84.8** | **99.37** | 0% |
+
+Synthetic val (98.5) ≈ real (98.6) → synthetic evaluation is representative.
+Remaining v2 errors: `yeni/yəni` ×4 (both real words; colloquial "yəni" under-predicted), English stem + Az suffix
+(`teammatelere`→`teammatələrə`, `publicdi`→`publicdı`), acronym `gpu`→`gpü`, rare `kas`→kaş, `bes`→bəs, `bufere`, `olmazkı`.
+
 ## External comparison (2026-11-30)
 
 `aztext` (HF `kamaalg/aztext`, `deasciify`; pure-Python, lexicon/heuristic) on the same sets and metric code
