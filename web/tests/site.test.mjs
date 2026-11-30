@@ -30,3 +30,19 @@ test("diff marks only changed characters", async () => {
   }, []));
   assert.deepEqual(diffSegments("", ""), []);
 });
+
+test("page is minimal: no long explainer sections, no example chips, no web fonts", () => {
+  assert.doesNotMatch(html, /data-example/);
+  assert.doesNotMatch(html, /Necə işləyir/);
+  assert.doesNotMatch(html, /fonts\.googleapis/);
+  assert.doesNotMatch(html, /Vikipediya/);
+  const sections = html.match(/<section\b/g) ?? [];
+  assert.ok(sections.length <= 2, `at most 2 sections, got ${sections.length}`);
+});
+
+test("diff handles sh->ş style deletions (output shorter than input)", async () => {
+  const { diffSegments } = await import("../app-diff.js");
+  const segs = diffSegments("sheher chay", "şəhər çay");
+  assert.equal(segs.map((s) => s.text).join(""), "şəhər çay");
+  assert.equal(segs.filter((s) => s.changed).reduce((n, s) => n + Array.from(s.text).length, 0), 4); // ş ə ə ç
+});
