@@ -18,3 +18,14 @@ export function diffSegments(input, output) {
   }
   return segs;
 }
+
+// Link to a pre-filled GitHub issue so a visitor can report a wrong restoration in one click.
+// The visitor sees and edits the text on GitHub before anything is posted. Texts are trimmed to keep the URL short.
+export function feedbackUrl(input, output, max = 600) {
+  const cut = (s) => (s.length > max ? s.slice(0, max) + "…" : s);
+  const body = `**Yazdığım mətn:**\n\n${cut(input)}\n\n**Xəttat-ın nəticəsi:**\n\n${cut(output)}\n\n**Düzgün variant:**\n\n`;
+  const u = new URL("https://github.com/Hasanov57/Xettat/issues/new");
+  u.searchParams.set("title", "Səhv düzəliş");
+  u.searchParams.set("body", body);
+  return u.href;
+}

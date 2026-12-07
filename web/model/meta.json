@@ -1,0 +1,19 @@
+{
+  "model_type": "bilstm",
+  "scheme": "v2",
+  "num_classes": 3,
+  "a_bias": -1.5,
+  "max_len": 512,
+  "threshold": 0.5,
+  "batch_size": 1,
+  "default_file": "model.int8.onnx",
+  "int8_decision_agreement": 0.9995029326970872,
+  "params": 3961859,
+  "files_mb": {
+    "model.int8.onnx": 4.01,
+    "model.onnx": 15.85
+  },
+  "source_ckpt": "/data/teams/team14/checkpoints/bilstm_v2/best.pt",
+  "step": 96000,
+  "a_bias_note": "tuned 2026-11-28 on val variant sets (2000 sent./style): halves a->ə false conversions in std text (0.10%->0.05%) for -0.16 pt on a-style"
+}

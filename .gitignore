@@ -34,12 +34,13 @@ __pycache__/
 .pipeline_queue.tmp
 
 # browser bundles (rebuilt by scripts/fetch_ort.py + scripts/pack_extension.py)
-vendor/
+/vendor/
 extension/vendor/
 extension/model/
-web/vendor/
-web/model/
 exported/
 third_party/
 dist/
-web/download/
+
+# the website ships its own copy of the int8 model + runtime (served by Vercel)
+!web/model/model.int8.onnx
+web/model/model.onnx

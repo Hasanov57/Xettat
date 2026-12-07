@@ -55,3 +55,32 @@ test("download button links to the packaged zip and install steps are listed", (
   assert.ok(steps, "numbered install steps");
   assert.ok((steps[1].match(/<li>/g) ?? []).length >= 4);
 });
+
+test("deploy: model, runtime and download zip are tracked by git (Vercel builds from the repo)", async () => {
+  const { execSync } = await import("node:child_process");
+  const tracked = execSync("git ls-files model vendor download", { cwd: WEB, encoding: "utf8" }).split("\n");
+  for (const f of ["model/meta.json", "model/vocab.json", "model/model.int8.onnx", "vendor/ort.wasm.min.mjs",
+    "vendor/ort-wasm-simd-threaded.mjs", "vendor/ort-wasm-simd-threaded.wasm", "download/xettat-chrome.zip"]) {
+    assert.ok(tracked.includes(f), `${f} not tracked`);
+  }
+  assert.ok(!tracked.includes("model/model.onnx"), "fp32 model stays out of the site (int8 is the default)");
+});
+
+test("deploy: vercel.json sets a strict CSP that still allows wasm, and caches heavy assets", () => {
+  const cfg = JSON.parse(readFileSync(join(WEB, "vercel.json"), "utf8"));
+  const all = cfg.headers.find((h) => h.source === "/(.*)").headers;
+  const csp = all.find((h) => h.key === "Content-Security-Policy").value;
+  assert.match(csp, /default-src 'self'/);
+  assert.match(csp, /script-src 'self' 'wasm-unsafe-eval'/);
+  assert.match(csp, /frame-ancestors 'none'/);
+  const heavy = cfg.headers.find((h) => /model|vendor/.test(h.source));
+  assert.match(heavy.headers.find((h) => h.key === "Cache-Control").value, /max-age=\d{5,}/);
+});
+
+test("feedback link pre-fills a GitHub issue with the input and the result, trimmed", async () => {
+  const { feedbackUrl } = await import("../app-diff.js");
+  const u = new URL(feedbackUrl("seher", "səhər"));
+  assert.equal(u.origin + u.pathname, "https://github.com/Hasanov57/Xettat/issues/new");
+  assert.match(u.searchParams.get("body"), /seher[\s\S]*səhər/);
+  assert.ok(feedbackUrl("a".repeat(5000), "b".repeat(5000)).length < 4000);
+});

@@ -1,12 +1,23 @@
 # Xəttat website
 
-Static site (no build step): `index.html`, `style.css`, `app.js`, shared core in `shared/`.
+Static site, no build step: `index.html`, `style.css`, `app.js`, shared core in `shared/`.
+The int8 model (`model/`), onnxruntime-web (`vendor/`) and the extension zip (`download/`) are committed,
+so the folder is deployable as it is.
 
-Local preview (after `python scripts/pack_extension.py --model exported/<run>` so that `model/` and `vendor/` exist):
+## Deploy (Vercel)
+
+Import the GitHub repo in Vercel, set **Root Directory** to `web`, Framework Preset **Other**, leave the build
+command empty, deploy. `vercel.json` sets the security headers (CSP with `'wasm-unsafe-eval'` only) and caching.
+
+## Updating after a new model or extension version
+
+```bash
+python scripts/pack_extension.py --model exported/<run>        # refreshes extension/ and web/ model + vendor
+python scripts/build_store_package.py --site web               # refreshes web/download/xettat-chrome.zip
+```
+
+## Local preview
 
 ```bash
 cd web && python -m http.server 8000   # open http://localhost:8000
 ```
-
-Publishing: GitHub → Settings → Pages → deploy from branch, folder `/web` is not selectable, so use the
-`.github/workflows/pages.yml` workflow (added when the final model is ready) or copy `web/` to a `gh-pages` branch.
