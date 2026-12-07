@@ -8,7 +8,7 @@ const html = readFileSync(join(WEB, "index.html"), "utf8");
 
 test("local assets referenced by index.html exist", () => {
   for (const [, ref] of html.matchAll(/(?:src|href)="([^"#:]+)"/g)) {
-    if (ref.startsWith("model/") || ref.startsWith("vendor/")) continue; // built by pack_extension.py
+    if (ref.startsWith("model/") || ref.startsWith("vendor/") || ref.startsWith("download/")) continue; // build outputs
     assert.ok(existsSync(join(WEB, ref)), ref);
   }
 });
@@ -45,4 +45,13 @@ test("diff handles sh->ş style deletions (output shorter than input)", async ()
   const segs = diffSegments("sheher chay", "şəhər çay");
   assert.equal(segs.map((s) => s.text).join(""), "şəhər çay");
   assert.equal(segs.filter((s) => s.changed).reduce((n, s) => n + Array.from(s.text).length, 0), 4); // ş ə ə ç
+});
+
+test("download button links to the packaged zip and install steps are listed", () => {
+  assert.match(html, /href="download\/xettat-chrome\.zip"[^>]*download/);
+  assert.match(html, /chrome:\/\/extensions/);
+  assert.match(html, /Load unpacked/);
+  const steps = html.match(/<ol class="steps">([\s\S]*?)<\/ol>/);
+  assert.ok(steps, "numbered install steps");
+  assert.ok((steps[1].match(/<li>/g) ?? []).length >= 4);
 });

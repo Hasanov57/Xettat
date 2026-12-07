@@ -1,6 +1,7 @@
 """Build the Chrome Web Store upload zip from extension/ (runtime files only).
 
-    python scripts/build_store_package.py            # -> dist/xettat-chrome-<version>.zip
+    python scripts/build_store_package.py              # -> dist/xettat-chrome-<version>.zip
+    python scripts/build_store_package.py --site web   # also -> web/download/xettat-chrome.zip (site download)
 
 Includes exactly what the extension loads at runtime: manifest, scripts, popup, icons, shared JS + English
 guard, the model file named in model/meta.json (+ vocab, meta) and onnxruntime-web. Dev notes, stale files and
@@ -11,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import shutil
 import sys
 import zipfile
 from pathlib import Path
@@ -25,6 +27,7 @@ def main(argv=None) -> Path:
     ap = argparse.ArgumentParser()
     ap.add_argument("--extension", default=str(ROOT / "extension"))
     ap.add_argument("--out", default=str(ROOT / "dist"))
+    ap.add_argument("--site", help="website folder: also copy the zip to <site>/download/xettat-chrome.zip")
     args = ap.parse_args(argv)
     ext = Path(args.extension)
 
@@ -45,6 +48,11 @@ def main(argv=None) -> Path:
             z.write(ext / f, f)
     size = zpath.stat().st_size / 1e6
     print(f"{zpath}  ({len(files)} files, {size:.1f} MB)")
+    if args.site:
+        dl = Path(args.site) / "download"
+        dl.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(zpath, dl / "xettat-chrome.zip")
+        print(f"{dl / 'xettat-chrome.zip'}  (website download)")
     return zpath
 
 

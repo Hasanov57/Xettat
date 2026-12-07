@@ -54,3 +54,13 @@ def test_real_manifest_store_limits():
     assert len(m["description"]) <= 132
     assert m["version"] == "1.0.0"
     assert "minimum_chrome_version" in m
+
+
+def test_site_copy_has_stable_name(tmp_path):
+    ext = _fake_ext(tmp_path)
+    site = tmp_path / "web"
+    subprocess.run([sys.executable, str(ROOT / "scripts" / "build_store_package.py"), "--extension", str(ext),
+                    "--out", str(tmp_path / "dist"), "--site", str(site)], check=True)
+    z = site / "download" / "xettat-chrome.zip"  # the website links to this fixed name
+    assert z.is_file()
+    assert "manifest.json" in zipfile.ZipFile(z).namelist()
