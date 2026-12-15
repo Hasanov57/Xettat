@@ -192,3 +192,54 @@ eval job (PyTorch, server CPU): 29.9 ms/sentence. Result file: `runs/bilstm_v2/f
 Docker image built and smoke-tested on every change by GitHub Actions (`docker-api` workflow: build, /health,
 /restore exact-output checks, batch, 413 limit, 100-request latency, API unit tests inside the image). Lint + all
 Python and JavaScript tests run on every push (`tests` workflow).
+
+## 2026-12-16 — FINAL held-out test evaluation (job 167, run once; `slurm/final_test.sbatch`)
+
+55 evaluations, 0 failed. PyTorch checkpoints with their training-time inference config (`a_bias` 0). Word / sentence
+accuracy in %. CPU = ms/sentence, PyTorch, 1 thread, server CPU.
+
+**Wikipedia test (36,890 sentences)**
+
+| Model | Word | Ambig. word | Char | Sentence | WER | Corruption | CPU ms | Params |
+|---|---|---|---|---|---|---|---|---|
+| Word frequency | 96.05 | 97.89 | 98.02 | 67.42 | 3.58 | 0 | – | – |
+| Bigram | 96.66 | 98.80 | 98.25 | 71.85 | 3.03 | 0 | – | – |
+| bilstm_v2 (final, all styles) | 98.50 | 98.92 | 99.37 | 87.15 | 1.37 | 0 | 43.7 | 4.0M |
+| transformer_v1 | 98.63 | 99.00 | 99.42 | 87.90 | 1.25 | 0 | 21.3 | 4.9M |
+| bilstm_mix | 98.66 | 99.00 | 99.44 | 88.34 | 1.22 | 0 | 44.2 | 4.0M |
+| byt5_v1 | 98.68 | 99.04 | 99.44 | 88.43 | 1.21 | 0 | 683.1 | 217.7M |
+| **bilstm_v1** | **98.75** | **99.08** | **99.48** | **88.95** | **1.14** | 0 | 44.0 | 4.0M |
+
+**Other domains and real messages (word / sentence)**
+
+| Model | Web (HPLT) test | Subtitles test | Real messages (66) | English words broken (real) |
+|---|---|---|---|---|
+| bilstm_v1 | 98.69 / 88.62 | 98.45 / 93.31 | 97.01 / 75.76 | 20.0% |
+| transformer_v1 | 98.57 / 87.65 | 98.21 / 92.29 | 96.61 / 66.67 | 20.0% |
+| byt5_v1 | 98.71 / 89.03 | 98.36 / 93.01 | 97.27 / 72.73 | 20.0% |
+| bilstm_mix | **98.95 / 91.09** | **99.05 / 95.96** | 97.79 / 78.79 | 20.0% |
+| **bilstm_v2** | 98.81 / 89.93 | 99.01 / 95.60 | **98.31 / 83.33** | **0.0%** |
+
+**Writing-style test sets (5,000 Wikipedia test sentences each; word / sentence)**
+
+| Model | standard | sh/ch/gh | a for ə | mixed | English inserted (word / sent / English broken) | w for ş |
+|---|---|---|---|---|---|---|
+| bilstm_v1 | 98.80 / 89.26 | 81.66 / 20.90 | 58.53 / 5.48 | 78.51 / 17.82 | 98.26 / 82.02 / 5.71% | 98.86 / 89.76 |
+| transformer_v1 | 98.66 / 88.18 | 81.59 / 20.78 | 58.46 / 5.50 | 78.46 / 17.72 | 98.17 / 81.22 / 5.51% | 98.75 / 88.98 |
+| byt5_v1 | 98.73 / 88.52 | 81.64 / 20.66 | 58.50 / 5.44 | 78.51 / 17.66 | 98.20 / 81.00 / 5.66% | 98.79 / 89.14 |
+| bilstm_mix | 98.69 / 88.50 | 81.60 / 20.66 | 58.45 / 5.28 | 78.46 / 17.66 | 98.20 / 81.56 / 5.18% | 98.79 / 89.32 |
+| **bilstm_v2** | 98.58 / 87.62 | **98.50 / 86.32** | **97.53 / 79.26** | **98.19 / 84.16** | **98.69 / 87.24 / 0.00%** | 98.69 / 88.62 |
+
+Reading:
+- On clean standard Wikipedia text the four neural models are within 0.25 points of word accuracy; the plain BiLSTM
+  trained on Wikipedia only is best (98.75 / 88.95), ahead of the 55× larger ByT5 encoder. All beat the bigram baseline
+  by about 2 points of words and 17 points of whole sentences.
+- The final model (`bilstm_v2`) gives up 0.25 points on clean Wikipedia text for robustness: on the other writing styles it
+  keeps 97.5–98.5% of words where every other model falls to 58–82%, it breaks no inserted English words (others 5.2–5.7%),
+  and it is the best model on real user messages (98.31 / 83.33).
+- The `w for ş` column is nearly equal for all models because the w → ş rule runs before every model at inference; it
+  measures the rule, not the network.
+- Mixed-domain training (`bilstm_mix`) is best on web and subtitle text.
+
+Shipped configuration (int8 ONNX, a_bias −1.5 chosen on validation) on the real-message set, local check:
+98.44 / 84.85, English broken 0%. Full test run of the shipped configuration: `slurm/final_test_shipped.sbatch`.

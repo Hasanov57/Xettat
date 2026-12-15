@@ -35,18 +35,19 @@ Deterministic layers around the model: `w → ş` before it; protected spans and
 Full design: [`docs/superpowers/specs/2026-11-25-xettat-design.md`](docs/superpowers/specs/2026-11-25-xettat-design.md),
 all numbers with dates and commands: [`docs/RESULTS_LOG.md`](docs/RESULTS_LOG.md).
 
-## Results (validation; final test-set numbers go to `report/tables/results.md`)
+## Results (held-out test sets, evaluated once)
 
-| Model | Word acc. (Wikipedia) | Word acc. (web) | Word acc. (subtitles) | CPU ms/sentence |
-|---|---|---|---|---|
-| Word-frequency baseline | 95.75 | – | – | – |
-| Bigram baseline | 96.48 | 96.80 | 91.67 | – |
-| ByT5-small encoder (218M) | 98.72 | – | – | 646 |
-| Transformer (4.9M) | 98.67 | – | – | 21 |
-| BiLSTM, final (`bilstm_v2`, 3.96M) | 98.54 | 98.89 | – | 4.6 (ONNX int8) |
+| Model | Word / sentence acc., Wikipedia | Web (HPLT) | Subtitles | Real messages | Other writing styles* | CPU ms/sent. |
+|---|---|---|---|---|---|---|
+| Word-frequency baseline | 96.05 / 67.4 | – | – | – | – | – |
+| Bigram baseline | 96.66 / 71.9 | – | – | – | – | – |
+| ByT5-small encoder (218M) | 98.68 / 88.4 | 98.71 | 98.36 | 97.27 | 58.5–81.6 | 683 |
+| Char Transformer (4.9M) | 98.63 / 87.9 | 98.57 | 98.21 | 96.61 | 58.5–81.6 | 21 |
+| Char BiLSTM, Wikipedia only (3.96M) | **98.75 / 89.0** | 98.69 | 98.45 | 97.01 | 58.5–81.7 | 44 |
+| **Char BiLSTM, final (`bilstm_v2`)** | 98.50 / 87.2 | 98.81 | 99.01 | **98.31** | **97.5–98.5** | 44 (PyTorch), 5.4 (ONNX int8) |
 
-Writing styles (`bilstm_v2`, word accuracy): standard 98.54, sh/ch/gh 98.83, a for ə 97.92, mixed 98.39,
-w for ş 98.70; English words corrupted: 0.03%. Real user messages (66 sentences): 98.57.
+\* word accuracy on the sh/ch/gh, a-for-ə and mixed test sets. The final model also breaks 0% of inserted English
+words (others 5.2–5.7%). All test numbers, per domain and style: [`docs/RESULTS_LOG.md`](docs/RESULTS_LOG.md).
 
 ## Repository
 
