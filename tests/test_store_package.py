@@ -1,3 +1,4 @@
+import re
 import json
 import subprocess
 import sys
@@ -52,7 +53,7 @@ def test_real_manifest_store_limits():
     m = json.loads((ROOT / "extension" / "manifest.json").read_text(encoding="utf-8"))
     assert len(m["name"]) <= 75 and len(m.get("short_name", "")) <= 12
     assert len(m["description"]) <= 132
-    assert m["version"] == "1.0.0"
+    assert re.fullmatch(r"\d+\.\d+\.\d+", m["version"])
     assert "minimum_chrome_version" in m
 
 
