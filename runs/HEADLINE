@@ -1,0 +1,6 @@
+# Models whose test-set numbers are reported (checkpoint: $XETTAT_CKPT_ROOT/<run>/best.pt)
+bilstm_v2
+bilstm_mix
+bilstm_v1
+transformer_v1
+byt5_v1
