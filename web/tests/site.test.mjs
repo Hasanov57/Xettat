@@ -111,3 +111,15 @@ test("transitions pair every input letter with what it becomes (h of sh/ch/gh be
   assert.deepEqual(transitions("seher", "səhər"), [["s", "s"], ["e", "ə"], ["h", "h"], ["e", "ə"], ["r", "r"]]);
   assert.deepEqual(transitions("shirin", "şirin"), [["s", "ş"], ["h", ""], ["i", "i"], ["r", "r"], ["i", "i"], ["n", "n"]]);
 });
+
+test("no store disclaimer, no course/team line; theme toggle in the header", () => {
+  assert.doesNotMatch(html, /Chrome Web Store/);
+  assert.doesNotMatch(html, /Komanda 14|DLE-AI/);
+  const header = html.slice(html.indexOf("<header"), html.indexOf("</header>"));
+  assert.match(header, /id="theme-toggle"/);
+  assert.match(html, /<script src="theme\.js"><\/script>/, "theme is set before first paint (external script: CSP has no 'unsafe-inline')");
+});
+
+test("no inline style attributes (blocked by the CSP's style-src 'self')", () => {
+  assert.doesNotMatch(html, /\sstyle="/);
+});

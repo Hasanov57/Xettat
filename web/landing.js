@@ -28,8 +28,16 @@ function charSpans(el, text) {
   return [...el.querySelectorAll(".ch")];
 }
 
+// Moves the lens ring over a character span (lens is positioned inside the span's nearest positioned box).
+function aim(lens, span) {
+  if (!lens) return;
+  const box = lens.offsetParent.getBoundingClientRect(), r = span.getBoundingClientRect();
+  lens.style.transform = `translate(${r.left - box.left + r.width / 2 - 19}px, ${r.top - box.top + r.height / 2 - 19}px)`;
+  lens.classList.add("on");
+}
+
 // Rolls each changed letter of el (already showing `from`) into `to`; returns how many letters changed.
-async function restore(el, from, to, stagger = 38) {
+async function restore(el, from, to, stagger = 38, lens = null) {
   const spans = el.querySelector(".ch") ? [...el.querySelectorAll(".ch")] : charSpans(el, from);
   const pairs = transitions(from, to);
   let n = 0;
@@ -37,6 +45,7 @@ async function restore(el, from, to, stagger = 38) {
     const [a, b] = pairs[i];
     if (a === b) continue;
     n++;
+    if (lens && !reduced) { aim(lens, spans[i]); await sleep(110); }
     if (b === "") {
       const gone = spans[i];
       gone.addEventListener("animationend", () => gone.remove(), { once: true });
@@ -52,6 +61,7 @@ async function restore(el, from, to, stagger = 38) {
 async function hero() {
   const el = document.getElementById("hero-text");
   const badge = document.getElementById("hero-badge");
+  const lens = document.getElementById("hero-lens");
   const keys = document.querySelector(".kbd-row");
   if (!el) return;
   const say = (n) => { badge.textContent = `${n} hərf düzəldildi`; badge.hidden = false; };
@@ -68,8 +78,10 @@ async function hero() {
     keys.classList.add("pressed");
     await sleep(260);
     keys.classList.remove("pressed");
-    say(await restore(el, from, to));
-    await sleep(3200);
+    say(await restore(el, from, to, 30, lens));
+    await sleep(350);
+    lens.classList.remove("on");
+    await sleep(2900);
   }
 }
 
@@ -94,6 +106,60 @@ function nav() {
   onScroll();
 }
 
+function themeToggle() {
+  document.getElementById("theme-toggle")?.addEventListener("click", () => {
+    const t = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = t;
+    try { localStorage.setItem("xettat-theme", t); } catch {}
+  });
+}
+
+// Duplicates the word strip so the CSS loop (translateX -50%) is seamless.
+function marquee() {
+  const track = document.querySelector(".marquee-track");
+  if (!track) return;
+  for (const li of [...track.children]) {
+    const copy = li.cloneNode(true);
+    copy.setAttribute("aria-hidden", "true");
+    track.append(copy);
+  }
+}
+
+// Composer tilts and the floating letters drift with the pointer (desktop only).
+function parallax() {
+  const hero = document.getElementById("hero");
+  const composer = document.querySelector(".composer");
+  const floaters = document.querySelector(".floaters");
+  if (reduced || !hero || !matchMedia("(pointer: fine)").matches) return;
+  hero.addEventListener("pointermove", (e) => {
+    const r = hero.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width * 2 - 1, y = (e.clientY - r.top) / r.height * 2 - 1;
+    composer.style.setProperty("--ry", `${x * 5}deg`);
+    composer.style.setProperty("--rx", `${-y * 4}deg`);
+    floaters.style.setProperty("--mx", x.toFixed(3));
+    floaters.style.setProperty("--my", y.toFixed(3));
+  });
+  hero.addEventListener("pointerleave", () => {
+    for (const k of ["--rx", "--ry"]) composer.style.removeProperty(k);
+    for (const k of ["--mx", "--my"]) floaters.style.removeProperty(k);
+  });
+}
+
+// Section content rises in once when it enters the viewport. Classes are added here, so without JS
+// (or with reduced motion) everything is simply visible.
+function reveal() {
+  if (reduced || !("IntersectionObserver" in window)) return;
+  const items = document.querySelectorAll(".section h2, .section-lead, .scenes, .demo, .hint, .features, .stats, .install-grid > *");
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+  }, { threshold: 0.15 });
+  items.forEach((el) => { el.classList.add("reveal"); io.observe(el); });
+}
+
+themeToggle();
 nav();
+marquee();
+parallax();
+reveal();
 hero();
 scenes();
