@@ -266,3 +266,24 @@ Reading: int8 + a_bias −1.5 matches the fp32 PyTorch model everywhere (±0.01�
 (−0.16 pt), the expected price of the conservative a-bias chosen on validation (same −0.16 pt as on validation).
 Real messages: +0.13 pt word, +1.5 pt sentence. Corruption of correctly typed letters: 0 on every set.
 Python ONNX runtime is ~6× faster than PyTorch on the same CPU (6.9 vs 43.7 ms/sentence).
+
+## Seed replicates (validation only; `configs/*_s43.yaml`, `*_s44.yaml`, identical except `seed`)
+
+Best train-time validation word accuracy (each run's own validation set), and bilstm_v2 on the 5,000-sentence
+validation style sets. Mean ± sample SD over seeds 42/43/44.
+
+| Run | seed 42 | seed 43 | seed 44 | mean ± SD |
+|---|---|---|---|---|
+| bilstm_mix (mixed-domain val) | 98.89 | 98.93 | 98.83 | 98.88 ± 0.05 |
+| bilstm_v2 (mixed-style val) | 98.78 | 98.57 | 98.55 | 98.63 ± 0.13 |
+| bilstm_v2, style std | 98.54 | 98.56 | 98.56 | 98.55 ± 0.01 |
+| bilstm_v2, style sh/ch/gh | 98.83 | 98.48 | 98.46 | 98.59 ± 0.21 |
+| bilstm_v2, style a for ə | 97.92 | 97.45 | 97.47 | 97.61 ± 0.26 |
+| bilstm_v2, style mixed | 98.39 | 98.18 | 98.12 | 98.23 ± 0.14 |
+| bilstm_v2, style English | 98.69 | 98.69 | 98.69 | 98.69 ± 0.00 |
+
+Reading: on standard text the result does not depend on the seed (±0.01); on the harder digraph and a styles seed
+variation is ~0.2–0.3 pt, and the shipped seed-42 run is the best of three there, so its style numbers are slightly
+optimistic relative to the seed mean (the v1→v2 gains of +17 / +39 pt are far larger). Differences of 0.05–0.25 pt
+between model families on clean text are of the same order as seed variation (single seed each): report them as ties.
+Figures: `python scripts/make_figures.py` → `report/figures/fig_training.pdf`, `fig_styles.pdf`.
