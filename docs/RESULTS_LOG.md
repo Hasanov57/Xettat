@@ -243,3 +243,26 @@ Reading:
 
 Shipped configuration (int8 ONNX, a_bias −1.5 chosen on validation) on the real-message set, local check:
 98.44 / 84.85, English broken 0%. Full test run of the shipped configuration: `slurm/final_test_shipped.sbatch`.
+
+## 2026-12-16 — Shipped configuration on all held-out test sets (job 177; `slurm/final_test_shipped.sbatch`)
+
+`web/model/model.int8.onnx` (4.0 MB) through `OnnxRestorer` exactly as the API runs it: a_bias −1.5, English guard,
+w → ş rule. onnxruntime CPU, 1 thread. Word / sentence %, English words broken, a→ə false conversions.
+
+| Test set | Word | Sentence | English broken | a→ə false | ms/sent | vs PyTorch bilstm_v2 (a_bias 0), word |
+|---|---|---|---|---|---|---|
+| Wikipedia (36,890) | 98.51 | 87.12 | 0.00% | 0.06% | 6.9 | 98.50 |
+| Web HPLT (100,626) | 98.82 | 90.02 | 0.25% | 0.06% | 6.3 | 98.81 |
+| Subtitles (1,660) | 99.01 | 95.66 | 0.00% | 0.10% | 1.9 | 99.01 |
+| Real messages (66) | **98.44** | **84.85** | 0.00% | 0.00% | 5.1 | 98.31 |
+| Style: standard | 98.58 | 87.68 | 0.00% | 0.07% | 5.2 | 98.58 |
+| Style: sh/ch/gh | 98.50 | 86.40 | 0.00% | 0.07% | 5.2 | 98.50 |
+| Style: a for ə | 97.37 | 78.22 | 0.00% | 0.27% | 5.1 | 97.53 |
+| Style: mixed | 98.13 | 83.62 | 0.00% | 0.18% | 5.0 | 98.19 |
+| Style: English inserted | 98.69 | 87.24 | 0.00% | 0.07% | 5.7 | 98.69 |
+| Style: w for ş | 98.68 | 88.58 | 0.00% | 0.07% | 5.3 | 98.69 |
+
+Reading: int8 + a_bias −1.5 matches the fp32 PyTorch model everywhere (±0.01–0.06 pt) except the a-for-ə style
+(−0.16 pt), the expected price of the conservative a-bias chosen on validation (same −0.16 pt as on validation).
+Real messages: +0.13 pt word, +1.5 pt sentence. Corruption of correctly typed letters: 0 on every set.
+Python ONNX runtime is ~6× faster than PyTorch on the same CPU (6.9 vs 43.7 ms/sentence).
