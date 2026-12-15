@@ -84,3 +84,13 @@ test("feedback link pre-fills a GitHub issue with the input and the result, trim
   assert.match(u.searchParams.get("body"), /seher[\s\S]*səhər/);
   assert.ok(feedbackUrl("a".repeat(5000), "b".repeat(5000)).length < 4000);
 });
+
+test("runs merge restored letters with spelling marks", async () => {
+  const { buildRuns } = await import("../app-diff.js");
+  const out = "slm səhər";
+  const runs = buildRuns("slm seher", out, [{ start: 0, end: 3, word: "slm", suggestions: ["salam"] }]);
+  assert.deepEqual(runs.map((r) => [r.text, r.changed, r.spell]), [
+    ["slm", false, 0], [" s", false, null], ["ə", true, null], ["h", false, null], ["ə", true, null], ["r", false, null],
+  ]);
+  assert.equal(runs.map((r) => r.text).join(""), out);
+});

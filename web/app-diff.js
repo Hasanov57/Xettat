@@ -29,3 +29,22 @@ export function feedbackUrl(input, output, max = 600) {
   u.searchParams.set("body", body);
   return u.href;
 }
+
+// Splits the output into runs that share (restored?, spelling mark index). Marks use UTF-16 offsets
+// (as String.matchAll gives them); diffSegments works per code point, so both are walked together.
+export function buildRuns(input, output, marks = []) {
+  const changed = [];
+  for (const s of diffSegments(input, output)) for (const ch of s.text) changed.push(s.changed);
+  const runs = [];
+  let u = 0, k = 0;
+  for (const ch of output) {
+    const idx = marks.findIndex((m) => u >= m.start && u < m.end);
+    const spell = idx < 0 ? null : idx;
+    const c = spell === null ? changed[k] : false; // inside a flagged word only the red underline shows
+    const last = runs.at(-1);
+    if (last && last.changed === c && last.spell === spell) last.text += ch;
+    else runs.push({ text: ch, changed: c, spell });
+    u += ch.length; k++;
+  }
+  return runs;
+}
