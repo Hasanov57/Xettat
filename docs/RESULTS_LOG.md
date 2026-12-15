@@ -170,4 +170,13 @@ corpus spellings left alone by the conservative setting (slam, sagol, deyl); dia
 
 **w → ş** (`w_to_sh` / `wToSh`): deterministic pre-model rule, Python and JS identical on the parity cases. English
 w-words from the 20k list added to the guard (18,023 → 18,088). Variant style `w` for evaluation:
-`STYLES=w sbatch slurm/eval_variants.sbatch bilstm_v2 val` (result pending).
+`STYLES=w sbatch slurm/eval_variants.sbatch bilstm_v2 val`.
+
+| bilstm_v2, val variants (5,000 sentences) | word acc | sentence acc | char acc | corruption | English corruption |
+|---|---|---|---|---|---|
+| std (for comparison) | 98.54 | 87.4 | – | – | – |
+| **w (every ş typed as w)** | **98.70** | **88.4** | 99.46 | 0.0% | 0.0% |
+
+s/ş pair on the w set: P 99.35 / R 99.32 / F1 99.34. The w style scores slightly above std because w → ş is
+unambiguous, so those letters are fixed by the rule and the model sees richer context for the rest. CPU latency in the
+eval job (PyTorch, server CPU): 29.9 ms/sentence. Result file: `runs/bilstm_v2/final_val_var_w.json` (server).
