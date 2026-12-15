@@ -13,7 +13,10 @@ jobs:
       - name: Build image
         run: docker build -t xettat:ci .
       - name: Image size
-        run: docker image ls xettat:ci --format '{{.Repository}}:{{.Tag}} {{.Size}}'
+        run: |
+          docker image ls xettat:ci --format '{{.Repository}}:{{.Tag}} {{.Size}}'
+          echo "### Xəttat API image" >> "$GITHUB_STEP_SUMMARY"
+          echo "- image size: $(docker image ls xettat:ci --format '{{.Size}}')" >> "$GITHUB_STEP_SUMMARY"
       - name: Start container
         run: |
           docker run -d --name xettat -p 8000:8000 xettat:ci
@@ -25,6 +28,7 @@ jobs:
           out=$(curl -fs -X POST localhost:8000/restore -H 'Content-Type: application/json' \
                 -d '{"text": "uzumun suyu uzume sicradi, shirin chay, awagida samir@mail.az"}')
           echo "$out"
+          echo "- \`/restore\` response: \`$out\`" >> "$GITHUB_STEP_SUMMARY"
           echo "$out" | python3 -c "import json,sys; d=json.load(sys.stdin); assert d['text']=='üzümün suyu üzümə sıçradı, şirin çay, aşağıda samir@mail.az', d"
           batch=$(curl -fs -X POST localhost:8000/restore/batch -H 'Content-Type: application/json' \
                 -d '{"texts": ["seher yemeyi", "seherin merkezi", "meeting-den sonra sene yazaram"]}')
@@ -43,7 +47,10 @@ jobs:
           for _ in range(10): req(s)
           t = time.perf_counter()
           for _ in range(100): req(s)
-          print(f"end-to-end HTTP latency: {(time.perf_counter() - t) * 10:.1f} ms/request")
+          msg = f"end-to-end HTTP latency (100 sequential requests, 1 thread): {(time.perf_counter() - t) * 10:.1f} ms/request"
+          print(msg)
+          import os
+          open(os.environ["GITHUB_STEP_SUMMARY"], "a").write(f"- {msg}\n")
           PY
       - name: API unit tests inside the image's Python environment
         run: |
