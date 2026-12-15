@@ -84,17 +84,17 @@
         <h2>Harada yazırsınızsa, orada.</h2>
         <p class="section-lead">Mesaj, məktub, axtarış. Xəttat mətni yazdığınız yerdə düzəldir, kopyalayıb başqa yerə aparmaq lazım deyil.</p>
         <div class="scenes">
-          <article class="scene scene-chat">
+          <article class="scene spot scene-chat">
             <h3>Mesajlaşma</h3>
             <div class="bubble"><span data-from="salam, necesen? axsham gorusek?" data-to="salam, necəsən? axşam görüşək?">salam, necesen? axsham gorusek?</span></div>
             <div class="bubble bubble-in">Olar, saat 7-də</div>
           </article>
-          <article class="scene scene-mail">
+          <article class="scene spot scene-mail">
             <h3>E-poçt</h3>
             <div class="field"><span class="field-label">Mövzu</span><span data-from="Gelecek heftenin plani" data-to="Gələcək həftənin planı">Gelecek heftenin plani</span></div>
             <div class="field field-body"><span data-from="Salam, cedveli bu gun gonderecem." data-to="Salam, cədvəli bu gün göndərəcəm.">Salam, cedveli bu gun gonderecem.</span></div>
           </article>
-          <article class="scene scene-search">
+          <article class="scene spot scene-search">
             <h3>Axtarış</h3>
             <div class="search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="m14 14 4 4"/></svg><span data-from="en yaxsi kitablar 2026" data-to="ən yaxşı kitablar 2026">en yaxsi kitablar 2026</span></div>
             <ul class="results" aria-hidden="true"><li></li><li></li><li></li></ul>
@@ -107,7 +107,7 @@
       <div class="wrap">
         <h2>Özünüz yoxlayın.</h2>
         <p class="section-lead">Model bu səhifədə, sizin brauzerinizdə işləyir. Yazdığınız heç nə serverə getmir.</p>
-        <div class="demo card">
+        <div class="demo card spot">
           <textarea id="input" rows="3" spellcheck="false" aria-label="Sizin mətniniz">sabah seher saat 9-da gorusek, meeting linkini share edersen?</textarea>
           <output id="output" aria-live="polite"></output>
           <div class="demo-bar">
@@ -130,19 +130,20 @@
           <div class="feature">
             <dt>Mənaya görə seçir</dt>
             <dd>Eyni yazılış, fərqli söz: hansının nəzərdə tutulduğunu cümlədən anlayır.</dd>
-            <dd class="ex"><span class="from">seher yemeyi</span><span class="to">səhər yeməyi</span></dd>
-            <dd class="ex"><span class="from">seherin merkezi</span><span class="to">şəhərin mərkəzi</span></dd>
+            <dd class="ex"><span class="from">seher yemeyi</span><span class="to" data-from="seher yemeyi" data-to="səhər yeməyi">seher yemeyi</span></dd>
+            <dd class="ex"><span class="from">seherin merkezi</span><span class="to" data-from="seherin merkezi" data-to="şəhərin mərkəzi">seherin merkezi</span></dd>
           </div>
           <div class="feature">
-            <dt>sh, ch, gh və ə yerinə a da olar</dt>
-            <dd>Hərfi necə yazmağa öyrəşmisinizsə, elə yazın.</dd>
-            <dd class="ex"><span class="from">shirin chay</span><span class="to">şirin çay</span></dd>
-            <dd class="ex"><span class="from">manim adim</span><span class="to">mənim adım</span></dd>
+            <dt>sh, ch, gh, w və a da olar</dt>
+            <dd>Hərfi necə yazmağa öyrəşmisinizsə, elə yazın: ş yerinə sh və ya w, ə yerinə a.</dd>
+            <dd class="ex"><span class="from">shirin chay</span><span class="to" data-from="shirin chay" data-to="şirin çay">shirin chay</span></dd>
+            <dd class="ex"><span class="from">awagidaki iwler</span><span class="to" data-from="awagidaki iwler" data-to="aşağıdakı işlər">awagidaki iwler</span></dd>
+            <dd class="ex"><span class="from">manim adim</span><span class="to" data-from="manim adim" data-to="mənim adım">manim adim</span></dd>
           </div>
           <div class="feature">
             <dt>İngilis sözlərinə toxunmur</dt>
             <dd>Gündəlik yazıdakı ingilis sözləri, linklər, e-poçtlar, @adlar və #teqlər olduğu kimi qalır.</dd>
-            <dd class="ex"><span class="from">meeting-den sonra sene yazaram</span><span class="to">meeting-dən sonra sənə yazaram</span></dd>
+            <dd class="ex"><span class="from">meeting-den sonra sene yazaram</span><span class="to" data-from="meeting-den sonra sene yazaram" data-to="meeting-dən sonra sənə yazaram">meeting-den sonra sene yazaram</span></dd>
           </div>
           <div class="feature">
             <dt>Mətniniz sizdə qalır</dt>
@@ -151,9 +152,9 @@
         </dl>
 
         <div class="stats" aria-label="Göstəricilər">
-          <div><strong>98,6%</strong><span>real mesajlarda söz dəqiqliyi</span></div>
-          <div><strong>~5 ms</strong><span>bir cümlə, adi prosessorda</span></div>
-          <div><strong>4 MB</strong><span>model, tam oflayn</span></div>
+          <div><strong data-count="98.6" data-dec="1" data-suffix="%">98,6%</strong><span>real mesajlarda söz dəqiqliyi</span></div>
+          <div><strong data-count="5" data-prefix="~" data-suffix=" ms">~5 ms</strong><span>bir cümlə, adi prosessorda</span></div>
+          <div><strong data-count="4" data-suffix=" MB">4 MB</strong><span>model, tam oflayn</span></div>
         </div>
       </div>
     </section>
@@ -166,7 +167,7 @@
           <a class="btn btn-dark" href="download/xettat-chrome.zip" download>Xəttat-ı yüklə</a>
           <span class="file-note">ZIP, 5,5 MB, versiya 1.1.0</span>
         </div>
-        <div class="card steps-card">
+        <div class="card steps-card spot">
           <h3>Quraşdırma</h3>
           <ol class="steps">
             <li>Yüklədiyiniz ZIP faylını açın: sağ klik, «Extract All». Açılan qovluğu silməyin, Xəttat oradan işləyir.</li>
@@ -195,6 +196,7 @@
       </nav>
       <span class="version">Beta <strong>v1.1.0</strong></span>
     </div>
+    <div class="wordmark" aria-hidden="true">Xəttat</div>
   </footer>
   <div id="spell-menu" class="spell-menu" role="menu" hidden></div>
 

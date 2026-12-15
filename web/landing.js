@@ -156,7 +156,58 @@ function reveal() {
   items.forEach((el) => { el.classList.add("reveal"); io.observe(el); });
 }
 
+// Cards: a soft light follows the pointer.
+function spotlight() {
+  if (reduced || !matchMedia("(pointer: fine)").matches) return;
+  for (const el of document.querySelectorAll(".spot")) {
+    el.addEventListener("pointermove", (e) => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty("--px", `${e.clientX - r.left}px`);
+      el.style.setProperty("--py", `${e.clientY - r.top}px`);
+    });
+    el.addEventListener("pointerleave", () => { el.style.removeProperty("--px"); el.style.removeProperty("--py"); });
+  }
+}
+
+// Runs fn(el) once when el is well inside the viewport (immediately without IntersectionObserver / with reduced motion).
+function onceVisible(els, fn, threshold = 0.5) {
+  if (reduced || !("IntersectionObserver" in window)) { els.forEach(fn); return; }
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); fn(e.target); }
+  }, { threshold });
+  els.forEach((el) => io.observe(el));
+}
+
+// Numbers count up from zero (Azerbaijani decimal comma).
+function counters() {
+  const fmt = (v, dec) => v.toFixed(dec).replace(".", ",");
+  onceVisible([...document.querySelectorAll("[data-count]")], (el) => {
+    const end = Number(el.dataset.count), dec = Number(el.dataset.dec ?? 0);
+    const pre = el.dataset.prefix ?? "", suf = el.dataset.suffix ?? "";
+    if (reduced) return;
+    const t0 = performance.now(), dur = 1400;
+    const step = (t) => {
+      const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = pre + fmt(end * e, dec) + suf;
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  });
+}
+
+// Installation steps light up in order.
+function steps() {
+  const list = document.querySelector(".steps");
+  if (!list) return;
+  onceVisible([list], async () => {
+    for (const li of list.children) { li.classList.add("lit"); if (!reduced) await sleep(380); }
+  }, 0.4);
+}
+
 themeToggle();
+spotlight();
+counters();
+steps();
 nav();
 marquee();
 parallax();
