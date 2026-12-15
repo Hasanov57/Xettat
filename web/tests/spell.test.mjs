@@ -50,3 +50,31 @@ test("ignore() stops flagging a word the user chose to keep", () => {
   s.ignore("Slm");
   assert.deepEqual(s.check("slm dost"), []);
 });
+
+const LEX2 = [["salam", 3762], ["slam", 88], ["slm", 11], ["deyil", 66786], ["deyl", 127], ["sağol", 105], ["sagol", 9],
+  ["sol", 90000], ["sel", 20000], ["sal", 15000], ["kitab", 16260], ["kitabı", 9000], ["dünən", 30000], ["gəldi", 40000], ["kaldor", 6]]
+  .map(([w, c]) => `${w}\t${c}`).join("\n");
+const sp2 = createSpeller(LEX2, { minFreq: 50, knownMax: 200, ratio: 10 });
+
+test("rare spellings of a much more frequent word are flagged even if the corpus contains them", () => {
+  assert.equal(sp2.suggest("slam")[0], "salam");
+  assert.equal(sp2.suggest("deyl")[0], "deyil");
+  assert.equal(sp2.suggest("sagol")[0], "sağol");
+  assert.deepEqual(sp2.suggest("kitabı"), []); // frequent itself: never flagged
+});
+
+test("vowel-less input prefers abbreviations over short typo neighbours", () => {
+  assert.equal(sp2.suggest("slm")[0], "salam");
+  assert.equal(sp2.suggest("sgl")[0], "sağol");
+});
+
+test("capitalised words inside a sentence are treated as names and skipped", () => {
+  assert.deepEqual(sp2.check("Dünən Kaldor gəldi").map((m) => m.word), []);
+  assert.deepEqual(sp2.check("Slm, dünən gəldi").map((m) => m.word), ["Slm"]); // sentence start is still checked
+});
+
+test("defaults are conservative: a known word needs <= 30 uses and a 100x more frequent rival", () => {
+  const sp3 = createSpeller(LEX2);
+  assert.equal(sp3.suggest("slm")[0], "salam"); // 11 uses vs 3762
+  assert.deepEqual(sp3.suggest("deyl"), []); // 127 uses: could be a real rare word, left alone
+});

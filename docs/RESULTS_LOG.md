@@ -145,3 +145,29 @@ Total so far ≈ 27.5 GPU-h of 145.
 - General spelling/typo correction = out of scope (future work: suggestion-only mode).
 - v2 scheme: sh/ch/gh, a→ə, protected URLs/e-mails/@/#, English-word insertion in training.
 - Report and UI redesign + Vercel deployment at the end.
+
+## 2026-12-15 — Spelling suggestions (non-neural layer) and w → ş rule
+
+**Spelling suggestions** (`web/shared/xettat-spell.js`, website only, suggestion mode: red underline, nothing auto-replaced).
+Lexicon: `scripts/build_lexicon.py` over the training mix + subtitles → 1,667,621 distinct words, 362,399 kept (count ≥ 5),
+5.1 MB (2.0 MB gzip). Rules: consonant-skeleton abbreviations (slm → salam) and one-edit typos (prblem → problem); a word
+present in the lexicon is flagged only if ≤ 30 uses and a candidate is ≥ 100× more frequent; candidates need ≥ 100 uses;
+capitalised mid-sentence words (names), links, @/#, acronyms and English-guard words are skipped.
+
+Evaluation (`node scripts/eval_spell.mjs`): 27 typed→intended pairs written by the team (`data/real_test/spell_pairs.tsv`)
+and 2,000 correct test sentences (1,500 Wikipedia + 500 subtitles; every flag counts as a false alarm, an upper bound since
+some flags are genuine typos in Wikipedia such as *torppaqlarına*, *Tiflsi*).
+
+| setting (knownMax / ratio / minFreq) | top-1 | top-3 | flagged words in correct text | sentences with a flag |
+|---|---|---|---|---|
+| unknown words only (0 / – / 100) | 37% | 56% | 0.31% | 3.1% |
+| **chosen (30 / 100 / 100)** | **52%** | **70%** | **0.47%** | **4.8%** |
+| aggressive (200 / 10 / 50) | 56% | 81% | 1.97% | 17.2% |
+
+Caveat: thresholds were chosen on the same 27 pairs (no separate tuning set), so top-1/top-3 are optimistic.
+Misses: abbreviations that drop final letters (tşk, tsk → təşəkkür), mrhb → mərhəbə, two-edit typos (gorusrk), rare
+corpus spellings left alone by the conservative setting (slam, sagol, deyl); dialect word *nətər* is flagged.
+
+**w → ş** (`w_to_sh` / `wToSh`): deterministic pre-model rule, Python and JS identical on the parity cases. English
+w-words from the 20k list added to the guard (18,023 → 18,088). Variant style `w` for evaluation:
+`STYLES=w sbatch slurm/eval_variants.sbatch bilstm_v2 val` (result pending).
