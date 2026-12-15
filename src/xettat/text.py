@@ -116,6 +116,33 @@ def protected_mask(text: str, english: frozenset[str] | set[str] | None = None) 
     return mask
 
 
+def w_to_sh(text: str, english: frozenset[str] | set[str] | None = None) -> str:
+    """Soviet-era typing: ş written as w. Azerbaijani has no w, so inside an Azerbaijani word w can only be ş.
+    Runs before the model (same length, so labels/windows are unaffected). Skipped: URLs, e-mails, @mentions,
+    #hashtags, English words (guard), words starting with "wh" and mixed-case words (WhatsApp, iWatch)."""
+    if "w" not in text and "W" not in text:
+        return text
+    guard = english_guard() if english is None else english
+    keep = [False] * len(text)
+    for m in _PROTECTED.finditer(text):
+        for i in range(m.start(), m.end()):
+            keep[i] = True
+    out = list(text)
+    for m in _WORD.finditer(text):
+        w = m.group()
+        lw = w.lower()
+        if "w" not in lw or keep[m.start()] or lw in guard or lw.startswith("wh"):
+            continue
+        if w != w.upper() and any(ch.isupper() for ch in w[1:]):
+            continue
+        for i in range(m.start(), m.end()):
+            if out[i] == "w":
+                out[i] = "ş"
+            elif out[i] == "W":
+                out[i] = "Ş"
+    return "".join(out)
+
+
 def allowed_actions(src: str, i: int) -> set[int]:
     c = src[i]
     if c in TO_AZ_EXT:

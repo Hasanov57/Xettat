@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import torch
 
-from xettat.text import CANDIDATES, CONVERT, DELETE, KEEP, allowed_actions, apply_actions, protected_mask
+from xettat.text import CANDIDATES, CONVERT, DELETE, KEEP, allowed_actions, apply_actions, protected_mask, w_to_sh
 from xettat.vocab import CharVocab
 
 NEG = -1e9
@@ -53,6 +53,7 @@ def _actions_v2(text: str, offset: int, logits: torch.Tensor, a_bias: float) -> 
 def predict_texts(model, vocab: CharVocab, texts: list[str], device, max_len: int,
                   batch_size: int = 128, threshold: float = 0.5, overlap: int = 64, a_bias: float = 0.0) -> list[str]:
     """Return restored texts; only allowed characters may change (see module docstring)."""
+    texts = [w_to_sh(t) for t in texts]  # ş typed as w: deterministic rule before the model
     pieces = []  # (text_idx, start, end)
     for ti, t in enumerate(texts):
         for s, e in windows(len(t), max_len, min(overlap, max_len // 2)):

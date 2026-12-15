@@ -110,9 +110,26 @@ function actionsV2(chars, offset, logits, L, aBias) {
  * @param {(chunks: string[]) => Promise<Float32Array[]>} scoresFn  per chunk: P(convert) per char (numClasses=1,
  *        probabilities) or raw logits flattened [L*3] (numClasses=3)
  */
+// Soviet-era typing: ş written as w. Azerbaijani has no w, so inside an Azerbaijani word w can only be ş.
+// Applied before the model (same length). Skips URLs, e-mails, @mentions, #hashtags, English words (guard),
+// words starting with "wh" and mixed-case words. Mirrors w_to_sh in src/xettat/text.py.
+export function wToSh(text, english = null) {
+  if (!/[wW]/.test(text)) return text;
+  const keep = new Array(text.length).fill(false);
+  for (const m of text.matchAll(PROTECTED)) for (let u = m.index; u < m.index + m[0].length; u++) keep[u] = true;
+  const out = text.split("");
+  for (const m of text.matchAll(LETTERS)) {
+    const w = m[0], lw = w.toLowerCase();
+    if (!lw.includes("w") || keep[m.index] || english?.has(lw) || lw.startsWith("wh")) continue;
+    if (w !== w.toUpperCase() && /\p{Lu}/u.test(w.slice(1))) continue;
+    for (let u = m.index; u < m.index + w.length; u++) out[u] = out[u] === "w" ? "ş" : out[u] === "W" ? "Ş" : out[u];
+  }
+  return out.join("");
+}
+
 export async function restoreWithLogits(text, scoresFn, maxLen,
   { numClasses = 1, threshold = 0.5, overlap = 64, aBias = 0, english = null } = {}) {
-  const lines = text.normalize("NFC").split("\n");
+  const lines = wToSh(text.normalize("NFC"), english).split("\n");
   const lineChars = lines.map((l) => Array.from(l));
   const pieces = []; // [lineIdx, start, end]
   lineChars.forEach((chars, li) => {

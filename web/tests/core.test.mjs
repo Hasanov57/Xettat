@@ -52,3 +52,18 @@ test("window centre preference", async () => {
   // first/last 10 chars of the whole text have no centre window -> stay "e"
   assert.equal(out.slice(20, 280), "ə".repeat(260));
 });
+
+test("w -> ş in Azerbaijani words; English words, links, mentions and mixed case untouched", async () => {
+  const { wToSh } = await import("../shared/xettat-core.js");
+  assert.equal(wToSh("wirin cay iwiq", new Set()), "şirin cay işiq");
+  assert.equal(wToSh("Wəki Wahin WƏKİ", new Set()), "Şəki Şahin ŞƏKİ");
+  const t = "Windows show we www.site.az @wirin #wox sam@wmail.com WhatsApp what";
+  assert.equal(wToSh(t, new Set(["windows", "show", "we"])), t);
+});
+
+test("restoreWithLogits applies the w rule before the model", async () => {
+  const { restoreWithLogits } = await import("../shared/xettat-core.js");
+  // v2 logits that say KEEP everywhere: only the rule can change the text
+  const keep = async (chunks) => chunks.map((c) => Float32Array.from({ length: Array.from(c).length * 3 }, (_, i) => (i % 3 === 0 ? 5 : 0)));
+  assert.equal(await restoreWithLogits("wirin www.x.az", keep, 512, { numClasses: 3, english: new Set() }), "şirin www.x.az");
+});

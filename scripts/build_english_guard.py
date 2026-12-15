@@ -9,7 +9,8 @@ English words themselves and (b) protecting an ASCII Azerbaijani word (son, bar)
         --out src/xettat/english_guard.txt --copy-to web/shared/english-guard.txt extension/shared/english-guard.txt
 
 A word is kept when: >= 3 letters, ASCII a-z only, contains a candidate letter (e i o u c s g a), and fewer
-than --min-az-count corpus tokens WITH Azerbaijani letters strip to it.
+than --min-az-count corpus tokens WITH Azerbaijani letters strip to it. Every English word containing w is kept
+as well (Azerbaijani has no w; the w -> ş rule relies on this list).
 """
 
 from __future__ import annotations
@@ -52,7 +53,12 @@ def main(argv=None) -> None:
                     s = strip(az_lower(w))
                     if s in wanted:
                         az[s] += 1
-    guard = sorted(w for w in wanted if az[w] < args.min_az_count)
+    guard = {w for w in wanted if az[w] < args.min_az_count}
+    # Azerbaijani has no w, so an English word with w can never be an Azerbaijani word typed without diacritics.
+    # Protect all of them (also 2-letter ones and those without candidate letters): the w -> ş rule must skip them.
+    guard |= {w for w in (x.strip().lower() for x in Path(args.en).read_text(encoding="utf-8").splitlines())
+              if "w" in w and re.fullmatch(r"[a-z]+", w)}
+    guard = sorted(guard)
     for target in [args.out, *args.copy_to]:
         Path(target).write_text("\n".join(guard) + "\n", encoding="utf-8")
     print(f"english candidates: {len(wanted)}, clash with a diacritic Azerbaijani word: {len(wanted) - len(guard)}, "

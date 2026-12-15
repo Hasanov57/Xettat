@@ -1,7 +1,7 @@
 # Chrome Web Store — Xəttat listing pack
 
 Everything to paste into the Developer Dashboard (https://chrome.google.com/webstore/devconsole).
-Upload: `dist/xettat-chrome-1.0.0.zip` (built by `python scripts/build_store_package.py`).
+Upload: `dist/xettat-chrome-1.1.0.zip` (built by `python scripts/build_store_package.py`).
 
 ## Store listing
 
