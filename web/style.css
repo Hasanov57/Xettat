@@ -217,9 +217,9 @@ h2 { margin: 0; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.08; letter-s
 .hero-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
 .hero-bg .grid { position: absolute; inset: 0; background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px); background-size: 56px 56px; mask-image: radial-gradient(ellipse 70% 60% at 60% 40%, #000 30%, transparent 75%); }
 .glow { position: absolute; border-radius: 50%; filter: blur(70px); animation: breathe 14s ease-in-out infinite alternate; }
-.glow-a { width: 620px; height: 520px; right: -8%; top: -18%; background: var(--glow-a); }
-.glow-b { width: 560px; height: 420px; right: 18%; bottom: -30%; background: var(--glow-b); animation-delay: -5s; }
-.glow-c { width: 480px; height: 480px; left: -14%; top: 10%; background: var(--glow-c); animation-delay: -9s; }
+.glow-a { width: max(620px, 42vw); height: max(520px, 34vw); right: -8%; top: -18%; background: var(--glow-a); }
+.glow-b { width: max(560px, 38vw); height: max(420px, 28vw); right: 18%; bottom: -30%; background: var(--glow-b); animation-delay: -5s; }
+.glow-c { width: max(480px, 30vw); height: max(480px, 30vw); left: -14%; top: 10%; background: var(--glow-c); animation-delay: -9s; }
 @keyframes breathe { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(-40px, 30px) scale(1.12); } }
 
 /* headline: second sentence in the brand gradient, slowly shifting */
@@ -268,7 +268,7 @@ h2 { margin: 0; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.08; letter-s
 
 /* every section carries its own light: a soft glow placed differently per section */
 .section { position: relative; isolation: isolate; overflow: hidden; }
-.section::before { content: ""; position: absolute; z-index: -1; width: 640px; height: 480px; border-radius: 50%; filter: blur(90px); opacity: .9; pointer-events: none; animation: breathe 16s ease-in-out infinite alternate; }
+.section::before { content: ""; position: absolute; z-index: -1; width: max(640px, 40vw); height: max(480px, 30vw); border-radius: 50%; filter: blur(90px); opacity: .9; pointer-events: none; animation: breathe 16s ease-in-out infinite alternate; }
 #examples::before { left: -12%; top: 18%; background: var(--glow-a); }
 #demo::before { right: -10%; top: -10%; background: var(--glow-b); }
 #features::before { left: 30%; bottom: -30%; background: var(--glow-c); }
@@ -311,6 +311,33 @@ h2 { margin: 0; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.08; letter-s
 .footer { position: relative; overflow: hidden; padding-bottom: 0; }
 .wordmark { margin-top: 32px; font: 700 clamp(96px, 21vw, 300px)/.78 "Inter Display", sans-serif; letter-spacing: -.06em; text-align: center; background: linear-gradient(180deg, var(--line), transparent 85%); -webkit-background-clip: text; background-clip: text; color: transparent; user-select: none; translate: 0 18%; }
 :root[data-theme="dark"] .wordmark { background: linear-gradient(180deg, rgba(45, 212, 191, .28), rgba(129, 140, 248, .12) 55%, transparent 90%); -webkit-background-clip: text; background-clip: text; }
+
+/* one screen per section on desktop: the hero + word strip fill exactly the first screen (no half of the next
+   section peeking in on tall displays), every other section starts on a screen of its own */
+@media (min-width: 901px) and (min-height: 640px) {
+  .hero { display: flex; align-items: center; min-height: calc(100svh - 64px - var(--marquee-h, 60px)); padding: 48px 0; }
+  .hero > .wrap { width: 100%; }
+  .section { display: flex; align-items: center; min-height: 100svh; }
+  .section > .wrap { width: 100%; }
+}
+/* large and high-resolution screens (27" iMac, Studio Display, 4K): wider content, slightly larger type */
+@media (min-width: 1600px) {
+  .wrap { max-width: 1320px; }
+  body { font-size: 17px; }
+  .lead { font-size: 20px; }
+  .section-lead { font-size: 19px; }
+  .typed { font-size: 31px; }
+}
+@media (min-width: 2200px) {
+  .wrap { max-width: 1600px; }
+  body { font-size: 18px; }
+  h1 { font-size: 88px; }
+  h2 { font-size: 58px; }
+  .lead { font-size: 22px; }
+  .typed { font-size: 36px; }
+  .composer-body { min-height: 220px; }
+  .scene [data-from], .demo textarea, .demo output { font-size: 21px; }
+}
 
 [hidden] { display: none !important; }
 
