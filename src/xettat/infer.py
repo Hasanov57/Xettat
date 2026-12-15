@@ -10,23 +10,10 @@ from __future__ import annotations
 
 import torch
 
-from xettat.text import CANDIDATES, CONVERT, DELETE, KEEP, allowed_actions, apply_actions, protected_mask, w_to_sh
+from xettat.text import CANDIDATES, CONVERT, DELETE, KEEP, allowed_actions, apply_actions, protected_mask, w_to_sh, windows  # noqa: F401 (windows re-exported)
 from xettat.vocab import CharVocab
 
 NEG = -1e9
-
-
-def windows(n: int, max_len: int, overlap: int) -> list[tuple[int, int]]:
-    if n <= max_len:
-        return [(0, n)]
-    step = max_len - overlap
-    out, s = [], 0
-    while True:
-        e = min(s + max_len, n)
-        out.append((e - max_len, e))
-        if e == n:
-            return out
-        s += step
 
 
 def _actions_v1(text: str, logits: torch.Tensor, threshold: float) -> list[int]:

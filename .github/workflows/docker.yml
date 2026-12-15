@@ -1,0 +1,54 @@
+# Builds the API image and checks it end to end: container starts, /health answers, /restore restores.
+name: docker-api
+on:
+  push:
+    branches: [main]
+    paths: [Dockerfile, .dockerignore, serve/**, src/**, web/model/**, .github/workflows/docker.yml]
+  workflow_dispatch:
+jobs:
+  build-and-smoke-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t xettat:ci .
+      - name: Image size
+        run: docker image ls xettat:ci --format '{{.Repository}}:{{.Tag}} {{.Size}}'
+      - name: Start container
+        run: |
+          docker run -d --name xettat -p 8000:8000 xettat:ci
+          for i in $(seq 1 30); do curl -fs localhost:8000/health && break; sleep 1; done
+          echo; docker ps
+      - name: Smoke test
+        run: |
+          set -e
+          out=$(curl -fs -X POST localhost:8000/restore -H 'Content-Type: application/json' \
+                -d '{"text": "uzumun suyu uzume sicradi, shirin chay, awagida samir@mail.az"}')
+          echo "$out"
+          echo "$out" | python3 -c "import json,sys; d=json.load(sys.stdin); assert d['text']=='üzümün suyu üzümə sıçradı, şirin çay, aşağıda samir@mail.az', d"
+          batch=$(curl -fs -X POST localhost:8000/restore/batch -H 'Content-Type: application/json' \
+                -d '{"texts": ["seher yemeyi", "seherin merkezi", "meeting-den sonra sene yazaram"]}')
+          echo "$batch"
+          echo "$batch" | python3 -c "import json,sys; d=json.load(sys.stdin); assert d['texts']==['səhər yeməyi','şəhərin mərkəzi','meeting-dən sonra sənə yazaram'], d"
+          code=$(curl -s -o /dev/null -w '%{http_code}' -X POST localhost:8000/restore -H 'Content-Type: application/json' \
+                -d "{\"text\": \"$(python3 -c 'print("a"*20001)')\"}")
+          test "$code" = 413
+      - name: Latency (100 sequential requests)
+        run: |
+          python3 - <<'PY'
+          import json, time, urllib.request
+          req = lambda t: urllib.request.urlopen(urllib.request.Request("http://localhost:8000/restore",
+              data=json.dumps({"text": t}).encode(), headers={"Content-Type": "application/json"})).read()
+          s = "sabah seher saat 9-da seherin merkezinde gorusek, meeting linkini share edersen?"
+          for _ in range(10): req(s)
+          t = time.perf_counter()
+          for _ in range(100): req(s)
+          print(f"end-to-end HTTP latency: {(time.perf_counter() - t) * 10:.1f} ms/request")
+          PY
+      - name: API unit tests inside the image's Python environment
+        run: |
+          docker run --rm -v "$PWD/tests:/app/tests:ro" -v "$PWD/web/model:/app/web/model:ro" -u root xettat:ci \
+            sh -c "pip install -q pytest==8.3.5 httpx==0.28.1 pyyaml && cd /app && python -m pytest -q tests/test_api.py tests/test_onnx_restorer.py -p no:cacheprovider"
+      - name: Logs
+        if: always()
+        run: docker logs xettat

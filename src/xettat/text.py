@@ -229,3 +229,16 @@ def make_variant_pair(
             else:
                 labels.append(IGNORE)
     return "".join(inp), labels, target
+
+
+def windows(n: int, max_len: int, overlap: int) -> list[tuple[int, int]]:
+    if n <= max_len:
+        return [(0, n)]
+    step = max_len - overlap
+    out, s = [], 0
+    while True:
+        e = min(s + max_len, n)
+        out.append((e - max_len, e))
+        if e == n:
+            return out
+        s += step

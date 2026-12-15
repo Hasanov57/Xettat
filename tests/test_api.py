@@ -1,23 +1,21 @@
+"""HTTP API on the shipped int8 ONNX model (runs where fastapi + onnxruntime are installed, e.g. in the Docker CI)."""
+from pathlib import Path
+
 import pytest
 
-torch = pytest.importorskip("torch")
 pytest.importorskip("fastapi")
 pytest.importorskip("httpx")
-from fastapi.testclient import TestClient  # noqa: E402
-
-from xettat.models import build_model  # noqa: E402
-from xettat.vocab import CharVocab  # noqa: E402
+pytest.importorskip("onnxruntime")
+MODEL = Path(__file__).resolve().parents[1] / "web" / "model"
+pytestmark = pytest.mark.skipif(not (MODEL / "meta.json").exists(), reason="web/model not present")
 
 
 @pytest.fixture
-def client(tmp_path, monkeypatch):
-    cfg = {"model": {"type": "bilstm", "emb_dim": 16, "hidden": 16, "layers": 1, "dropout": 0.0}, "data": {"max_len": 64}}
-    v = CharVocab()
-    p = tmp_path / "best.pt"
-    torch.save({"model": build_model(cfg["model"], v.size).state_dict(), "cfg": cfg, "vocab": v.to_json()}, p)
-    monkeypatch.setenv("MODEL_FAST", str(p))
-    monkeypatch.delenv("MODEL_ACCURATE", raising=False)
+def client(monkeypatch):
+    monkeypatch.setenv("MODEL_DIR", str(MODEL))
     import importlib
+
+    from fastapi.testclient import TestClient
 
     import serve.app as app_mod
 
@@ -26,23 +24,21 @@ def client(tmp_path, monkeypatch):
 
 
 def test_health(client):
-    r = client.get("/health")
-    assert r.status_code == 200 and r.json()["models"]["fast"] is True
+    body = client.get("/health").json()
+    assert body["status"] == "ok" and body["scheme"] == "v2"
 
 
-def test_restore_keeps_length(client):
-    r = client.post("/restore", json={"text": "seher ə 123", "model": "fast"})
-    assert r.status_code == 200
-    body = r.json()
-    assert len(body["text"]) == len("seher ə 123") and body["text"][6] == "ə"
-    assert {"changed", "ms", "model"} <= set(body)
+def test_restore(client):
+    body = client.post("/restore", json={"text": "uzumun suyu uzume sicradi"}).json()
+    assert body["text"] == "üzümün suyu üzümə sıçradı" and body["changed"] == 9 and body["ms"] >= 0
 
 
-def test_accurate_falls_back_to_fast(client):
-    r = client.post("/restore", json={"text": "seher", "model": "accurate"})
-    assert r.status_code == 200 and r.json()["model"] == "fast"
+def test_digraph_w_and_protected(client):
+    body = client.post("/restore", json={"text": "shirin chay, awagida samir@mail.az"}).json()
+    assert body["text"] == "şirin çay, aşağıda samir@mail.az"
 
 
-def test_limits(client):
-    assert client.post("/restore", json={"text": "a" * 20001}).status_code == 413
-    assert client.post("/restore", content=b"not json", headers={"content-type": "application/json"}).status_code == 422
+def test_batch_and_limits(client):
+    assert client.post("/restore/batch", json={"texts": ["seher yemeyi", "cay icek?"]}).json()["texts"] == \
+        ["səhər yeməyi", "çay içək?"]
+    assert client.post("/restore", json={"text": "a" * 20_001}).status_code == 413

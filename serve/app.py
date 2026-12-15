@@ -1,7 +1,9 @@
-"""Xəttat HTTP API (Track 3 deployment).
+"""Xəttat HTTP API (Track 3 deployment): the same int8 ONNX model the extension runs, served on CPU.
 
-    MODEL_FAST=checkpoints/bilstm_v1/best.pt MODEL_ACCURATE=checkpoints/byt5_v1/best.pt \
-        uvicorn serve.app:app --host 0.0.0.0 --port 8000
+    MODEL_DIR=web/model uvicorn serve.app:app --host 0.0.0.0 --port 8000      # local
+    docker build -t xettat . && docker run -p 8000:8000 xettat                # container (model inside)
+
+    curl -X POST localhost:8000/restore -H 'Content-Type: application/json' -d '{"text": "seher"}'
 """
 
 from __future__ import annotations
@@ -9,59 +11,81 @@ from __future__ import annotations
 import os
 import threading
 import time
-from typing import Literal
+from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
-from xettat.restorer import Restorer
+from xettat.onnx_restorer import OnnxRestorer
 
 MAX_CHARS = 20_000
-PATHS = {"fast": os.environ.get("MODEL_FAST"), "accurate": os.environ.get("MODEL_ACCURATE")}
+MAX_BATCH = 64
+MODEL_DIR = Path(os.environ.get("MODEL_DIR", Path(__file__).resolve().parents[1] / "web" / "model"))
 
-app = FastAPI(title="Xəttat API", version="0.1.0",
-              description="Azerbaijani diacritic restoration: seher → səhər")
+app = FastAPI(title="Xəttat API", version="1.1.0",
+              description="Azerbaijani letter restoration for text typed on an English keyboard: seher → səhər")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["GET", "POST"], allow_headers=["*"])
 
-_models: dict[str, Restorer] = {}
+_model: OnnxRestorer | None = None
 _lock = threading.Lock()
 
 
-def get_model(name: str) -> tuple[str, Restorer]:
-    if not PATHS.get(name):
-        name = "fast" if PATHS.get("fast") else "accurate"
-    if not PATHS.get(name):
-        raise HTTPException(503, "No model configured: set MODEL_FAST and/or MODEL_ACCURATE")
+def model() -> OnnxRestorer:
+    global _model
     with _lock:
-        if name not in _models:
-            _models[name] = Restorer.from_checkpoint(PATHS[name], device=os.environ.get("DEVICE", "cpu"))
-    return name, _models[name]
+        if _model is None:
+            if not (MODEL_DIR / "meta.json").exists():
+                raise HTTPException(503, f"Model not found in {MODEL_DIR} (set MODEL_DIR)")
+            _model = OnnxRestorer(MODEL_DIR, threads=int(os.environ.get("THREADS", "1")))
+    return _model
 
 
 class RestoreIn(BaseModel):
-    text: str
-    model: Literal["fast", "accurate"] = "fast"
+    text: str = Field(examples=["uzumun suyu uzume sicradi"])
 
 
 class RestoreOut(BaseModel):
     text: str
-    changed: int
+    changed: int = Field(description="characters that differ from the input")
     ms: float
-    model: str
+
+
+class BatchIn(BaseModel):
+    texts: list[str]
+
+
+class BatchOut(BaseModel):
+    texts: list[str]
+    ms: float
+
+
+def _changed(a: str, b: str) -> int:
+    return sum(x != y for x, y in zip(a, b)) + abs(len(a) - len(b))
 
 
 @app.get("/health")
 def health() -> dict:
-    return {"status": "ok", "models": {k: bool(v) for k, v in PATHS.items()}, "loaded": sorted(_models)}
+    m = model()
+    return {"status": "ok", "model": m.meta.get("model_type"), "scheme": m.meta.get("scheme"),
+            "params": m.meta.get("params"), "file": m.meta.get("default_file")}
 
 
 @app.post("/restore", response_model=RestoreOut)
 def restore(body: RestoreIn) -> RestoreOut:
     if len(body.text) > MAX_CHARS:
         raise HTTPException(413, f"Text too long: max {MAX_CHARS} characters")
-    name, model = get_model(body.model)
+    m = model()
     t0 = time.perf_counter()
-    out = model.restore(body.text)
-    ms = 1000 * (time.perf_counter() - t0)
-    return RestoreOut(text=out, changed=sum(a != b for a, b in zip(body.text, out)), ms=round(ms, 2), model=name)
+    out = m.restore(body.text)
+    return RestoreOut(text=out, changed=_changed(body.text, out), ms=round(1000 * (time.perf_counter() - t0), 2))
+
+
+@app.post("/restore/batch", response_model=BatchOut)
+def restore_batch(body: BatchIn) -> BatchOut:
+    if len(body.texts) > MAX_BATCH or sum(map(len, body.texts)) > MAX_CHARS:
+        raise HTTPException(413, f"Batch too large: max {MAX_BATCH} texts and {MAX_CHARS} characters in total")
+    m = model()
+    t0 = time.perf_counter()
+    outs = [m.restore(t) for t in body.texts]
+    return BatchOut(texts=outs, ms=round(1000 * (time.perf_counter() - t0), 2))
