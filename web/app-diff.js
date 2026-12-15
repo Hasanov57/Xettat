@@ -48,3 +48,17 @@ export function buildRuns(input, output, marks = []) {
   }
   return runs;
 }
+
+// Character pairs [from, to] for animating input -> output: equal-length restorations map 1:1,
+// and the h of a typed digraph (sh -> ş) maps to "" so the animation can collapse it.
+export function transitions(input, output) {
+  const a = Array.from(input), b = Array.from(output);
+  const out = [];
+  let j = 0;
+  for (let i = 0; i < a.length; i++) {
+    const dropH = (a[i] === "h" || a[i] === "H") && i > 0 && /[sScCgG]/.test(a[i - 1]) && b[j] !== a[i] && b.length - j < a.length - i;
+    if (dropH) out.push([a[i], ""]);
+    else out.push([a[i], b[j++] ?? ""]);
+  }
+  return out;
+}

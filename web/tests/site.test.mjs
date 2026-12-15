@@ -31,13 +31,24 @@ test("diff marks only changed characters", async () => {
   assert.deepEqual(diffSegments("", ""), []);
 });
 
-test("page is minimal: no long explainer sections, no example chips, no web fonts", () => {
-  assert.doesNotMatch(html, /data-example/);
-  assert.doesNotMatch(html, /Necə işləyir/);
-  assert.doesNotMatch(html, /fonts\.googleapis/);
-  assert.doesNotMatch(html, /Vikipediya/);
-  const sections = html.match(/<section\b/g) ?? [];
-  assert.ok(sections.length <= 2, `at most 2 sections, got ${sections.length}`);
+test("landing page: hero, examples, demo, features, install and a footer with the links", () => {
+  for (const id of ["hero", "examples", "demo", "features", "install", "contact"]) assert.match(html, new RegExp(`id="${id}"`));
+  const header = html.slice(html.indexOf("<header"), html.indexOf("</header>"));
+  assert.doesNotMatch(header, /github\.com/i, "no GitHub link in the header");
+  const footer = html.slice(html.indexOf("<footer"), html.indexOf("</footer>"));
+  assert.match(footer, /github\.com\/Hasanov57\/Xettat/);
+  assert.match(footer, /PRIVACY/);
+});
+
+test("fonts are served by the site itself (CSP allows only 'self')", () => {
+  assert.doesNotMatch(html, /fonts\.googleapis|fonts\.gstatic/);
+  const css = readFileSync(join(WEB, "style.css"), "utf8");
+  for (const [, url] of css.matchAll(/url\("?([^")]+)"?\)/g)) assert.ok(existsSync(join(WEB, url)), url);
+});
+
+test("animations respect reduced motion", () => {
+  const css = readFileSync(join(WEB, "style.css"), "utf8");
+  assert.match(css, /prefers-reduced-motion/);
 });
 
 test("diff handles sh->ş style deletions (output shorter than input)", async () => {
@@ -93,4 +104,10 @@ test("runs merge restored letters with spelling marks", async () => {
     ["slm", false, 0], [" s", false, null], ["ə", true, null], ["h", false, null], ["ə", true, null], ["r", false, null],
   ]);
   assert.equal(runs.map((r) => r.text).join(""), out);
+});
+
+test("transitions pair every input letter with what it becomes (h of sh/ch/gh becomes empty)", async () => {
+  const { transitions } = await import("../app-diff.js");
+  assert.deepEqual(transitions("seher", "səhər"), [["s", "s"], ["e", "ə"], ["h", "h"], ["e", "ə"], ["r", "r"]]);
+  assert.deepEqual(transitions("shirin", "şirin"), [["s", "ş"], ["h", ""], ["i", "i"], ["r", "r"], ["i", "i"], ["n", "n"]]);
 });

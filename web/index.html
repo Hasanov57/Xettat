@@ -3,55 +3,173 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Xəttat: Azərbaycan hərflərini avtomatik bərpa edir</title>
-  <meta name="description" content="İngilis klaviaturası ilə yazılmış mətni düzgün Azərbaycan yazısına çevirir. Brauzerdə işləyir, mətniniz heç yerə göndərilmir.">
+  <title>Xəttat: ingilis klaviaturası ilə düzgün Azərbaycan yazısı</title>
+  <meta name="description" content="İngilis klaviaturası ilə yazdığınız mətndə ə, ı, ö, ü, ç, ş, ğ hərflərini mənaya görə özü qoyur. Brauzerdə işləyir, mətniniz heç yerə göndərilmir.">
   <link rel="icon" href="favicon.png">
+  <link rel="preload" href="fonts/inter-display-700.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="top">
-    <a class="brand" href="./"><img src="favicon.png" alt="" width="24" height="24">Xəttat</a>
-    <a class="top-link" href="https://github.com/Hasanov57/Xettat">GitHub</a>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="./"><img src="favicon.png" alt="" width="22" height="22">Xəttat</a>
+      <nav class="nav-links" aria-label="Bölmələr">
+        <a href="#demo">Sınayın</a>
+        <a href="#features">İmkanlar</a>
+        <a class="btn btn-dark btn-sm" href="#install">Yüklə</a>
+      </nav>
+    </div>
   </header>
 
   <main>
-    <section class="intro">
-      <h1>İngilis klaviaturası ilə yazın, Xəttat düzəltsin.</h1>
-      <p>ə, ı, ö, ü, ç, ş, ğ hərflərini cümlənin mənasına görə bərpa edir. Model brauzerinizdə işləyir, mətniniz heç yerə göndərilmir.</p>
+    <section id="hero" class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="pill"><span class="pill-dot" aria-hidden="true"></span>Chrome, Edge və Brave üçün</p>
+          <h1>İngilis klaviaturası ilə yazın. Hərfləri Xəttat düzəltsin.</h1>
+          <p class="lead">ə, ı, ö, ü, ç, ş, ğ hərflərini cümlənin mənasına görə özü qoyur. Hər saytda işləyir, mətniniz kompüterinizdən çıxmır.</p>
+          <div class="cta">
+            <a class="btn btn-dark" href="#install">Brauzerə əlavə et</a>
+            <a class="btn btn-outline" href="#demo">Özünüz sınayın</a>
+          </div>
+        </div>
 
-      <div class="demo">
-        <textarea id="input" rows="4" spellcheck="false" aria-label="Sizin mətniniz">sabah seher saat 9-da seherin merkezinde gorusek</textarea>
-        <output id="output" aria-live="polite"></output>
-        <div class="demo-bar">
-          <button id="restore" type="button" disabled>Düzəlt</button>
-          <button id="copy" type="button" class="ghost">Kopyala</button>
-          <span id="status" role="status"></span>
-          <button id="retry" type="button" class="ghost" hidden>Yenidən cəhd et</button>
-          <a id="report" class="report" href="https://github.com/Hasanov57/Xettat/issues/new" target="_blank" rel="noopener" hidden>Səhv var?</a>
+        <figure class="composer" aria-label="Nümunə: yazılan mətn və Xəttat-ın düzəltdiyi variant">
+          <div class="composer-head">
+            <span class="avatar" aria-hidden="true">A</span>
+            <div><strong>Aysel</strong><span>indi yazır…</span></div>
+          </div>
+          <div class="composer-body">
+            <p class="typed"><span id="hero-text">uzumun suyu uzume sicradi</span><span class="caret" aria-hidden="true"></span></p>
+          </div>
+          <figcaption class="composer-foot">
+            <span class="kbd-row"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>Space</kbd></span>
+            <span class="badge" id="hero-badge" hidden></span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="examples" class="section">
+      <div class="wrap">
+        <h2>Harada yazırsınızsa, orada.</h2>
+        <p class="section-lead">Mesaj, məktub, axtarış. Xəttat mətni yazdığınız yerdə düzəldir, kopyalayıb başqa yerə aparmaq lazım deyil.</p>
+        <div class="scenes">
+          <article class="scene scene-chat">
+            <h3>Mesajlaşma</h3>
+            <div class="bubble"><span data-from="salam, necesen? axsham gorusek?" data-to="salam, necəsən? axşam görüşək?">salam, necesen? axsham gorusek?</span></div>
+            <div class="bubble bubble-in">Olar, saat 7-də</div>
+          </article>
+          <article class="scene scene-mail">
+            <h3>E-poçt</h3>
+            <div class="field"><span class="field-label">Mövzu</span><span data-from="Gelecek heftenin plani" data-to="Gələcək həftənin planı">Gelecek heftenin plani</span></div>
+            <div class="field field-body"><span data-from="Salam, cedveli bu gun gonderecem." data-to="Salam, cədvəli bu gün göndərəcəm.">Salam, cedveli bu gun gonderecem.</span></div>
+          </article>
+          <article class="scene scene-search">
+            <h3>Axtarış</h3>
+            <div class="search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="m14 14 4 4"/></svg><span data-from="en yaxsi kitablar 2026" data-to="ən yaxşı kitablar 2026">en yaxsi kitablar 2026</span></div>
+            <ul class="results" aria-hidden="true"><li></li><li></li><li></li></ul>
+          </article>
         </div>
       </div>
     </section>
 
-    <section id="install" class="install">
-      <h2>Brauzer üçün genişləndirmə</h2>
-      <p>İstənilən saytda mətn yazdığınız yerdə <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>Space</kbd> basın və ya sağ klik edib «Xəttat ilə düzəlt» seçin. Chrome, Edge, Brave və Opera-da işləyir.</p>
-      <a class="button-primary" href="download/xettat-chrome.zip" download>Xəttat-ı yüklə</a>
-      <span class="file-note">ZIP, 5,5 MB</span>
+    <section id="demo" class="section section-muted">
+      <div class="wrap">
+        <h2>Özünüz yoxlayın.</h2>
+        <p class="section-lead">Model bu səhifədə, sizin brauzerinizdə işləyir. Yazdığınız heç nə serverə getmir.</p>
+        <div class="demo card">
+          <textarea id="input" rows="3" spellcheck="false" aria-label="Sizin mətniniz">sabah seher saat 9-da gorusek, meeting linkini share edersen?</textarea>
+          <output id="output" aria-live="polite"></output>
+          <div class="demo-bar">
+            <button id="restore" class="btn btn-dark btn-sm" type="button" disabled>Düzəlt</button>
+            <button id="copy" class="btn btn-ghost btn-sm" type="button">Kopyala</button>
+            <span id="status" role="status"></span>
+            <button id="retry" class="btn btn-ghost btn-sm" type="button" hidden>Yenidən cəhd et</button>
+            <a id="report" class="report" href="https://github.com/Hasanov57/Xettat/issues/new" target="_blank" rel="noopener" hidden>Səhv var?</a>
+          </div>
+        </div>
+        <p class="hint"><kbd>Ctrl</kbd> + <kbd>Enter</kbd> ilə də düzəldə bilərsiniz.</p>
+      </div>
+    </section>
 
-      <h3>Quraşdırma</h3>
-      <ol class="steps">
-        <li>Yüklədiyiniz ZIP faylını açın: sağ klik, «Extract All». Açılan qovluğu silməyin, Xəttat oradan işləyir.</li>
-        <li>Brauzerin ünvan sətrinə <code>chrome://extensions</code> yazın (Edge-də <code>edge://extensions</code>).</li>
-        <li>Sağ yuxarı küncdə «Developer mode» açarını yandırın.</li>
-        <li>«Load unpacked» düyməsini basın və açdığınız qovluğu seçin.</li>
-        <li>Alətlər panelindəki tapmaca işarəsindən Xəttat-ı sancın ki, həmişə görünsün.</li>
-      </ol>
-      <p class="aside">Yeni versiyanı quraşdırmaq üçün qovluğu yenisi ilə əvəz edin və <code>chrome://extensions</code> səhifəsində Xəttat-ın yeniləmə düyməsini basın. Chrome Web Store hələ Azərbaycandan qeydiyyat qəbul etmir, ona görə genişləndirməni birbaşa buradan paylayırıq.</p>
+    <section id="features" class="section">
+      <div class="wrap">
+        <h2>Hərfləri tanıyır, mənanı da.</h2>
+        <p class="section-lead">Sadə əvəzetmə cədvəli deyil. Neyron şəbəkə cümləni bütöv oxuyur və hər hərf üçün qərar verir.</p>
+        <dl class="features">
+          <div class="feature">
+            <dt>Mənaya görə seçir</dt>
+            <dd>Eyni yazılış, fərqli söz: hansının nəzərdə tutulduğunu cümlədən anlayır.</dd>
+            <dd class="ex"><span class="from">seher yemeyi</span><span class="to">səhər yeməyi</span></dd>
+            <dd class="ex"><span class="from">seherin merkezi</span><span class="to">şəhərin mərkəzi</span></dd>
+          </div>
+          <div class="feature">
+            <dt>sh, ch, gh və ə yerinə a da olar</dt>
+            <dd>Hərfi necə yazmağa öyrəşmisinizsə, elə yazın.</dd>
+            <dd class="ex"><span class="from">shirin chay</span><span class="to">şirin çay</span></dd>
+            <dd class="ex"><span class="from">manim adim</span><span class="to">mənim adım</span></dd>
+          </div>
+          <div class="feature">
+            <dt>İngilis sözlərinə toxunmur</dt>
+            <dd>Gündəlik yazıdakı ingilis sözləri, linklər, e-poçtlar, @adlar və #teqlər olduğu kimi qalır.</dd>
+            <dd class="ex"><span class="from">meeting-den sonra sene yazaram</span><span class="to">meeting-dən sonra sənə yazaram</span></dd>
+          </div>
+          <div class="feature">
+            <dt>Mətniniz sizdə qalır</dt>
+            <dd>4 MB-lıq model kompüterinizdə işləyir. İnternet olmasa da düzəldir, heç bir mətn serverə göndərilmir.</dd>
+          </div>
+        </dl>
+
+        <div class="stats" aria-label="Göstəricilər">
+          <div><strong>98,6%</strong><span>real mesajlarda söz dəqiqliyi</span></div>
+          <div><strong>~5 ms</strong><span>bir cümlə, adi prosessorda</span></div>
+          <div><strong>4 MB</strong><span>model, tam oflayn</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="install" class="section section-muted">
+      <div class="wrap install-grid">
+        <div>
+          <h2>Bir dəqiqəyə quraşdırın.</h2>
+          <p class="section-lead">Chrome Web Store hələ Azərbaycandan qeydiyyat qəbul etmir, ona görə genişləndirməni birbaşa buradan paylayırıq.</p>
+          <a class="btn btn-dark" href="download/xettat-chrome.zip" download>Xəttat-ı yüklə</a>
+          <span class="file-note">ZIP, 5,5 MB, versiya 1.0.0</span>
+        </div>
+        <div class="card steps-card">
+          <h3>Quraşdırma</h3>
+          <ol class="steps">
+            <li>Yüklədiyiniz ZIP faylını açın: sağ klik, «Extract All». Açılan qovluğu silməyin, Xəttat oradan işləyir.</li>
+            <li>Ünvan sətrinə <code>chrome://extensions</code> yazın (Edge-də <code>edge://extensions</code>).</li>
+            <li>Sağ yuxarı küncdə «Developer mode» açarını yandırın.</li>
+            <li>«Load unpacked» düyməsini basın və açdığınız qovluğu seçin.</li>
+            <li>İstənilən saytda <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>Space</kbd> basın və ya sağ klik edib «Xəttat ilə düzəlt» seçin.</li>
+          </ol>
+          <p class="aside">Yeni versiya çıxanda qovluğu yenisi ilə əvəz edin və <code>chrome://extensions</code> səhifəsində Xəttat-ın yeniləmə düyməsini basın.</p>
+        </div>
+      </div>
     </section>
   </main>
+
+  <footer id="contact" class="footer">
+    <div class="wrap footer-grid">
+      <div>
+        <a class="brand" href="./"><img src="favicon.png" alt="" width="22" height="22">Xəttat</a>
+        <p>DLE-AI-202 Deep Learning final layihəsi, Komanda 14.</p>
+      </div>
+      <nav aria-label="Əlaqə">
+        <h3>Əlaqə</h3>
+        <a href="https://github.com/Hasanov57/Xettat">Mənbə kodu və texniki təfərrüatlar (GitHub)</a>
+        <a href="https://github.com/Hasanov57/Xettat/issues/new">Səhv bildirin</a>
+        <a href="https://github.com/Hasanov57/Xettat/blob/main/PRIVACY.md">Məxfilik siyasəti</a>
+      </nav>
+      <span class="version">Beta <strong>v1.0.0</strong></span>
+    </div>
+  </footer>
   <div id="spell-menu" class="spell-menu" role="menu" hidden></div>
 
-  <footer>Deep Learning final layihəsi, Team 14, 2026</footer>
+  <script type="module" src="landing.js"></script>
   <script type="module" src="app.js"></script>
 </body>
 </html>
