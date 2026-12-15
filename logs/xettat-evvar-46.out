@@ -1,0 +1,12 @@
+std 5000
+digraph 5000
+a 5000
+mixed 5000
+english 5000
+{"char_acc": 0.994165170556553, "word_acc": 0.9867290329598608, "ambig_word_acc": 0.9891960001072357, "sentence_acc": 0.8872, "wer": 0.01195141065830721, "corruption_rate": 0.0, "a_false_conversion_rate": 0.0, "english_corruption_rate": 0.0, "n_sentences": 5000, "latency_ms_per_sentence_cpu": 29.18583994032815, "params": 3960833, "ckpt_mb": 15.849279, "ckpt": "/data/teams/team14/checkpoints/bilstm_mix/best.pt", "split": "val", "tag": "var_std"}
+{"char_acc": 0.7685143626570916, "word_acc": 0.8161100837593821, "ambig_word_acc": 0.8039142091152816, "sentence_acc": 0.2054, "wer": 0.16560540752351097, "corruption_rate": 0.0, "a_false_conversion_rate": 0.0, "english_corruption_rate": 0.0, "n_sentences": 5000, "latency_ms_per_sentence_cpu": 32.146629738854244, "params": 3960833, "ckpt_mb": 15.849279, "ckpt": "/data/teams/team14/checkpoints/bilstm_mix/best.pt", "split": "val", "tag": "var_digraph"}
+{"char_acc": 0.7032773358856728, "word_acc": 0.5851916313136807, "ambig_word_acc": 0.5394391120167301, "sentence_acc": 0.0704, "wer": 0.3735632183908046, "corruption_rate": 0.0, "a_false_conversion_rate": 0.0, "english_corruption_rate": 0.0, "n_sentences": 5000, "latency_ms_per_sentence_cpu": 29.506454699439928, "params": 3960833, "ckpt_mb": 15.849279, "ckpt": "/data/teams/team14/checkpoints/bilstm_mix/best.pt", "split": "val", "tag": "var_a"}
+{"char_acc": 0.8315335771144935, "word_acc": 0.7844011748069183, "ambig_word_acc": 0.7726105327110546, "sentence_acc": 0.1934, "wer": 0.19416144200626959, "corruption_rate": 0.0, "a_false_conversion_rate": 0.0, "english_corruption_rate": 0.0, "n_sentences": 5000, "latency_ms_per_sentence_cpu": 30.888873860239983, "params": 3960833, "ckpt_mb": 15.849279, "ckpt": "/data/teams/team14/checkpoints/bilstm_mix/best.pt", "split": "val", "tag": "var_mixed"}
+{"char_acc": 0.9906108491667056, "word_acc": 0.9777903866418092, "ambig_word_acc": 0.9808704453441296, "sentence_acc": 0.7792, "wer": 0.020170195223933336, "corruption_rate": 0.0, "a_false_conversion_rate": 0.0, "english_corruption_rate": 0.08804185351270553, "n_sentences": 5000, "latency_ms_per_sentence_cpu": 34.9172671395354, "params": 3960833, "ckpt_mb": 15.849279, "ckpt": "/data/teams/team14/checkpoints/bilstm_mix/best.pt", "split": "val", "tag": "var_english"}
+[pipeline] submitting: sbatch slurm/train.sbatch configs/bilstm_v2.yaml bilstm_v2
+Submitted batch job 47

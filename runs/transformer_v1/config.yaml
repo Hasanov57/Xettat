@@ -1,0 +1,28 @@
+ckpt_root: /data/teams/team14/checkpoints
+data:
+  augment: true
+  dir: data/processed
+  max_len: 512
+  val_subset: 5000
+model:
+  d_model: 256
+  dropout: 0.1
+  ff: 1024
+  heads: 4
+  layers: 6
+  max_len: 512
+  type: transformer
+runs_root: runs
+seed: 42
+train:
+  batch_size: 128
+  ckpt_every: 1000
+  eval_every: 2000
+  grad_clip: 1.0
+  log_every: 100
+  lr: 0.0005
+  max_steps: 80000
+  num_workers: 4
+  patience: 6
+  warmup_steps: 2000
+  weight_decay: 0.01

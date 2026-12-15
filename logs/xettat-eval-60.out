@@ -1,0 +1,2 @@
+{"char_acc": 0.9939338469647353, "word_acc": 0.985844734513506, "ambig_word_acc": 0.9891062115207355, "sentence_acc": 0.8777990486135282, "wer": 0.012746766748548986, "corruption_rate": 0.0, "a_false_conversion_rate": 0.0, "english_corruption_rate": 0.0, "n_sentences": 34476, "latency_ms_per_sentence_cpu": 44.041003689635545, "params": 3960833, "ckpt_mb": 15.849343, "ckpt": "/data/teams/team14/checkpoints/bilstm_mix_s44/best.pt", "split": "val", "tag": ""}
+[pipeline] queue empty - all stages done

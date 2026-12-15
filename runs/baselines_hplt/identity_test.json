@@ -1,0 +1,57 @@
+{
+  "char_acc": 0.5392718625714825,
+  "word_acc": 0.29734740100801865,
+  "ambig_word_acc": 0.24785461416881974,
+  "sentence_acc": 0.0,
+  "wer": 0.6466646149843664,
+  "corruption_rate": 0.0,
+  "a_false_conversion_rate": 0.0,
+  "english_corruption_rate": 0.0,
+  "per_pair": {
+    "e/ə": {
+      "p": 0.0,
+      "r": 0.0,
+      "f1": 0.0,
+      "support": 751241
+    },
+    "i/ı": {
+      "p": 0.0,
+      "r": 0.0,
+      "f1": 0.0,
+      "support": 299978
+    },
+    "o/ö": {
+      "p": 0.0,
+      "r": 0.0,
+      "f1": 0.0,
+      "support": 57119
+    },
+    "u/ü": {
+      "p": 0.0,
+      "r": 0.0,
+      "f1": 0.0,
+      "support": 134573
+    },
+    "c/ç": {
+      "p": 0.0,
+      "r": 0.0,
+      "f1": 0.0,
+      "support": 58611
+    },
+    "s/ş": {
+      "p": 0.0,
+      "r": 0.0,
+      "f1": 0.0,
+      "support": 115921
+    },
+    "g/ğ": {
+      "p": 0.0,
+      "r": 0.0,
+      "f1": 0.0,
+      "support": 39765
+    }
+  },
+  "n_sentences": 100626,
+  "latency_ms_per_sentence_cpu": 6.502773660865152e-05,
+  "model": "identity"
+}

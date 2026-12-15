@@ -1,0 +1,5 @@
+GPU 0: NVIDIA A100 80GB PCIe (UUID: GPU-1ab3b51d-33e5-c2aa-337d-84318fc77ff8)
+  MIG 1g.20gb     Device  0: (UUID: MIG-129faf67-ae57-5db0-bb69-68821b7e942a)
+cuda True NVIDIA A100 80GB PCIe MIG 1g.20gb
+........................................                                                                                                                                        [100%]
+40 passed in 4.24s

@@ -1,0 +1,3 @@
+{"char_acc": 0.9944057742107293, "word_acc": 0.9876669486810418, "ambig_word_acc": 0.9897666438719233, "sentence_acc": 0.8893385268461071, "wer": 0.011354763952050102, "corruption_rate": 0.0, "n_sentences": 85748, "latency_ms_per_sentence_cpu": 42.280439019959886, "params": 3960833, "ckpt_mb": 15.849279, "ckpt": "/data/teams/team14/checkpoints/bilstm_v1/best.pt", "split": "val", "tag": "hplt"}
+[pipeline] submitting: sbatch slurm/train.sbatch configs/bilstm_mix.yaml bilstm_mix
+Submitted batch job 40

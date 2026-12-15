@@ -1,0 +1,2 @@
+{"char_acc": 0.9943153600398829, "word_acc": 0.9866510636738242, "ambig_word_acc": 0.9899851819585483, "sentence_acc": 0.8804675716440422, "wer": 0.012020670177705063, "corruption_rate": 0.0, "n_sentences": 34476, "latency_ms_per_sentence_cpu": 20.67485042993212, "params": 4902145, "ckpt_mb": 19.633661, "ckpt": "/data/teams/team14/checkpoints/transformer_v1/best.pt", "split": "val"}
+[pipeline] queue empty - all stages done

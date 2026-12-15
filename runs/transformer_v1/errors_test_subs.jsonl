@@ -1,0 +1,128 @@
+{"input": "- Ey, camaata menden salam de.", "pred": "- Ey, camaata məndən salam də.", "target": "- Ey, camaata məndən salam de."}
+{"input": "Paxmelsen deyesen, ya...", "pred": "Paxmelşən deyəsən, ya...", "target": "Paxmelsən deyəsən, ya..."}
+{"input": "Burda biraz oturub, uhu", "pred": "Burda biraz oturub, uhu", "target": "Burda biraz oturub, ühü"}
+{"input": "Yaxsi ki, yeni, sadam ki, danisa bilirik.", "pred": "Yaxşı ki, yəni, sadam ki, danışa bilirik.", "target": "Yaxşı ki, yəni, şadam ki, danışa bilirik."}
+{"input": "- Etmesem yaxsi olar.", "pred": "- Etməşəm yaxşı olar.", "target": "- Etməsəm yaxşı olar."}
+{"input": "- He, isteyirsen.", "pred": "- He, istəyirsən.", "target": "- Hə, istəyirsən."}
+{"input": "bes novbeti defe nece...", "pred": "beş növbəti dəfə necə...", "target": "bəs növbəti dəfə necə..."}
+{"input": "el formasinda bir cihazin var?", "pred": "el formasında bir cihazın var?", "target": "əl formasında bir cihazın var?"}
+{"input": "Men cenab Misiksem!", "pred": "Mən cənab Mişiksem!", "target": "Mən cənab Misiksəm!"}
+{"input": "- Men cenab Misiksem!", "pred": "- Mən cənab Mişiksəm!", "target": "- Mən cənab Misiksəm!"}
+{"input": "Tanrim, Morti, bu ne darixidrici serguzest baslangincidir.", "pred": "Tanrım, Morti, bu nə darıxıdrici sərgüzəşt başlanğıncıdır.", "target": "Tanrım, Morti, bu nə darıxıdrıcı sərgüzəşt başlanğıncıdır."}
+{"input": "He, men ugur qazandim, bes qazanmasaydim...", "pred": "Hə, mən uğur qazandım, beş qazanmasaydım...", "target": "Hə, mən uğur qazandım, bəs qazanmasaydım..."}
+{"input": "Yeniden cehd et ve basini asagi tut.", "pred": "Yenidən cəhd ət və başını aşağı tut.", "target": "Yenidən cəhd et və başını aşağı tut."}
+{"input": "Ciyinlerimi duzeldim yoxsa basimi asagi tutum?", "pred": "Çiyinlərimi düzəldim yoxsa basımı aşağı tutum?", "target": "Çiyinlərimi düzəldim yoxsa başımı aşağı tutum?"}
+{"input": "Men cenab Misiksem.", "pred": "Mən cənab Mişiksem.", "target": "Mən cənab Misiksəm."}
+{"input": "Salam, cenab Misiksem!", "pred": "Salam, cənab Mişiksem!", "target": "Salam, cənab Misiksəm!"}
+{"input": "Niye evine girib, onu soyub oldurmuruk?\"", "pred": "Niyə evinə girib, onu soyüb öldürmürük?\"", "target": "Niyə evinə girib, onu soyub öldürmürük?\""}
+{"input": "Esitdim ki, Venesa Vaysi gormeye getmisen.", "pred": "Eşitdim ki, Venesa Vaysi görməyə getmisən.", "target": "Eşitdim ki, Venesa Vaysı görməyə getmisən."}
+{"input": "Bundan sonra sen pulsuz yeyirsen.", "pred": "Bundan sonra şən pulsuz yeyirsən.", "target": "Bundan sonra sən pulsuz yeyirsən."}
+{"input": "Komeyim deydiyi ucun sadam.", "pred": "Köməyim dəydiyi üçün sadam.", "target": "Köməyim dəydiyi üçün şadam."}
+{"input": "- Axir ki, tepiyi vurusan, he?", "pred": "- Axır ki, təpiyi vuruşan, hə?", "target": "- Axır ki, təpiyi vurusan, hə?"}
+{"input": "Bilirem ki, senlik idi.", "pred": "Bilirəm ki, şənlik idi.", "target": "Bilirəm ki, sənlik idi."}
+{"input": "Yeni, hele de mene s*kis geldiyine inana bilmirem.", "pred": "Yəni, hələ də mənə s*kis gəldiyinə inana bilmirəm.", "target": "Yəni, hələ də mənə s*kiş gəldiyinə inana bilmirəm."}
+{"input": "Menim ne vecime?", "pred": "Mənim nə vəcimə?", "target": "Mənim nə vecimə?"}
+{"input": "Cunki sen saxtasan, Cip.", "pred": "Çünki sən şaxtaşan, Çip.", "target": "Çünki sən saxtasan, Çip."}
+{"input": "Ve heqiqet saxtani...", "pred": "Və həqiqət şaxtanı...", "target": "Və həqiqət saxtanı..."}
+{"input": "- Onun adi Lorna Bovdur.", "pred": "- Onun adı Lorna Bovdür.", "target": "- Onun adı Lorna Bovdur."}
+{"input": "Bir qram da deyisilmemisem, Qoders.", "pred": "Bir qram da dəyişilməmişəm, Qoders.", "target": "Bir qram da dəyişilməmisəm, Qoders."}
+{"input": "Senin sirrin S.H Sirketinde sirr olaraq cox qalmayacaq.", "pred": "Sənin sirrin S.H Şirkətində sirr olaraq çox qalmayacaq.", "target": "Sənin sirrin Ş.H Şirkətində sirr olaraq çox qalmayacaq."}
+{"input": "Eger men sirketin sirlerini Deleyniye verende tutulsam...", "pred": "Əgər mən şirkətin sirlərini Deleyniyə verəndə tutulşam...", "target": "Əgər mən şirkətin sirlərini Deleyniyə verəndə tutulsam..."}
+{"input": "S.H ve Kral arasindaki parcalanma ne qeder boyukdur?", "pred": "S.H və Kral arasındakı parçalanma nə qədər böyükdür?", "target": "Ş.H və Kral arasındakı parçalanma nə qədər böyükdür?"}
+{"input": "Yeni vaxti gelende ve Sirket cokende", "pred": "Yeni vaxtı gələndə və Şirkət çökəndə", "target": "Yəni vaxtı gələndə və Şirkət çökəndə"}
+{"input": "Ingiltereni terk etmeyin bir hipnozcunun barmaq saqqildatmasiyla oldu.", "pred": "İngiltərəni tərk etməyin bir hipnozçunun barmaq saqqıldatmasıyla oldu.", "target": "İngiltərəni tərk etməyin bir hipnozçunun barmaq şaqqıldatmasıyla oldu."}
+{"input": "Etrafimizi saran kifayet qeder xeyanet var,", "pred": "Ətrafımızı şaran kifayət qədər xəyanət var,", "target": "Ətrafımızı saran kifayət qədər xəyanət var,"}
+{"input": "Xahis edirem basa dus ki, bundan sonra mekublarini", "pred": "Xahiş edirəm başa duş ki, bundan sonra məkublarını", "target": "Xahiş edirəm başa düş ki, bundan sonra məkublarını"}
+{"input": "Bununla bele, vesiyyetine gore ne S.H Sirketi ne de Kral", "pred": "Bununla belə, vəsiyyətinə görə nə S.H Şirkəti nə də Kral", "target": "Bununla belə, vəsiyyətinə görə nə Ş.H Şirkəti nə də Kral"}
+{"input": "yeni taxtalar gedenden sonra biz perdeleri asa bileceyik.", "pred": "yeni taxtalar gedəndən sonra biz pərdələri aşa biləcəyik.", "target": "yəni taxtalar gedəndən sonra biz pərdələri asa biləcəyik."}
+{"input": "Onu da bilmelisen ki, men cox tehlukeli adamam.", "pred": "Onu da bilməlişən ki, mən çox təhlükəli adamam.", "target": "Onu da bilməlisən ki, mən çox təhlükəli adamam."}
+{"input": "eger Meyden Leyn kucesinde olmayibsa.", "pred": "əgər Meydən Leyn küçəsində olmayıbsa.", "target": "əgər Meyden Leyn küçəsində olmayıbsa."}
+{"input": "isime yaramayan torpaq parcasi.", "pred": "isimə yaramayan torpaq parçası.", "target": "işimə yaramayan torpaq parçası."}
+{"input": "Duz ve soxulcanlar icine isleyecek, ve siz Afrikada batacaqsiniz.", "pred": "Düz və soxulcanlar içinə işləyəcək, və siz Afrikada batacaqsınız.", "target": "Duz və soxulcanlar içinə işləyəcək, və siz Afrikada batacaqsınız."}
+{"input": "Menim isim Afrikada deyil axi, qerb terefdedir.", "pred": "Mənim isim Afrikada deyil axı, qərb tərəfdədir.", "target": "Mənim işim Afrikada deyil axı, qərb tərəfdədir."}
+{"input": "Marti, cox gec deyilse mene de...", "pred": "Marti, çox gec deyilsə mənə də...", "target": "Marti, çox gec deyilsə mənə de..."}
+{"input": "Yeni hezz alacaqsiniz usaqlar.", "pred": "Yeni həzz alacaqsınız uşaqlar.", "target": "Yəni həzz alacaqsınız uşaqlar."}
+{"input": "Yeni, guneye baxir, duzdur?", "pred": "Yəni, günəyə baxır, düzdür?", "target": "Yəni, güneyə baxır, düzdür?"}
+{"input": "Mence Marti ve men danismaliyiq.", "pred": "Mənce Marti və mən danışmalıyıq.", "target": "Məncə Marti və mən danışmalıyıq."}
+{"input": "Komputerinin ekranini gordum.", "pred": "Kompüterinin ekranını gördüm.", "target": "Komputerinin ekranını gördüm."}
+{"input": "- Bu qeder besdir.", "pred": "- Bu qədər besdir.", "target": "- Bu qədər bəsdir."}
+{"input": "Marti Bord, menim en yaxin dostumsan.", "pred": "Marti Bord, mənim ən yaxın dostumsan.", "target": "Marti Börd, mənim ən yaxın dostumsan."}
+{"input": "- Kesin, ikiniz de.", "pred": "- Keşin, ikiniz də.", "target": "- Kəsin, ikiniz də."}
+{"input": "Onu mene ver, yemeyini ye ve qardasini da tek burax.", "pred": "Onu mənə ver, yeməyini yə və qardaşını da tək burax.", "target": "Onu mənə ver, yeməyini ye və qardaşını da tək burax."}
+{"input": "Ona hec vaxt hec ne demirsiniz.", "pred": "Ona heç vaxt heç nə dəmirsiniz.", "target": "Ona heç vaxt heç nə demirsiniz."}
+{"input": "Ve sonra da Conahi dis hekimine apardim.", "pred": "Və sonra da Conahi diş həkiminə apardım.", "target": "Və sonra da Conahı diş həkiminə apardım."}
+{"input": "Bilirsen, Sarlet, nece gundur...", "pred": "Bilirsən, Şarlet, necə gündür...", "target": "Bilirsən, Şarlet, neçə gündür..."}
+{"input": "Brus sadece \"eylence\" idise butun bunlari niye edirdik?", "pred": "Brüs sadəcə \"əyləncə\" idisə bütün bunları niyə edirdik?", "target": "Brus sadəcə \"əyləncə\" idisə bütün bunları niyə edirdik?"}
+{"input": "Martin Bord hardadir?", "pred": "Martin Bord hardadır?", "target": "Martin Börd hardadır?"}
+{"input": "Soyadi Bord olmayan hec kim o otaga girmir.", "pred": "Soyadı Bord olmayan heç kim o otağa girmir.", "target": "Soyadı Börd olmayan heç kim o otağa girmir."}
+{"input": "- Hec ele dusunmurem, Vendi.", "pred": "- Heç elə düşünmürəm, Vəndi.", "target": "- Heç elə düşünmürəm, Vendi."}
+{"input": "Yeni xahis edirem, mene dememis hec neye qol cekme.", "pred": "Yeni xahiş edirəm, mənə deməmiş heç nəyə qol çəkmə.", "target": "Yəni xahiş edirəm, mənə deməmiş heç nəyə qol çəkmə."}
+{"input": "Men Brusu tutmali idim.", "pred": "Mən Brüsu tutmalı idim.", "target": "Mən Brusu tutmalı idim."}
+{"input": "Reqemler menim isim idi.", "pred": "Rəqəmlər mənim isim idi.", "target": "Rəqəmlər mənim işim idi."}
+{"input": "Ancaq aglim basqa yerde idi, Vendi.", "pred": "Ancaq ağlım başqa yerdə idi, Vəndi.", "target": "Ancaq ağlım başqa yerdə idi, Vendi."}
+{"input": "Maraqlidir, goresen yoldasimi kim s*kir.", "pred": "Maraqlıdır, görəsən yoldaşımı kim ş*kir.", "target": "Maraqlıdır, görəsən yoldaşımı kim s*kir."}
+{"input": "Yeni yaddasim cox yaxsidir.", "pred": "Yeni yaddaşım çox yaxşıdır.", "target": "Yəni yaddaşım çox yaxşıdır."}
+{"input": "Ac lenete gelmis qapini!", "pred": "Ac lənətə gəlmiş qapını!", "target": "Aç lənətə gəlmiş qapını!"}
+{"input": "hamisi senindir, bas ye hamisini.", "pred": "hamısı sənindir, baş yə hamısını.", "target": "hamısı sənindir, bas ye hamısını."}
+{"input": "Salam, men Sem Dermodiyem.", "pred": "Salam, mən Sem Dermodiyem.", "target": "Salam, mən Sem Dermodiyəm."}
+{"input": "Yox, lazim deyil, Vendi.", "pred": "Yox, lazım deyil, Vəndi.", "target": "Yox, lazım deyil, Vendi."}
+{"input": "Bu kagiz parcasinda Delin e", "pred": "Bu kağız parçasında Delin ə", "target": "Bu kağız parçasında Delin e"}
+{"input": "Uc saat sonra senden serife zeng etmeyini isteyirem,", "pred": "Üç saat sonra səndən şərifə zəng etməyini istəyirəm,", "target": "Üç saat sonra səndən şerifə zəng etməyini istəyirəm,"}
+{"input": "ve serife menim geri qayitmadigimi ve narahat oldugunu", "pred": "və şərifə mənim geri qayıtmadığımı və narahat olduğunu", "target": "və şerifə mənim geri qayıtmadığımı və narahat olduğunu"}
+{"input": "Men Svitvater Blafa yaxin Horssu Bendde gezirdim.", "pred": "Mən Svitvater Blafa yaxın Horssu Benddə gəzirdim.", "target": "Mən Svitvater Blafa yaxın Horsşu Benddə gəzirdim."}
+{"input": "- Horssu Bend...", "pred": "- Horssu Bend...", "target": "- Horsşu Bend..."}
+{"input": "ve sonra da senden Dele derhal e", "pred": "və sonra da səndən Dələ dərhal e", "target": "və sonra da səndən Delə dərhal e"}
+{"input": "-iki gozlenilmez sualim var.", "pred": "-iki gözlənilməz şualım var.", "target": "-iki gözlənilməz sualım var."}
+{"input": "Onlar nece defe odenis edibler?", "pred": "Onlar necə dəfə ödəniş ediblər?", "target": "Onlar neçə dəfə ödəniş ediblər?"}
+{"input": "Bes heqiqeten qezadirsa.", "pred": "Beş həqiqətən qəzadırsa.", "target": "Bəs həqiqətən qəzadırsa."}
+{"input": "Sag olun, serif.", "pred": "Sağ olun, şərif.", "target": "Sağ olun, şerif."}
+{"input": "Maliniz Missuride, Cedin 310", "pred": "Maliniz Missuridə, Cedin 310", "target": "Malınız Missuridə, Cedin 310"}
+{"input": "-cu Bolmesindedir.", "pred": "-cü Bölməsindədir.", "target": "-cu Bölməsindədir."}
+{"input": "Marti Bord olub", "pred": "Marti Bord olub", "target": "Marti Börd ölüb"}
+{"input": "Nece duzeldeceyimi bilirem.", "pred": "Necə düzəldəcəyimi bilirəm.", "target": "Neçə düzəldəcəyimi bilirəm."}
+{"input": "Kesiyin yerini baglamaq ucun stapelden istifade et.", "pred": "Kesiyin yerini bağlamaq üçün ştapeldən istifadə et.", "target": "Kəsiyin yerini bağlamaq üçün ştapeldən istifadə et."}
+{"input": "Sen Ivin yanina getmelisen!", "pred": "Sen İvin yanına getməlisən!", "target": "Sən İvin yanına getməlisən!"}
+{"input": "Qas, icerdesen?", "pred": "Qaş, içərdəsən?", "target": "Qas, içərdəsən?"}
+{"input": "Biz hamimiz aciq.", "pred": "Biz hamımız açıq.", "target": "Biz hamımız acıq."}
+{"input": "15 ilden coxdur ki, polisem.", "pred": "15 ildən çoxdur ki, polisem.", "target": "15 ildən çoxdur ki, polisəm."}
+{"input": "S*kilmis Cerri.", "pred": "Ş*kilmiş Cerri.", "target": "S*kilmiş Cerri."}
+{"input": "Yox, usaq olanda itim olmusdu.", "pred": "Yox, uşaq olanda itim olmuşdu.", "target": "Yox, uşaq olanda itim ölmüşdü."}
+{"input": "\"Hotti ve Blovfis.\"", "pred": "\"Hotti və Blovfis.\"", "target": "\"Hotti və Blovfiş.\""}
+{"input": "Hotti ve Blovfis?", "pred": "Hotti və Blovfis?", "target": "Hotti və Blovfiş?"}
+{"input": "Ayagini cek ustunden!", "pred": "Ayağını çek üstündən!", "target": "Ayağını çək üstündən!"}
+{"input": "Mence sen deyise bilmeyeceyin seyleri qebul etmelisen.", "pred": "Məncə sən dəyişə bilməyəcəyin səyləri qəbul etməlisən.", "target": "Məncə sən dəyişə bilməyəcəyin şeyləri qəbul etməlisən."}
+{"input": "-Sure bilirsen?", "pred": "-Surə bilirsən?", "target": "-Sürə bilirsən?"}
+{"input": "Dani, kemerini bagla.", "pred": "Danı, kəmərini bağla.", "target": "Dani, kəmərini bağla."}
+{"input": "Dani, getmeliyik.", "pred": "Danı, getməliyik.", "target": "Dani, getməliyik."}
+{"input": "Nye bele etdin?", "pred": "Nye belə etdin?", "target": "Nyə belə etdin?"}
+{"input": "Dani, get, yoxsa seni oldurer.", "pred": "Danı, get, yoxsa səni öldürər.", "target": "Dani, get, yoxsa səni öldürər."}
+{"input": "Dani, xahis edirem.", "pred": "Danı, xahiş edirəm.", "target": "Dani, xahiş edirəm."}
+{"input": "-Dedin, sure bilmirsen.", "pred": "-Dedin, surə bilmirsən.", "target": "-Dedin, sürə bilmirsən."}
+{"input": "Sen Tommi ve Billinin atasisan.", "pred": "Sen Tommi və Billinin atasısan.", "target": "Sən Tommi və Billinin atasısan."}
+{"input": "Her seher ise gedende yanindan kecirem, oyun meydancasi bos olur.", "pred": "Hər şəhər isə gedəndə yanından keçirəm, oyun meydançası boş olur.", "target": "Hər səhər işə gedəndə yanından keçirəm, oyun meydançası boş olur."}
+{"input": "Sebebini de, niye?", "pred": "Səbəbini də, niyə?", "target": "Səbəbini de, niyə?"}
+{"input": "Uzun muddetdir itkin olan qardasini goren qiz heyecandan oldu?", "pred": "Uzun müddətdir itkin olan qardaşını görən qız həyəcandan oldu?", "target": "Uzun müddətdir itkin olan qardaşını görən qız həyəcandan öldü?"}
+{"input": "Asan gelen asan geder Amma bunlar hamisi illuziyadir", "pred": "Asan gələn asan gedər Amma bunlar hamısı illüziyadır", "target": "Asan gələn asan gedər Amma bunlar hamısı illuziyadır"}
+{"input": "Eyles, soudan hezz al", "pred": "Eyles, şoudan həzz al", "target": "Əyləş, şoudan həzz al"}
+{"input": "Guldurduyune ve bu qeribe seyi geyindiyine gore cox sagol, ezizim.", "pred": "Güldürdüyünə və bu qəribə şeyi geyindiyinə görə çox sağöl, əzizim.", "target": "Güldürdüyünə və bu qəribə şeyi geyindiyinə görə çox sağol, əzizim."}
+{"input": "Aci biber ve et.", "pred": "Acı bibər və et.", "target": "Acı bibər və ət."}
+{"input": "Mene hec vaxt qardasin haqqinda duz", "pred": "Mənə heç vaxt qardaşın haqqında duz", "target": "Mənə heç vaxt qardaşın haqqında düz"}
+{"input": "- cumle deyil, Brus!", "pred": "- cümlə deyil, Brüs!", "target": "- cümlə deyil, Brus!"}
+{"input": "Cen, bu hec yere getmeyecek.", "pred": "Çən, bu heç yerə getməyəcək.", "target": "Cen, bu heç yerə getməyəcək."}
+{"input": "Seni Brus kimi saxlayan balaca cihazi mene ver.", "pred": "Seni Brüs kimi saxlayan balaca cihazı mənə ver.", "target": "Səni Brus kimi saxlayan balaca cihazı mənə ver."}
+{"input": "Cen, men iilerdir ki, bununla mubarize apariram.", "pred": "Çən, mən iilərdir ki, bununla mübarizə aparıram.", "target": "Cen, mən iilərdir ki, bununla mübarizə aparıram."}
+{"input": "Piksar filmi ac.", "pred": "Piksar filmi ac.", "target": "Piksar filmi aç."}
+{"input": "Gulmeli deyil, Brus.", "pred": "Gülməli deyil, Brüs.", "target": "Gülməli deyil, Brus."}
+{"input": "- Bu ise yaramayacaq!", "pred": "- Bu isə yaramayacaq!", "target": "- Bu işə yaramayacaq!"}
+{"input": "-hazirda hele de Censen?", "pred": "-hazırda hələ də Cənsən?", "target": "-hazırda hələ də Censən?"}
+{"input": "Ve husum uzerimdedir.", "pred": "Və hüşum üzərimdədir.", "target": "Və huşum üzərimdədir."}
+{"input": "Dogrudan, sukanda basqa bir el var imis kimi hiss etmirsen?", "pred": "Doğrudan, sükanda başqa bir el var imiş kimi hiss etmirsən?", "target": "Doğrudan, sükanda başqa bir əl var imiş kimi hiss etmirsən?"}
+{"input": "He, buradaki isim qurtardi, deyesen.", "pred": "Hə, buradakı isim qurtardı, deyəsən.", "target": "Hə, buradakı işim qurtardı, deyəsən."}
+{"input": "Yaxsi, Cen halima nece qayidacagam?", "pred": "Yaxşı, Çen halıma necə qayıdacağam?", "target": "Yaxşı, Cen halıma necə qayıdacağam?"}
+{"input": "Bu nece ise yarayirdi, basa sal gorum.", "pred": "Bu necə isə yarayırdı, başa sal görüm.", "target": "Bu necə işə yarayırdı, başa sal görüm."}
+{"input": "Gun boyu namaste.", "pred": "Gün boyu namastə.", "target": "Gün boyu namaste."}
+{"input": "-Alfi, getmek lazimdir.", "pred": "-Alfı, getmək lazımdır.", "target": "-Alfi, getmək lazımdır."}
+{"input": "Umumiyyetle deyerdi.", "pred": "Ümumiyyətlə deyərdi.", "target": "Ümumiyyətlə dəyərdi."}
+{"input": "Sizin usaginizin suretini.", "pred": "Sizin uşağınızın sürətini.", "target": "Sizin uşağınızın surətini."}
+{"input": "-imitant anlayanda ki, qizi oldu...", "pred": "-imitant anlayanda ki, qızı oldu...", "target": "-imitant anlayanda ki, qızı öldü..."}
+{"input": "Alfi mene dedi ki, o Dan", "pred": "Alfı mənə dedi ki, o Dan", "target": "Alfi mənə dedi ki, o Dan"}

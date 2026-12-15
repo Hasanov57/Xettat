@@ -1,0 +1,2 @@
+[pipeline] submitting: sbatch slurm/eval_variants.sbatch bilstm_v2_s43 val
+Submitted batch job 54

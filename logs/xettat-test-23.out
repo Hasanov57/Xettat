@@ -1,0 +1,43 @@
+GPU 0: NVIDIA A100 80GB PCIe (UUID: GPU-1ab3b51d-33e5-c2aa-337d-84318fc77ff8)
+  MIG 1g.20gb     Device  0: (UUID: MIG-129faf67-ae57-5db0-bb69-68821b7e942a)
+cuda True NVIDIA A100 80GB PCIe MIG 1g.20gb
+.........................F..............                                                                                                                                        [100%]
+====================================================================================== FAILURES =======================================================================================
+________________________________________________________________________________ test_train_and_resume ________________________________________________________________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-team14/pytest-0/test_train_and_resume0'), data_dir = PosixPath('/tmp/pytest-of-team14/pytest-0/test_train_and_resume0/data')
+
+    def test_train_and_resume(tmp_path, data_dir):
+        from xettat.train import main
+    
+        main(["--config", str(_cfg(tmp_path, data_dir, 30)), "--run-id", "dbg"])
+        run = tmp_path / "runs" / "dbg"
+        assert (run / "metrics.jsonl").exists() and (run / "config.yaml").exists()
+        assert (tmp_path / "ckpt" / "dbg" / "last.pt").exists()
+        assert (tmp_path / "ckpt" / "dbg" / "best.pt").exists()
+        n_before = len((run / "metrics.jsonl").read_text().splitlines())
+    
+>       main(["--config", str(_cfg(tmp_path, data_dir, 40)), "--run-id", "dbg"])
+
+tests/test_models.py:75: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src/xettat/train.py:103: in main
+    torch.set_rng_state(st["torch_rng"])
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+new_state = tensor([42,  0,  0,  ...,  0,  0,  0], device='cuda:0', dtype=torch.uint8)
+
+    def set_rng_state(new_state: torch.Tensor) -> None:
+        r"""Sets the random number generator state.
+    
+        .. note:: This function only works for CPU. For CUDA, please use
+            :func:`torch.manual_seed`, which works for both CPU and CUDA.
+    
+        Args:
+            new_state (torch.ByteTensor): The desired state
+        """
+>       default_generator.set_state(new_state)
+E       TypeError: RNG state must be a torch.ByteTensor
+
+../venv/lib/python3.12/site-packages/torch/random.py:19: TypeError
+1 failed, 39 passed in 5.49s

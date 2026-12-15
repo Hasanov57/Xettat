@@ -1,0 +1,36 @@
+GPU 0: NVIDIA A100 80GB PCIe (UUID: GPU-1ab3b51d-33e5-c2aa-337d-84318fc77ff8)
+  MIG 1g.20gb     Device  0: (UUID: MIG-129faf67-ae57-5db0-bb69-68821b7e942a)
+cuda True NVIDIA A100 80GB PCIe MIG 1g.20gb
+..............................................................................                                                                                                  [100%]
+================================================================================== warnings summary ===================================================================================
+../venv/lib/python3.12/site-packages/starlette/testclient.py:37
+  /data/teams/team14/venv/lib/python3.12/site-packages/starlette/testclient.py:37: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+tests/test_export.py::test_export_matches_torch[bilstm]
+tests/test_export.py::test_export_matches_torch[transformer]
+tests/test_export.py::test_export_v2_three_classes
+  /data/teams/team14/venv/lib/python3.12/site-packages/torch/onnx/utils.py:185: DeprecationWarning: The feature will be removed. Please remove usage of this function
+    setup_onnx_logging(verbose) as log_ctx,
+
+tests/test_export.py::test_export_matches_torch[bilstm]
+tests/test_export.py::test_export_v2_three_classes
+  /data/teams/team14/venv/lib/python3.12/site-packages/torch/nn/modules/rnn.py:313: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+    if self.input_size != input.size(-1):
+
+tests/test_export.py::test_export_matches_torch[bilstm]
+tests/test_export.py::test_export_v2_three_classes
+  /data/teams/team14/venv/lib/python3.12/site-packages/torch/nn/modules/rnn.py:346: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+    if hx.size() != expected_hidden_size:
+
+tests/test_export.py::test_export_matches_torch[bilstm]
+tests/test_export.py::test_export_v2_three_classes
+  /data/teams/team14/venv/lib/python3.12/site-packages/torch/onnx/symbolic_opset9.py:4244: UserWarning: Exporting a model to ONNX with a batch_size other than 1, with a variable length with LSTM can cause an error when running the ONNX model with a different batch size. Make sure to save the model with a batch size of 1, or define the initial states (h0/c0) as inputs of the model. 
+    warnings.warn(
+
+tests/test_export.py::test_export_matches_torch[transformer]
+  /data/teams/team14/Xettat/src/xettat/models/char_transformer.py:31: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+    if T > self.max_len:
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+78 passed, 11 warnings in 7.12s

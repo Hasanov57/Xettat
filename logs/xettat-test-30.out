@@ -1,0 +1,185 @@
+GPU 0: NVIDIA A100 80GB PCIe (UUID: GPU-1ab3b51d-33e5-c2aa-337d-84318fc77ff8)
+  MIG 1g.20gb     Device  0: (UUID: MIG-129faf67-ae57-5db0-bb69-68821b7e942a)
+cuda True NVIDIA A100 80GB PCIe MIG 1g.20gb
+.....................FF...........................                                                                                                                              [100%]
+====================================================================================== FAILURES =======================================================================================
+__________________________________________________________________________ test_export_matches_torch[bilstm] __________________________________________________________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-team14/pytest-2/test_export_matches_torch_bils0'), kind = 'bilstm'
+
+    @pytest.mark.parametrize("kind", ["bilstm", "transformer"])
+    def test_export_matches_torch(tmp_path, kind):
+        from xettat.export import main
+    
+        v = CharVocab()
+        m = build_model(CFGS[kind], v.size).eval()
+        ck = tmp_path / "best.pt"
+        torch.save({"model": m.state_dict(), "cfg": {"model": CFGS[kind], "data": {"max_len": 64}}, "vocab": v.to_json()}, ck)
+        out = tmp_path / "exp"
+>       main(["--ckpt", str(ck), "--out", str(out)])
+
+tests/test_export.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src/xettat/export.py:80: in main
+    ref = decisions(run_onnx(onnx_path, r.vocab, texts), texts)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/xettat/export.py:43: in run_onnx
+    rows.append(sess.run(["logits"], {"ids": ids, "mask": np.ones_like(ids, dtype=bool)})[0][0])
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <onnxruntime.capi.onnxruntime_inference_collection.InferenceSession object at 0x7f19a0deebd0>, output_names = ['logits']
+input_feed = {'ids': array([[87, 92, 87, 79, 87, 80,  2, 85, 87, 91, 87,  2, 87, 92, 87, 79,
+        71,  2, 85, 75, 69, 84, 67, 70...ue,  True,  True,  True,  True,  True,  True,  True,  True,
+         True,  True,  True,  True,  True,  True,  True]])}
+run_options = None
+
+    def run(self, output_names, input_feed, run_options=None) -> Sequence[np.ndarray | SparseTensor | list | dict]:
+        """
+        Compute the predictions.
+    
+        :param output_names: name of the outputs
+        :param input_feed: dictionary ``{ input_name: input_value }``
+        :param run_options: See :class:`onnxruntime.RunOptions`.
+        :return: list of results, every result is either a numpy array,
+            a sparse tensor, a list or a dictionary.
+    
+        ::
+    
+            sess.run([output_name], {input_name: x})
+        """
+        self._validate_input(list(input_feed.keys()))
+        if not output_names:
+            output_names = [output.name for output in self._outputs_meta]
+        try:
+>           return self._sess.run(output_names, input_feed, run_options)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           onnxruntime.capi.onnxruntime_pybind11_state.InvalidArgument: [ONNXRuntimeError] : 2 : INVALID_ARGUMENT : Invalid input name: mask
+
+../venv/lib/python3.12/site-packages/onnxruntime/capi/onnxruntime_inference_collection.py:273: InvalidArgument
+-------------------------------------------------------------------------------- Captured stderr call ---------------------------------------------------------------------------------
+[1;31m2026-11-26 18:38:33.587916351 [E:onnxruntime:Default, env.cc:234 ThreadMain] pthread_setaffinity_np failed for thread: 24102, index: 0, mask: {2, 3, }, error code: 22 error msg: Invalid argument. Specify the number of threads explicitly so the affinity is not set.[m
+[1;31m2026-11-26 18:38:33.588367761 [E:onnxruntime:Default, env.cc:234 ThreadMain] pthread_setaffinity_np failed for thread: 24105, index: 3, mask: {8, 9, }, error code: 22 error msg: Invalid argument. Specify the number of threads explicitly so the affinity is not set.[m
+[1;31m2026-11-26 18:38:33.588672074 [E:onnxruntime:Default, env.cc:234 ThreadMain] pthread_setaffinity_np failed for thread: 24103, index: 1, mask: {4, 5, }, error code: 22 error msg: Invalid argument. Specify the number of threads explicitly so the affinity is not set.[m
+[1;31m2026-11-26 18:38:33.589334783 [E:onnxruntime:Default, env.cc:234 ThreadMain] pthread_setaffinity_np failed for thread: 24110, index: 8, mask: {18, 19, }, error code: 22 error msg: Invalid argument. Specify the number of threads explicitly so the affinity is not set.[m
+[1;31m2026-11-26 18:38:33.590322494 [E:onnxruntime:Default, env.cc:234 ThreadMain] pthread_setaffinity_np failed for thread: 24104, index: 2, mask: {6, 7, }, error code: 22 error msg: Invalid argument. Specify the number of threads explicitly so the affinity is not set.[m
+[1;31m2026-11-26 18:38:33.591386349 [E:onnxruntime:Default, env.cc:234 ThreadMain] pthread_setaffinity_np failed for thread: 24111, index: 9, mask: {20, 21, }, error code: 22 error msg: Invalid argument. Specify the number of threads explicitly so the affinity is not set.[m
+[1;31m2026-11-26 18:38:33.592340677 [E:onnxruntime:Default, env.cc:234 ThreadMain] pthread_setaffinity_np failed for thread: 24106, index: 4, mask: {10, 11, }, error code: 22 error msg: Invalid argument. Specify the number of threads explicitly so the affinity is not set.[m
+[1;31m2026-11-26 18:38:33.593331143 [E:onnxruntime:Default, env.cc:234 ThreadMain] pthread_setaffinity_np failed for thread: 24112, index: 10, mask: {22, 23, }, error code: 22 error msg: Invalid argument. Specify the number of threads explicitly so the affinity is not set.[m
+[1;31m2026-11-26 18:38:33.594337450 [E:onnxruntime:Default, env.cc:234 ThreadMain] pthread_setaffinity_np failed for thread: 24107, index: 5, mask: {12, 13, }, error code: 22 error msg: Invalid argument. Specify the number of threads explicitly so the affinity is not set.[m
+[1;31m2026-11-26 18:38:33.595326433 [E:onnxruntime:Default, env.cc:234 ThreadMain] pthread_setaffinity_np failed for thread: 24113, index: 11, mask: {24, 25, }, error code: 22 error msg: Invalid argument. Specify the number of threads explicitly so the affinity is not set.[m
+[1;31m2026-11-26 18:38:33.596423651 [E:onnxruntime:Default, env.cc:234 ThreadMain] pthread_setaffinity_np failed for thread: 24109, index: 7, mask: {16, 17, }, error code: 22 error msg: Invalid argument. Specify the number of threads explicitly so the affinity is not set.[m
+[1;31m2026-11-26 18:38:33.597326653 [E:onnxruntime:Default, env.cc:234 ThreadMain] pthread_setaffinity_np failed for thread: 24114, index: 12, mask: {26, 27, }, error code: 22 error msg: Invalid argument. Specify the number of threads explicitly so the affinity is not set.[m
+_______________________________________________________________________ test_export_matches_torch[transformer] ________________________________________________________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-team14/pytest-2/test_export_matches_torch_tran0'), kind = 'transformer'
+
+    @pytest.mark.parametrize("kind", ["bilstm", "transformer"])
+    def test_export_matches_torch(tmp_path, kind):
+        from xettat.export import main
+    
+        v = CharVocab()
+        m = build_model(CFGS[kind], v.size).eval()
+        ck = tmp_path / "best.pt"
+        torch.save({"model": m.state_dict(), "cfg": {"model": CFGS[kind], "data": {"max_len": 64}}, "vocab": v.to_json()}, ck)
+        out = tmp_path / "exp"
+>       main(["--ckpt", str(ck), "--out", str(out)])
+
+tests/test_export.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src/xettat/export.py:80: in main
+    ref = decisions(run_onnx(onnx_path, r.vocab, texts), texts)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/xettat/export.py:43: in run_onnx
+    rows.append(sess.run(["logits"], {"ids": ids, "mask": np.ones_like(ids, dtype=bool)})[0][0])
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <onnxruntime.capi.onnxruntime_inference_collection.InferenceSession object at 0x7f19a0f77ce0>, output_names = ['logits']
+input_feed = {'ids': array([[87, 92, 87, 79, 87, 80,  2, 85, 87, 91, 87,  2, 87, 92, 87, 79,
+        71,  2, 85, 75, 69, 84, 67, 70...ue,  True,  True,  True,  True,  True,  True,  True,  True,
+         True,  True,  True,  True,  True,  True,  True]])}
+run_options = None
+
+    def run(self, output_names, input_feed, run_options=None) -> Sequence[np.ndarray | SparseTensor | list | dict]:
+        """
+        Compute the predictions.
+    
+        :param output_names: name of the outputs
+        :param input_feed: dictionary ``{ input_name: input_value }``
+        :param run_options: See :class:`onnxruntime.RunOptions`.
+        :return: list of results, every result is either a numpy array,
+            a sparse tensor, a list or a dictionary.
+    
+        ::
+    
+            sess.run([output_name], {input_name: x})
+        """
+        self._validate_input(list(input_feed.keys()))
+        if not output_names:
+            output_names = [output.name for output in self._outputs_meta]
+        try:
+>           return self._sess.run(output_names, input_feed, run_options)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           onnxruntime.capi.onnxruntime_pybind11_state.RuntimeException: [ONNXRuntimeError] : 6 : RUNTIME_EXCEPTION : Non-zero status code returned while running Reshape node. Name:'/encoder/layers.0/self_attn/Reshape_4' Status Message: /onnxruntime_src/onnxruntime/core/providers/cpu/tensor/reshape_helper.h:45 onnxruntime::ReshapeHelper::ReshapeHelper(const onnxruntime::TensorShape&, onnxruntime::TensorShapeVector&, bool) input_shape_size == size was false. The input tensor cannot be reshaped to the requested shape. Input shape:{25,1,32}, requested shape:{11,2,16}
+
+../venv/lib/python3.12/site-packages/onnxruntime/capi/onnxruntime_inference_collection.py:273: RuntimeException
+-------------------------------------------------------------------------------- Captured stderr call ---------------------------------------------------------------------------------
+[1;31m2026-11-26 18:38:33.828144121 [E:onnxruntime:Default, env.cc:234 ThreadMain] pthread_setaffinity_np failed for thread: 24116, index: 1, mask: {4, 5, }, error code: 22 error msg: Invalid argument. Specify the number of threads explicitly so the affinity is not set.[m
+[1;31m2026-11-26 18:38:33.828565244 [E:onnxruntime:Default, env.cc:234 ThreadMain] pthread_setaffinity_np failed for thread: 24118, index: 3, mask: {8, 9, }, error code: 22 error msg: Invalid argument. Specify the number of threads explicitly so the affinity is not set.[m
+[1;31m2026-11-26 18:38:33.828609968 [E:onnxruntime:Default, env.cc:234 ThreadMain] pthread_setaffinity_np failed for thread: 24119, index: 4, mask: {10, 11, }, error code: 22 error msg: Invalid argument. Specify the number of threads explicitly so the affinity is not set.[m
+[1;31m2026-11-26 18:38:33.830338896 [E:onnxruntime:Default, env.cc:234 ThreadMain] pthread_setaffinity_np failed for thread: 24115, index: 0, mask: {2, 3, }, error code: 22 error msg: Invalid argument. Specify the number of threads explicitly so the affinity is not set.[m
+[1;31m2026-11-26 18:38:33.830391386 [E:onnxruntime:Default, env.cc:234 ThreadMain] pthread_setaffinity_np failed for thread: 24117, index: 2, mask: {6, 7, }, error code: 22 error msg: Invalid argument. Specify the number of threads explicitly so the affinity is not set.[m
+[1;31m2026-11-26 18:38:33.831356314 [E:onnxruntime:Default, env.cc:234 ThreadMain] pthread_setaffinity_np failed for thread: 24120, index: 5, mask: {12, 13, }, error code: 22 error msg: Invalid argument. Specify the number of threads explicitly so the affinity is not set.[m
+[1;31m2026-11-26 18:38:33.834349785 [E:onnxruntime:Default, env.cc:234 ThreadMain] pthread_setaffinity_np failed for thread: 24125, index: 10, mask: {22, 23, }, error code: 22 error msg: Invalid argument. Specify the number of threads explicitly so the affinity is not set.[m
+[1;31m2026-11-26 18:38:33.834468599 [E:onnxruntime:Default, env.cc:234 ThreadMain] pthread_setaffinity_np failed for thread: 24122, index: 7, mask: {16, 17, }, error code: 22 error msg: Invalid argument. Specify the number of threads explicitly so the affinity is not set.[m
+[1;31m2026-11-26 18:38:33.836328393 [E:onnxruntime:Default, env.cc:234 ThreadMain] pthread_setaffinity_np failed for thread: 24123, index: 8, mask: {18, 19, }, error code: 22 error msg: Invalid argument. Specify the number of threads explicitly so the affinity is not set.[m
+[1;31m2026-11-26 18:38:33.836328403 [E:onnxruntime:Default, env.cc:234 ThreadMain] pthread_setaffinity_np failed for thread: 24126, index: 11, mask: {24, 25, }, error code: 22 error msg: Invalid argument. Specify the number of threads explicitly so the affinity is not set.[m
+[1;31m2026-11-26 18:38:33.836385150 [E:onnxruntime:Default, env.cc:234 ThreadMain] pthread_setaffinity_np failed for thread: 24124, index: 9, mask: {20, 21, }, error code: 22 error msg: Invalid argument. Specify the number of threads explicitly so the affinity is not set.[m
+[1;31m2026-11-26 18:38:33.838340484 [E:onnxruntime:Default, env.cc:234 ThreadMain] pthread_setaffinity_np failed for thread: 24127, index: 12, mask: {26, 27, }, error code: 22 error msg: Invalid argument. Specify the number of threads explicitly so the affinity is not set.[m
+[1;31m2026-11-26 18:38:33.901320770 [E:onnxruntime:, sequential_executor.cc:572 ExecuteKernel] Non-zero status code returned while running Reshape node. Name:'/encoder/layers.0/self_attn/Reshape_4' Status Message: /onnxruntime_src/onnxruntime/core/providers/cpu/tensor/reshape_helper.h:45 onnxruntime::ReshapeHelper::ReshapeHelper(const onnxruntime::TensorShape&, onnxruntime::TensorShapeVector&, bool) input_shape_size == size was false. The input tensor cannot be reshaped to the requested shape. Input shape:{25,1,32}, requested shape:{11,2,16}
+[m
+================================================================================== warnings summary ===================================================================================
+../venv/lib/python3.12/site-packages/starlette/testclient.py:37
+  /data/teams/team14/venv/lib/python3.12/site-packages/starlette/testclient.py:37: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+tests/test_export.py::test_export_matches_torch[bilstm]
+tests/test_export.py::test_export_matches_torch[transformer]
+  /data/teams/team14/venv/lib/python3.12/site-packages/torch/onnx/utils.py:185: DeprecationWarning: The feature will be removed. Please remove usage of this function
+    setup_onnx_logging(verbose) as log_ctx,
+
+tests/test_export.py::test_export_matches_torch[bilstm]
+  /data/teams/team14/venv/lib/python3.12/site-packages/torch/nn/modules/rnn.py:313: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+    if self.input_size != input.size(-1):
+
+tests/test_export.py::test_export_matches_torch[bilstm]
+  /data/teams/team14/venv/lib/python3.12/site-packages/torch/nn/modules/rnn.py:346: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+    if hx.size() != expected_hidden_size:
+
+tests/test_export.py::test_export_matches_torch[bilstm]
+  /data/teams/team14/venv/lib/python3.12/site-packages/torch/onnx/symbolic_opset9.py:4244: UserWarning: Exporting a model to ONNX with a batch_size other than 1, with a variable length with LSTM can cause an error when running the ONNX model with a different batch size. Make sure to save the model with a batch size of 1, or define the initial states (h0/c0) as inputs of the model. 
+    warnings.warn(
+
+tests/test_export.py::test_export_matches_torch[transformer]
+  /data/teams/team14/Xettat/src/xettat/models/char_transformer.py:27: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+    if T > self.max_len:
+
+tests/test_export.py::test_export_matches_torch[transformer]
+  /data/teams/team14/venv/lib/python3.12/site-packages/torch/nn/functional.py:6203: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+    embed_dim == embed_dim_to_check
+
+tests/test_export.py::test_export_matches_torch[transformer]
+  /data/teams/team14/venv/lib/python3.12/site-packages/torch/nn/functional.py:6211: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+    head_dim * num_heads == embed_dim
+
+tests/test_export.py::test_export_matches_torch[transformer]
+  /data/teams/team14/venv/lib/python3.12/site-packages/torch/nn/functional.py:6220: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+    key.shape == value.shape
+
+tests/test_export.py::test_export_matches_torch[transformer]
+  /data/teams/team14/venv/lib/python3.12/site-packages/torch/nn/functional.py:6401: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+    if attn_mask.size(0) == 1 and attn_mask.dim() == 3:
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2 failed, 48 passed, 11 warnings in 6.30s

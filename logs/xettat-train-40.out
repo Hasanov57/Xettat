@@ -1,0 +1,2 @@
+[pipeline] submitting: sbatch slurm/evaluate.sbatch bilstm_mix val
+Submitted batch job 41

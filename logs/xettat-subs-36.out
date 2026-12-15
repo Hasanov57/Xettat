@@ -1,0 +1,5 @@
+{"train": 80932, "val": 1879, "test": 1660, "source": "opensubs", "seed": 42, "docs": 698, "docs_dropped_low_az_ratio": 537, "docs_per_split": {"train": 669, "val": 15, "test": 14}, "license": "OPUS OpenSubtitles v2024 (opensubtitles.org; research use, cite Lison & Tiedemann 2016)"}
+{"sources": {"data/processed": {"train_added": 3003185, "val": 2000}, "data/hplt": {"train_added": 2864320, "val": 2000}, "data/subs": {"train_added": 80555, "val": 1879}}, "train": 5948060, "val": 5879, "seed": 42}
+identity  word_acc=0.3207 sent_acc=0.0000
+wordfreq  word_acc=0.9149 sent_acc=0.6684
+bigram    word_acc=0.9167 sent_acc=0.6764

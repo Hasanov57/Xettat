@@ -1,0 +1,3 @@
+{"char_acc": 0.9945246689589164, "word_acc": 0.9872191592185937, "ambig_word_acc": 0.9907708104029652, "sentence_acc": 0.8859786518157559, "wer": 0.011509102139155937, "corruption_rate": 0.0, "n_sentences": 34476, "latency_ms_per_sentence_cpu": 645.6158826552564, "params": 217658945, "ckpt_mb": 870.685368, "ckpt": "/data/teams/team14/checkpoints/byt5_v1/best.pt", "split": "val", "tag": ""}
+[pipeline] submitting: sbatch slurm/evaluate.sbatch bilstm_v1 val data/hplt
+Submitted batch job 39

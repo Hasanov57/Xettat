@@ -1,0 +1,8 @@
+std 5000
+digraph 5000
+a 5000
+mixed 5000
+english 5000
+w 5000
+{"char_acc": 0.9945950226692273, "word_acc": 0.9869666098683972, "ambig_word_acc": 0.9890372038168758, "sentence_acc": 0.8842, "wer": 0.011851319806069313, "corruption_rate": 0.0, "a_false_conversion_rate": 0.0009368900455432661, "english_corruption_rate": 0.0, "n_sentences": 5000, "latency_ms_per_sentence_cpu": 29.923942498862743, "params": 3961859, "ckpt_mb": 15.853567, "ckpt": "/data/teams/team14/checkpoints/bilstm_v2/best.pt", "split": "val", "tag": "var_w"}
+[pipeline] queue empty - all stages done

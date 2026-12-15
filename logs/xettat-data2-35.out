@@ -1,0 +1,37 @@
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 8000 examples [00:00, 71673.46 examples/s]Generating train split: 18000 examples [00:00, 82350.15 examples/s]Generating train split: 31000 examples [00:00, 79462.71 examples/s]Generating train split: 41000 examples [00:00, 80647.31 examples/s]Generating train split: 54000 examples [00:00, 93307.09 examples/s]Generating train split: 71000 examples [00:00, 114127.62 examples/s]Generating train split: 87000 examples [00:00, 126368.21 examples/s]Generating train split: 105000 examples [00:00, 139366.97 examples/s]Generating train split: 121091 examples [00:01, 142052.26 examples/s]Generating train split: 137091 examples [00:01, 142391.80 examples/s]Generating train split: 154091 examples [00:01, 146612.46 examples/s]Generating train split: 171091 examples [00:01, 150972.03 examples/s]Generating train split: 192091 examples [00:01, 142564.18 examples/s]Generating train split: 212091 examples [00:01, 137069.78 examples/s]Generating train split: 226091 examples [00:01, 134523.26 examples/s]Generating train split: 241182 examples [00:01, 134996.15 examples/s]Generating train split: 256182 examples [00:02, 137003.59 examples/s]Generating train split: 270182 examples [00:02, 135075.09 examples/s]Generating train split: 284182 examples [00:02, 135699.60 examples/s]Generating train split: 298182 examples [00:02, 133766.75 examples/s]Generating train split: 317182 examples [00:02, 126087.93 examples/s]Generating train split: 331182 examples [00:02, 126086.44 examples/s]Generating train split: 345182 examples [00:02, 125803.20 examples/s]Generating train split: 359182 examples [00:02, 124993.16 examples/s]Generating train split: 360273 examples [00:02, 126662.92 examples/s]
+{"train": 3000000, "val": 85748, "test": 100626, "source": "hplt:3", "seed": 42, "docs": 358505, "docs_dropped_low_az_ratio": 1768, "docs_per_split": {"train": 351337, "val": 3520, "test": 3648}, "license": "CC0-1.0 (HPLT/HPLT2.0_cleaned, azj_Latn)"}
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/data/teams/team14/Xettat/src/xettat/data/prepare.py", line 148, in <module>
+    main()
+  File "/data/teams/team14/Xettat/src/xettat/data/prepare.py", line 111, in main
+    for doc_id, text in iter_docs(args.source, args.limit):
+  File "/data/teams/team14/Xettat/src/xettat/data/prepare.py", line 79, in iter_docs
+    urllib.request.urlretrieve(OPUS_SUBS, cache)
+  File "/usr/lib/python3.12/urllib/request.py", line 240, in urlretrieve
+    with contextlib.closing(urlopen(url, data)) as fp:
+                            ^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 215, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 521, in open
+    response = meth(req, response)
+               ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 630, in http_response
+    response = self.parent.error(
+               ^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 559, in error
+    return self._call_chain(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 492, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 639, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 404: Not Found
+!! OpenSubtitles failed (continuing without it)
+{"sources": {"data/processed": {"train_added": 3003188, "val": 2000}, "data/hplt": {"train_added": 2864344, "val": 2000}}, "train": 5867532, "val": 4000, "seed": 42}
+identity  word_acc=0.2978 sent_acc=0.0000
+wordfreq  word_acc=0.9638 sent_acc=0.6942
+bigram    word_acc=0.9680 sent_acc=0.7262

@@ -1,0 +1,250 @@
+checkpoints in /data/teams/team14/checkpoints:
+bilstm_mix
+bilstm_mix_s43
+bilstm_mix_s44
+bilstm_v1
+bilstm_v2
+bilstm_v2_s43
+bilstm_v2_s44
+byt5_v1
+transformer_v1
+
+>>> python -m xettat.data.variants --data data/processed --split test --out data/variants
+std 5000
+digraph 5000
+a 5000
+mixed 5000
+english 5000
+w 5000
+
+>>> python -m xettat.run_baselines --data data/processed --split test --out runs/baselines
+identity  word_acc=0.3171 sent_acc=0.0000
+wordfreq  word_acc=0.9605 sent_acc=0.6742
+bigram    word_acc=0.9666 sent_acc=0.7185
+
+>>> python -m xettat.run_baselines --data data/hplt --split test --out runs/baselines_hplt
+identity  word_acc=0.2973 sent_acc=0.0000
+wordfreq  word_acc=0.9635 sent_acc=0.6986
+bigram    word_acc=0.9678 sent_acc=0.7297
+
+>>> python -m xettat.run_baselines --data data/subs --split test --out runs/baselines_subs
+identity  word_acc=0.3024 sent_acc=0.0000
+wordfreq  word_acc=0.9269 sent_acc=0.7151
+bigram    word_acc=0.9287 sent_acc=0.7199
+
+>>> python -m xettat.evaluate --ckpt /data/teams/team14/checkpoints/bilstm_v2/best.pt --data data/processed --split test --out runs/bilstm_v2
+{"char_acc": 0.9936919436666288, "word_acc": 0.9850328694107195, "ambig_word_acc": 0.9892236958443855, "sentence_acc": 0.8714827866630523, "wer": 0.013673812336339205, "corruption_rate": 0.0, "a_false_conversion_rate": 0.0010528630545023224, "english_corruption_rate": 0.0, "n_sentences": 36890, "latency_ms_per_sentence_cpu": 43.68156013544649, "params": 3961859, "ckpt_mb": 15.853567, "ckpt": "/data/teams/team14/checkpoints/bilstm_v2/best.pt", "split": "test", "tag": ""}
+
+>>> python -m xettat.evaluate --ckpt /data/teams/team14/checkpoints/bilstm_v2/best.pt --data data/hplt --split test --out runs/bilstm_v2 --tag hplt --latency-n 50
+{"char_acc": 0.9948144656205805, "word_acc": 0.9881176872108497, "ambig_word_acc": 0.9910521926268947, "sentence_acc": 0.8993301929918709, "wer": 0.011025148442915906, "corruption_rate": 0.0, "a_false_conversion_rate": 0.001002809095909154, "english_corruption_rate": 0.0024813895781637717, "n_sentences": 100626, "latency_ms_per_sentence_cpu": 44.15753973647952, "params": 3961859, "ckpt_mb": 15.853567, "ckpt": "/data/teams/team14/checkpoints/bilstm_v2/best.pt", "split": "test", "tag": "hplt"}
+
+>>> python -m xettat.evaluate --ckpt /data/teams/team14/checkpoints/bilstm_v2/best.pt --data data/subs --split test --out runs/bilstm_v2 --tag subs --latency-n 50
+{"char_acc": 0.9955236759788588, "word_acc": 0.99005108900242, "ambig_word_acc": 0.9728070175438597, "sentence_acc": 0.9560240963855422, "wer": 0.009492469307682572, "corruption_rate": 0.0, "a_false_conversion_rate": 0.001938454082868912, "english_corruption_rate": 0.0, "n_sentences": 1660, "latency_ms_per_sentence_cpu": 12.3236683011055, "params": 3961859, "ckpt_mb": 15.853567, "ckpt": "/data/teams/team14/checkpoints/bilstm_v2/best.pt", "split": "test", "tag": "subs"}
+
+>>> python -m xettat.evaluate --ckpt /data/teams/team14/checkpoints/bilstm_v2/best.pt --data data/processed --split real --real data/real_test/real_user_samir.tsv --out runs/bilstm_v2 --tag real_user --latency-n 20
+{"char_acc": 0.992600422832981, "word_acc": 0.9830729166666666, "ambig_word_acc": 0.9868421052631579, "sentence_acc": 0.8333333333333334, "wer": 0.015531660692951015, "corruption_rate": 0.0, "a_false_conversion_rate": 0.0, "english_corruption_rate": 0.0, "n_sentences": 66, "latency_ms_per_sentence_cpu": 29.984996048733592, "params": 3961859, "ckpt_mb": 15.853567, "ckpt": "/data/teams/team14/checkpoints/bilstm_v2/best.pt", "split": "real", "tag": "real_user"}
+
+>>> python -m xettat.evaluate --ckpt /data/teams/team14/checkpoints/bilstm_v2/best.pt --data data/processed --split test --tsv data/variants/test_std.tsv --out runs/bilstm_v2 --tag var_std --latency-n 20
+{"char_acc": 0.9941056492206358, "word_acc": 0.9858101135190919, "ambig_word_acc": 0.9893750802001796, "sentence_acc": 0.8762, "wer": 0.012944023733312514, "corruption_rate": 0.0, "a_false_conversion_rate": 0.0011118093488664378, "english_corruption_rate": 0.0, "n_sentences": 5000, "latency_ms_per_sentence_cpu": 36.270800104830414, "params": 3961859, "ckpt_mb": 15.853567, "ckpt": "/data/teams/team14/checkpoints/bilstm_v2/best.pt", "split": "test", "tag": "var_std"}
+
+>>> python -m xettat.evaluate --ckpt /data/teams/team14/checkpoints/bilstm_v2/best.pt --data data/processed --split test --tsv data/variants/test_digraph.tsv --out runs/bilstm_v2 --tag var_digraph --latency-n 20
+{"char_acc": 0.9936627932361545, "word_acc": 0.9850361197110423, "ambig_word_acc": 0.9861157448992686, "sentence_acc": 0.8632, "wer": 0.013646654695916933, "corruption_rate": 0.0, "a_false_conversion_rate": 0.0009909605065983468, "english_corruption_rate": 0.0, "n_sentences": 5000, "latency_ms_per_sentence_cpu": 39.80766339227557, "params": 3961859, "ckpt_mb": 15.853567, "ckpt": "/data/teams/team14/checkpoints/bilstm_v2/best.pt", "split": "test", "tag": "var_digraph"}
+
+>>> python -m xettat.evaluate --ckpt /data/teams/team14/checkpoints/bilstm_v2/best.pt --data data/processed --split test --tsv data/variants/test_a.tsv --out runs/bilstm_v2 --tag var_a --latency-n 20
+{"char_acc": 0.9888537514891812, "word_acc": 0.975266597867217, "ambig_word_acc": 0.9792121134351341, "sentence_acc": 0.7926, "wer": 0.022812085252556798, "corruption_rate": 0.0, "a_false_conversion_rate": 0.0047131048484555516, "english_corruption_rate": 0.0, "n_sentences": 5000, "latency_ms_per_sentence_cpu": 35.43375815497711, "params": 3961859, "ckpt_mb": 15.853567, "ckpt": "/data/teams/team14/checkpoints/bilstm_v2/best.pt", "split": "test", "tag": "var_a"}
+
+>>> python -m xettat.evaluate --ckpt /data/teams/team14/checkpoints/bilstm_v2/best.pt --data data/processed --split test --tsv data/variants/test_mixed.tsv --out runs/bilstm_v2 --tag var_mixed --latency-n 20
+{"char_acc": 0.9924714482638174, "word_acc": 0.9818885448916409, "ambig_word_acc": 0.9853939136888983, "sentence_acc": 0.8416, "wer": 0.016722616909985166, "corruption_rate": 0.0, "a_false_conversion_rate": 0.0030212210567022767, "english_corruption_rate": 0.0, "n_sentences": 5000, "latency_ms_per_sentence_cpu": 37.34675185987726, "params": 3961859, "ckpt_mb": 15.853567, "ckpt": "/data/teams/team14/checkpoints/bilstm_v2/best.pt", "split": "test", "tag": "var_mixed"}
+
+>>> python -m xettat.evaluate --ckpt /data/teams/team14/checkpoints/bilstm_v2/best.pt --data data/processed --split test --tsv data/variants/test_english.tsv --out runs/bilstm_v2 --tag var_english --latency-n 20
+{"char_acc": 0.9946214774562753, "word_acc": 0.9868697803897309, "ambig_word_acc": 0.9894196624021014, "sentence_acc": 0.8724, "wer": 0.012060969402183135, "corruption_rate": 0.0, "a_false_conversion_rate": 0.0010228667545574396, "english_corruption_rate": 0.0, "n_sentences": 5000, "latency_ms_per_sentence_cpu": 41.022372245788574, "params": 3961859, "ckpt_mb": 15.853567, "ckpt": "/data/teams/team14/checkpoints/bilstm_v2/best.pt", "split": "test", "tag": "var_english"}
+
+>>> python -m xettat.evaluate --ckpt /data/teams/team14/checkpoints/bilstm_v2/best.pt --data data/processed --split test --tsv data/variants/test_w.tsv --out runs/bilstm_v2 --tag var_w --latency-n 20
+{"char_acc": 0.9946171166956707, "word_acc": 0.986859305125559, "ambig_word_acc": 0.989708712947517, "sentence_acc": 0.8862, "wer": 0.011991568428448746, "corruption_rate": 0.0, "a_false_conversion_rate": 0.0010634698119592015, "english_corruption_rate": 0.0, "n_sentences": 5000, "latency_ms_per_sentence_cpu": 37.07139064790681, "params": 3961859, "ckpt_mb": 15.853567, "ckpt": "/data/teams/team14/checkpoints/bilstm_v2/best.pt", "split": "test", "tag": "var_w"}
+
+>>> python -m xettat.evaluate --ckpt /data/teams/team14/checkpoints/bilstm_mix/best.pt --data data/processed --split test --out runs/bilstm_mix
+{"char_acc": 0.9943721736015678, "word_acc": 0.9865679597275688, "ambig_word_acc": 0.9899876215738285, "sentence_acc": 0.8833830306316075, "wer": 0.012240805410139062, "corruption_rate": 0.0, "a_false_conversion_rate": 0.0, "english_corruption_rate": 0.010752688172043012, "n_sentences": 36890, "latency_ms_per_sentence_cpu": 44.16371479979716, "params": 3960833, "ckpt_mb": 15.849279, "ckpt": "/data/teams/team14/checkpoints/bilstm_mix/best.pt", "split": "test", "tag": ""}
+
+>>> python -m xettat.evaluate --ckpt /data/teams/team14/checkpoints/bilstm_mix/best.pt --data data/hplt --split test --out runs/bilstm_mix --tag hplt --latency-n 50
+{"char_acc": 0.9954199346978677, "word_acc": 0.9895190537586961, "ambig_word_acc": 0.9918302121182077, "sentence_acc": 0.9109077176872776, "wer": 0.009656919589388573, "corruption_rate": 0.0, "a_false_conversion_rate": 0.0, "english_corruption_rate": 0.004962779156327543, "n_sentences": 100626, "latency_ms_per_sentence_cpu": 44.721005321480334, "params": 3960833, "ckpt_mb": 15.849279, "ckpt": "/data/teams/team14/checkpoints/bilstm_mix/best.pt", "split": "test", "tag": "hplt"}
+
+>>> python -m xettat.evaluate --ckpt /data/teams/team14/checkpoints/bilstm_mix/best.pt --data data/subs --split test --out runs/bilstm_mix --tag subs --latency-n 50
+{"char_acc": 0.9956854708229964, "word_acc": 0.9904544232320516, "ambig_word_acc": 0.9657894736842105, "sentence_acc": 0.9596385542168675, "wer": 0.0089862042779395, "corruption_rate": 0.0, "a_false_conversion_rate": 0.0, "english_corruption_rate": 0.0, "n_sentences": 1660, "latency_ms_per_sentence_cpu": 12.784789982251823, "params": 3960833, "ckpt_mb": 15.849279, "ckpt": "/data/teams/team14/checkpoints/bilstm_mix/best.pt", "split": "test", "tag": "subs"}
+
+>>> python -m xettat.evaluate --ckpt /data/teams/team14/checkpoints/bilstm_mix/best.pt --data data/processed --split real --real data/real_test/real_user_samir.tsv --out runs/bilstm_mix --tag real_user --latency-n 20
+{"char_acc": 0.9894291754756871, "word_acc": 0.9778645833333334, "ambig_word_acc": 0.9868421052631579, "sentence_acc": 0.7878787878787878, "wer": 0.02031063321385902, "corruption_rate": 0.0, "a_false_conversion_rate": 0.0, "english_corruption_rate": 0.2, "n_sentences": 66, "latency_ms_per_sentence_cpu": 32.11619195062667, "params": 3960833, "ckpt_mb": 15.849279, "ckpt": "/data/teams/team14/checkpoints/bilstm_mix/best.pt", "split": "real", "tag": "real_user"}
+
+>>> python -m xettat.evaluate --ckpt /data/teams/team14/checkpoints/bilstm_mix/best.pt --data data/processed --split test --tsv data/variants/test_std.tsv --out runs/bilstm_mix --tag var_std --latency-n 20
+{"char_acc": 0.9945173181639565, "word_acc": 0.9869281045751634, "ambig_word_acc": 0.9901193378673169, "sentence_acc": 0.885, "wer": 0.0119134983214927, "corruption_rate": 0.0, "a_false_conversion_rate": 0.0, "english_corruption_rate": 0.0, "n_sentences": 5000, "latency_ms_per_sentence_cpu": 37.29925490915775, "params": 3960833, "ckpt_mb": 15.849279, "ckpt": "/data/teams/team14/checkpoints/bilstm_mix/best.pt", "split": "test", "tag": "var_std"}
+
+>>> python -m xettat.evaluate --ckpt /data/teams/team14/checkpoints/bilstm_mix/best.pt --data data/processed --split test --tsv data/variants/test_digraph.tsv --out runs/bilstm_mix --tag var_digraph --latency-n 20
+{"char_acc": 0.768373845299801, "word_acc": 0.8160474716202271, "ambig_word_acc": 0.804568202232773, "sentence_acc": 0.2066, "wer": 0.16703880084315714, "corruption_rate": 0.0, "a_false_conversion_rate": 0.0, "english_corruption_rate": 0.0, "n_sentences": 5000, "latency_ms_per_sentence_cpu": 38.33656405331567, "params": 3960833, "ckpt_mb": 15.849279, "ckpt": "/data/teams/team14/checkpoints/bilstm_mix/best.pt", "split": "test", "tag": "var_digraph"}
+
+>>> python -m xettat.evaluate --ckpt /data/teams/team14/checkpoints/bilstm_mix/best.pt --data data/processed --split test --tsv data/variants/test_a.tsv --out runs/bilstm_mix --tag var_a --latency-n 20
+{"char_acc": 0.7009162752693001, "word_acc": 0.5845029239766082, "ambig_word_acc": 0.5383805979725395, "sentence_acc": 0.0528, "wer": 0.37723475681161683, "corruption_rate": 0.0, "a_false_conversion_rate": 0.0, "english_corruption_rate": 0.0, "n_sentences": 5000, "latency_ms_per_sentence_cpu": 36.26992909703404, "params": 3960833, "ckpt_mb": 15.849279, "ckpt": "/data/teams/team14/checkpoints/bilstm_mix/best.pt", "split": "test", "tag": "var_a"}
+
+>>> python -m xettat.evaluate --ckpt /data/teams/team14/checkpoints/bilstm_mix/best.pt --data data/processed --split test --tsv data/variants/test_mixed.tsv --out runs/bilstm_mix --tag var_mixed --latency-n 20
+{"char_acc": 0.8322324307803621, "word_acc": 0.7846061231510147, "ambig_word_acc": 0.7735658996925034, "sentence_acc": 0.1766, "wer": 0.19558123194628776, "corruption_rate": 0.0, "a_false_conversion_rate": 0.0, "english_corruption_rate": 0.0, "n_sentences": 5000, "latency_ms_per_sentence_cpu": 37.18354169977829, "params": 3960833, "ckpt_mb": 15.849279, "ckpt": "/data/teams/team14/checkpoints/bilstm_mix/best.pt", "split": "test", "tag": "var_mixed"}
+
+>>> python -m xettat.evaluate --ckpt /data/teams/team14/checkpoints/bilstm_mix/best.pt --data data/processed --split test --tsv data/variants/test_english.tsv --out runs/bilstm_mix --tag var_english --latency-n 20
+{"char_acc": 0.9926843212459966, "word_acc": 0.9819672131147541, "ambig_word_acc": 0.9823661040035024, "sentence_acc": 0.8156, "wer": 0.016529042474973134, "corruption_rate": 0.0, "a_false_conversion_rate": 0.0, "english_corruption_rate": 0.05184743742550656, "n_sentences": 5000, "latency_ms_per_sentence_cpu": 39.28491970291361, "params": 3960833, "ckpt_mb": 15.849279, "ckpt": "/data/teams/team14/checkpoints/bilstm_mix/best.pt", "split": "test", "tag": "var_english"}
+
+>>> python -m xettat.evaluate --ckpt /data/teams/team14/checkpoints/bilstm_mix/best.pt --data data/processed --split test --tsv data/variants/test_w.tsv --out runs/bilstm_mix --tag var_w --latency-n 20
+{"char_acc": 0.99496641155667, "word_acc": 0.9878912968696251, "ambig_word_acc": 0.9902733222122417, "sentence_acc": 0.8932, "wer": 0.011039113123584979, "corruption_rate": 0.0, "a_false_conversion_rate": 0.0, "english_corruption_rate": 0.0, "n_sentences": 5000, "latency_ms_per_sentence_cpu": 38.01238454179838, "params": 3960833, "ckpt_mb": 15.849279, "ckpt": "/data/teams/team14/checkpoints/bilstm_mix/best.pt", "split": "test", "tag": "var_w"}
+
+>>> python -m xettat.evaluate --ckpt /data/teams/team14/checkpoints/bilstm_v1/best.pt --data data/processed --split test --out runs/bilstm_v1
+{"char_acc": 0.9948328356461151, "word_acc": 0.9875273911755996, "ambig_word_acc": 0.990762157382847, "sentence_acc": 0.8895093521279479, "wer": 0.011369382279341677, "corruption_rate": 0.0, "a_false_conversion_rate": 0.0, "english_corruption_rate": 0.0, "n_sentences": 36890, "latency_ms_per_sentence_cpu": 43.98065579473041, "params": 3960833, "ckpt_mb": 15.849279, "ckpt": "/data/teams/team14/checkpoints/bilstm_v1/best.pt", "split": "test", "tag": ""}
+
+>>> python -m xettat.evaluate --ckpt /data/teams/team14/checkpoints/bilstm_v1/best.pt --data data/hplt --split test --out runs/bilstm_v1 --tag hplt --latency-n 50
+{"char_acc": 0.9942213272451284, "word_acc": 0.9869102366982219, "ambig_word_acc": 0.9893445156624538, "sentence_acc": 0.8861526841969273, "wer": 0.012057863786273928, "corruption_rate": 0.0, "a_false_conversion_rate": 0.0, "english_corruption_rate": 0.0037220843672456576, "n_sentences": 100626, "latency_ms_per_sentence_cpu": 44.397293301299214, "params": 3960833, "ckpt_mb": 15.849279, "ckpt": "/data/teams/team14/checkpoints/bilstm_v1/best.pt", "split": "test", "tag": "hplt"}
+
+>>> python -m xettat.evaluate --ckpt /data/teams/team14/checkpoints/bilstm_v1/best.pt --data data/subs --split test --out runs/bilstm_v1 --tag subs --latency-n 50
+{"char_acc": 0.9929349584726567, "word_acc": 0.9845388545307878, "ambig_word_acc": 0.9535087719298245, "sentence_acc": 0.9331325301204819, "wer": 0.014555119605113277, "corruption_rate": 0.0, "a_false_conversion_rate": 0.0, "english_corruption_rate": 0.0, "n_sentences": 1660, "latency_ms_per_sentence_cpu": 11.898926221765578, "params": 3960833, "ckpt_mb": 15.849279, "ckpt": "/data/teams/team14/checkpoints/bilstm_v1/best.pt", "split": "test", "tag": "subs"}
+
+>>> python -m xettat.evaluate --ckpt /data/teams/team14/checkpoints/bilstm_v1/best.pt --data data/processed --split real --real data/real_test/real_user_samir.tsv --out runs/bilstm_v1 --tag real_user --latency-n 20
+{"char_acc": 0.9867864693446089, "word_acc": 0.9700520833333334, "ambig_word_acc": 0.9714912280701754, "sentence_acc": 0.7575757575757576, "wer": 0.027479091995221028, "corruption_rate": 0.0, "a_false_conversion_rate": 0.0, "english_corruption_rate": 0.2, "n_sentences": 66, "latency_ms_per_sentence_cpu": 32.497924007475376, "params": 3960833, "ckpt_mb": 15.849279, "ckpt": "/data/teams/team14/checkpoints/bilstm_v1/best.pt", "split": "real", "tag": "real_user"}
+
+>>> python -m xettat.evaluate --ckpt /data/teams/team14/checkpoints/bilstm_v1/best.pt --data data/processed --split test --tsv data/variants/test_std.tsv --out runs/bilstm_v1 --tag var_std --latency-n 20
+{"char_acc": 0.9950537352719198, "word_acc": 0.9880116959064328, "ambig_word_acc": 0.9911202361093289, "sentence_acc": 0.8926, "wer": 0.010929814973846513, "corruption_rate": 0.0, "a_false_conversion_rate": 0.0, "english_corruption_rate": 0.0, "n_sentences": 5000, "latency_ms_per_sentence_cpu": 39.62260509142652, "params": 3960833, "ckpt_mb": 15.849279, "ckpt": "/data/teams/team14/checkpoints/bilstm_v1/best.pt", "split": "test", "tag": "var_std"}
+
+>>> python -m xettat.evaluate --ckpt /data/teams/team14/checkpoints/bilstm_v1/best.pt --data data/processed --split test --tsv data/variants/test_digraph.tsv --out runs/bilstm_v1 --tag var_digraph --latency-n 20
+{"char_acc": 0.7686607660784791, "word_acc": 0.8166150670794634, "ambig_word_acc": 0.8051328114974977, "sentence_acc": 0.209, "wer": 0.16652353813724724, "corruption_rate": 0.0, "a_false_conversion_rate": 0.0, "english_corruption_rate": 0.0, "n_sentences": 5000, "latency_ms_per_sentence_cpu": 38.68316034786403, "params": 3960833, "ckpt_mb": 15.849279, "ckpt": "/data/teams/team14/checkpoints/bilstm_v1/best.pt", "split": "test", "tag": "var_digraph"}
+
+>>> python -m xettat.evaluate --ckpt /data/teams/team14/checkpoints/bilstm_v1/best.pt --data data/processed --split test --tsv data/variants/test_a.tsv --out runs/bilstm_v1 --tag var_a --latency-n 20
+{"char_acc": 0.694117500296277, "word_acc": 0.585328517371861, "ambig_word_acc": 0.5391248556396766, "sentence_acc": 0.0548, "wer": 0.3764852837848388, "corruption_rate": 0.0, "a_false_conversion_rate": 0.0, "english_corruption_rate": 0.0, "n_sentences": 5000, "latency_ms_per_sentence_cpu": 36.580147908534855, "params": 3960833, "ckpt_mb": 15.849279, "ckpt": "/data/teams/team14/checkpoints/bilstm_v1/best.pt", "split": "test", "tag": "var_a"}
+
+>>> python -m xettat.evaluate --ckpt /data/teams/team14/checkpoints/bilstm_v1/best.pt --data data/processed --split test --tsv data/variants/test_mixed.tsv --out runs/bilstm_v1 --tag var_mixed --latency-n 20
+{"char_acc": 0.8300680501238126, "word_acc": 0.785139318885449, "ambig_word_acc": 0.774149082812003, "sentence_acc": 0.1782, "wer": 0.19509719728316027, "corruption_rate": 0.0, "a_false_conversion_rate": 0.0, "english_corruption_rate": 0.0, "n_sentences": 5000, "latency_ms_per_sentence_cpu": 36.634135292842984, "params": 3960833, "ckpt_mb": 15.849279, "ckpt": "/data/teams/team14/checkpoints/bilstm_v1/best.pt", "split": "test", "tag": "var_mixed"}
+
+>>> python -m xettat.evaluate --ckpt /data/teams/team14/checkpoints/bilstm_v1/best.pt --data data/processed --split test --tsv data/variants/test_english.tsv --out runs/bilstm_v1 --tag var_english --latency-n 20
+{"char_acc": 0.9928119848357858, "word_acc": 0.9826322301268172, "ambig_word_acc": 0.9835092669163789, "sentence_acc": 0.8202, "wer": 0.015921045189751713, "corruption_rate": 0.0, "a_false_conversion_rate": 0.0, "english_corruption_rate": 0.05706197854588796, "n_sentences": 5000, "latency_ms_per_sentence_cpu": 41.874256054870784, "params": 3960833, "ckpt_mb": 15.849279, "ckpt": "/data/teams/team14/checkpoints/bilstm_v1/best.pt", "split": "test", "tag": "var_english"}
+
+>>> python -m xettat.evaluate --ckpt /data/teams/team14/checkpoints/bilstm_v1/best.pt --data data/processed --split test --tsv data/variants/test_w.tsv --out runs/bilstm_v1 --tag var_w --latency-n 20
+{"char_acc": 0.9953406560505978, "word_acc": 0.9886136910904713, "ambig_word_acc": 0.9910175798793789, "sentence_acc": 0.8976, "wer": 0.010383324225154188, "corruption_rate": 0.0, "a_false_conversion_rate": 0.0, "english_corruption_rate": 0.0, "n_sentences": 5000, "latency_ms_per_sentence_cpu": 38.31166329327971, "params": 3960833, "ckpt_mb": 15.849279, "ckpt": "/data/teams/team14/checkpoints/bilstm_v1/best.pt", "split": "test", "tag": "var_w"}
+
+>>> python -m xettat.evaluate --ckpt /data/teams/team14/checkpoints/transformer_v1/best.pt --data data/processed --split test --out runs/transformer_v1
+{"char_acc": 0.9941947971881533, "word_acc": 0.9862671009771987, "ambig_word_acc": 0.9899876215738285, "sentence_acc": 0.8790187042558959, "wer": 0.01251406649066071, "corruption_rate": 0.0, "a_false_conversion_rate": 0.0, "english_corruption_rate": 0.005376344086021506, "n_sentences": 36890, "latency_ms_per_sentence_cpu": 21.320234404411167, "params": 4902145, "ckpt_mb": 19.633661, "ckpt": "/data/teams/team14/checkpoints/transformer_v1/best.pt", "split": "test", "tag": ""}
+
+>>> python -m xettat.evaluate --ckpt /data/teams/team14/checkpoints/transformer_v1/best.pt --data data/hplt --split test --out runs/transformer_v1 --tag hplt --latency-n 50
+{"char_acc": 0.9936481076957174, "word_acc": 0.9856941676951398, "ambig_word_acc": 0.9884381871096051, "sentence_acc": 0.8765130284419533, "wer": 0.013177035329651938, "corruption_rate": 0.0, "a_false_conversion_rate": 0.0, "english_corruption_rate": 0.004962779156327543, "n_sentences": 100626, "latency_ms_per_sentence_cpu": 22.325107622891665, "params": 4902145, "ckpt_mb": 19.633661, "ckpt": "/data/teams/team14/checkpoints/transformer_v1/best.pt", "split": "test", "tag": "hplt"}
+
+>>> python -m xettat.evaluate --ckpt /data/teams/team14/checkpoints/transformer_v1/best.pt --data data/subs --split test --out runs/transformer_v1 --tag subs --latency-n 50
+{"char_acc": 0.9916945313342681, "word_acc": 0.9821188491529981, "ambig_word_acc": 0.9491228070175438, "sentence_acc": 0.9228915662650602, "wer": 0.016833312238957093, "corruption_rate": 0.0, "a_false_conversion_rate": 0.0, "english_corruption_rate": 0.0, "n_sentences": 1660, "latency_ms_per_sentence_cpu": 6.911794138140976, "params": 4902145, "ckpt_mb": 19.633661, "ckpt": "/data/teams/team14/checkpoints/transformer_v1/best.pt", "split": "test", "tag": "subs"}
+
+>>> python -m xettat.evaluate --ckpt /data/teams/team14/checkpoints/transformer_v1/best.pt --data data/processed --split real --real data/real_test/real_user_samir.tsv --out runs/transformer_v1 --tag real_user --latency-n 20
+{"char_acc": 0.983615221987315, "word_acc": 0.9661458333333334, "ambig_word_acc": 0.9692982456140351, "sentence_acc": 0.6666666666666666, "wer": 0.03106332138590203, "corruption_rate": 0.0, "a_false_conversion_rate": 0.0, "english_corruption_rate": 0.2, "n_sentences": 66, "latency_ms_per_sentence_cpu": 16.346045897807926, "params": 4902145, "ckpt_mb": 19.633661, "ckpt": "/data/teams/team14/checkpoints/transformer_v1/best.pt", "split": "real", "tag": "real_user"}
+
+>>> python -m xettat.evaluate --ckpt /data/teams/team14/checkpoints/transformer_v1/best.pt --data data/processed --split test --tsv data/variants/test_std.tsv --out runs/transformer_v1 --tag var_std --latency-n 20
+{"char_acc": 0.9942678218346712, "word_acc": 0.9866013071895425, "ambig_word_acc": 0.9901450019248043, "sentence_acc": 0.8818, "wer": 0.012210164727925677, "corruption_rate": 0.0, "a_false_conversion_rate": 0.0, "english_corruption_rate": 0.0, "n_sentences": 5000, "latency_ms_per_sentence_cpu": 18.411516258493066, "params": 4902145, "ckpt_mb": 19.633661, "ckpt": "/data/teams/team14/checkpoints/transformer_v1/best.pt", "split": "test", "tag": "var_std"}
+
+>>> python -m xettat.evaluate --ckpt /data/teams/team14/checkpoints/transformer_v1/best.pt --data data/processed --split test --tsv data/variants/test_digraph.tsv --out runs/transformer_v1 --tag var_digraph --latency-n 20
+{"char_acc": 0.7681991978693014, "word_acc": 0.815858273133815, "ambig_word_acc": 0.8045425381752855, "sentence_acc": 0.2078, "wer": 0.16721055507846047, "corruption_rate": 0.0, "a_false_conversion_rate": 0.0, "english_corruption_rate": 0.0, "n_sentences": 5000, "latency_ms_per_sentence_cpu": 19.680417492054403, "params": 4902145, "ckpt_mb": 19.633661, "ckpt": "/data/teams/team14/checkpoints/transformer_v1/best.pt", "split": "test", "tag": "var_digraph"}
+
+>>> python -m xettat.evaluate --ckpt /data/teams/team14/checkpoints/transformer_v1/best.pt --data data/processed --split test --tsv data/variants/test_a.tsv --out runs/transformer_v1 --tag var_a --latency-n 20
+{"char_acc": 0.6957828882942559, "word_acc": 0.5845889232886137, "ambig_word_acc": 0.5385859104324394, "sentence_acc": 0.055, "wer": 0.3771566867046608, "corruption_rate": 0.0, "a_false_conversion_rate": 0.0, "english_corruption_rate": 0.0, "n_sentences": 5000, "latency_ms_per_sentence_cpu": 19.42840574774891, "params": 4902145, "ckpt_mb": 19.633661, "ckpt": "/data/teams/team14/checkpoints/transformer_v1/best.pt", "split": "test", "tag": "var_a"}
+
+>>> python -m xettat.evaluate --ckpt /data/teams/team14/checkpoints/transformer_v1/best.pt --data data/processed --split test --tsv data/variants/test_mixed.tsv --out runs/transformer_v1 --tag var_mixed --latency-n 20
+{"char_acc": 0.8313841432607922, "word_acc": 0.784640522875817, "ambig_word_acc": 0.773804474605026, "sentence_acc": 0.1772, "wer": 0.19555000390350535, "corruption_rate": 0.0, "a_false_conversion_rate": 0.0, "english_corruption_rate": 0.0, "n_sentences": 5000, "latency_ms_per_sentence_cpu": 19.290081202052534, "params": 4902145, "ckpt_mb": 19.633661, "ckpt": "/data/teams/team14/checkpoints/transformer_v1/best.pt", "split": "test", "tag": "var_mixed"}
+
+>>> python -m xettat.evaluate --ckpt /data/teams/team14/checkpoints/transformer_v1/best.pt --data data/processed --split test --tsv data/variants/test_english.tsv --out runs/transformer_v1 --tag var_english --latency-n 20
+{"char_acc": 0.9922291727954441, "word_acc": 0.9817042994123105, "ambig_word_acc": 0.9824877170793404, "sentence_acc": 0.8122, "wer": 0.016769413494711838, "corruption_rate": 0.0, "a_false_conversion_rate": 0.0, "english_corruption_rate": 0.05512514898688915, "n_sentences": 5000, "latency_ms_per_sentence_cpu": 20.862354652490467, "params": 4902145, "ckpt_mb": 19.633661, "ckpt": "/data/teams/team14/checkpoints/transformer_v1/best.pt", "split": "test", "tag": "var_english"}
+
+>>> python -m xettat.evaluate --ckpt /data/teams/team14/checkpoints/transformer_v1/best.pt --data data/processed --split test --tsv data/variants/test_w.tsv --out runs/transformer_v1 --tag var_w --latency-n 20
+{"char_acc": 0.9947106778191526, "word_acc": 0.9875128998968008, "ambig_word_acc": 0.9899653535223919, "sentence_acc": 0.8898, "wer": 0.011382621594191584, "corruption_rate": 0.0, "a_false_conversion_rate": 0.0, "english_corruption_rate": 0.0, "n_sentences": 5000, "latency_ms_per_sentence_cpu": 20.021406549494714, "params": 4902145, "ckpt_mb": 19.633661, "ckpt": "/data/teams/team14/checkpoints/transformer_v1/best.pt", "split": "test", "tag": "var_w"}
+
+>>> python -m xettat.evaluate --ckpt /data/teams/team14/checkpoints/byt5_v1/best.pt --data data/processed --split test --out runs/byt5_v1
+{"char_acc": 0.9943945609158823, "word_acc": 0.9867645839502517, "ambig_word_acc": 0.9904049513704686, "sentence_acc": 0.8843317972350231, "wer": 0.012062217459876881, "corruption_rate": 0.0, "a_false_conversion_rate": 0.0, "english_corruption_rate": 0.0, "n_sentences": 36890, "latency_ms_per_sentence_cpu": 683.1172086449806, "params": 217658945, "ckpt_mb": 870.685368, "ckpt": "/data/teams/team14/checkpoints/byt5_v1/best.pt", "split": "test", "tag": ""}
+
+>>> python -m xettat.evaluate --ckpt /data/teams/team14/checkpoints/byt5_v1/best.pt --data data/hplt --split test --out runs/byt5_v1 --tag hplt --latency-n 50
+{"char_acc": 0.994244091617747, "word_acc": 0.9871256989595758, "ambig_word_acc": 0.9899475682516724, "sentence_acc": 0.8902967423926221, "wer": 0.011859569749530837, "corruption_rate": 0.0, "a_false_conversion_rate": 0.0, "english_corruption_rate": 0.0037220843672456576, "n_sentences": 100626, "latency_ms_per_sentence_cpu": 704.3350068619475, "params": 217658945, "ckpt_mb": 870.685368, "ckpt": "/data/teams/team14/checkpoints/byt5_v1/best.pt", "split": "test", "tag": "hplt"}
+
+>>> python -m xettat.evaluate --ckpt /data/teams/team14/checkpoints/byt5_v1/best.pt --data data/subs --split test --out runs/byt5_v1 --tag subs --latency-n 50
+{"char_acc": 0.9923956423255312, "word_acc": 0.983597741328314, "ambig_word_acc": 0.9578947368421052, "sentence_acc": 0.9301204819277108, "wer": 0.01544108340716365, "corruption_rate": 0.0, "a_false_conversion_rate": 0.0, "english_corruption_rate": 0.0, "n_sentences": 1660, "latency_ms_per_sentence_cpu": 241.04065486229956, "params": 217658945, "ckpt_mb": 870.685368, "ckpt": "/data/teams/team14/checkpoints/byt5_v1/best.pt", "split": "test", "tag": "subs"}
+
+>>> python -m xettat.evaluate --ckpt /data/teams/team14/checkpoints/byt5_v1/best.pt --data data/processed --split real --real data/real_test/real_user_samir.tsv --out runs/byt5_v1 --tag real_user --latency-n 20
+{"char_acc": 0.9862579281183932, "word_acc": 0.97265625, "ambig_word_acc": 0.9736842105263158, "sentence_acc": 0.7272727272727273, "wer": 0.025089605734767026, "corruption_rate": 0.0, "a_false_conversion_rate": 0.0, "english_corruption_rate": 0.2, "n_sentences": 66, "latency_ms_per_sentence_cpu": 508.00376125844195, "params": 217658945, "ckpt_mb": 870.685368, "ckpt": "/data/teams/team14/checkpoints/byt5_v1/best.pt", "split": "real", "tag": "real_user"}
+
+>>> python -m xettat.evaluate --ckpt /data/teams/team14/checkpoints/byt5_v1/best.pt --data data/processed --split test --tsv data/variants/test_std.tsv --out runs/byt5_v1 --tag var_std --latency-n 20
+{"char_acc": 0.99458592965451, "word_acc": 0.9873409012727898, "ambig_word_acc": 0.9906069549595791, "sentence_acc": 0.8852, "wer": 0.011538761808103678, "corruption_rate": 0.0, "a_false_conversion_rate": 0.0, "english_corruption_rate": 0.0, "n_sentences": 5000, "latency_ms_per_sentence_cpu": 585.8737775590271, "params": 217658945, "ckpt_mb": 870.685368, "ckpt": "/data/teams/team14/checkpoints/byt5_v1/best.pt", "split": "test", "tag": "var_std"}
+
+>>> python -m xettat.evaluate --ckpt /data/teams/team14/checkpoints/byt5_v1/best.pt --data data/processed --split test --tsv data/variants/test_digraph.tsv --out runs/byt5_v1 --tag var_digraph --latency-n 20
+{"char_acc": 0.7684424567903545, "word_acc": 0.8164086687306501, "ambig_word_acc": 0.8049788271525729, "sentence_acc": 0.2066, "wer": 0.16671090639394176, "corruption_rate": 0.0, "a_false_conversion_rate": 0.0, "english_corruption_rate": 0.0, "n_sentences": 5000, "latency_ms_per_sentence_cpu": 637.867207697127, "params": 217658945, "ckpt_mb": 870.685368, "ckpt": "/data/teams/team14/checkpoints/byt5_v1/best.pt", "split": "test", "tag": "var_digraph"}
+
+>>> python -m xettat.evaluate --ckpt /data/teams/team14/checkpoints/byt5_v1/best.pt --data data/processed --split test --tsv data/variants/test_a.tsv --out runs/byt5_v1 --tag var_a --latency-n 20
+{"char_acc": 0.7024070158367794, "word_acc": 0.5849501203990368, "ambig_word_acc": 0.5390991915821891, "sentence_acc": 0.0544, "wer": 0.3768287922554454, "corruption_rate": 0.0, "a_false_conversion_rate": 0.0, "english_corruption_rate": 0.0, "n_sentences": 5000, "latency_ms_per_sentence_cpu": 591.2582368007861, "params": 217658945, "ckpt_mb": 870.685368, "ckpt": "/data/teams/team14/checkpoints/byt5_v1/best.pt", "split": "test", "tag": "var_a"}
+
+>>> python -m xettat.evaluate --ckpt /data/teams/team14/checkpoints/byt5_v1/best.pt --data data/processed --split test --tsv data/variants/test_mixed.tsv --out runs/byt5_v1 --tag var_mixed --latency-n 20
+{"char_acc": 0.8339290058195019, "word_acc": 0.7850877192982456, "ambig_word_acc": 0.7742020994592302, "sentence_acc": 0.1766, "wer": 0.1951440393473339, "corruption_rate": 0.0, "a_false_conversion_rate": 0.0, "english_corruption_rate": 0.0, "n_sentences": 5000, "latency_ms_per_sentence_cpu": 603.4404192469083, "params": 217658945, "ckpt_mb": 870.685368, "ckpt": "/data/teams/team14/checkpoints/byt5_v1/best.pt", "split": "test", "tag": "var_mixed"}
+
+>>> python -m xettat.evaluate --ckpt /data/teams/team14/checkpoints/byt5_v1/best.pt --data data/processed --split test --tsv data/variants/test_english.tsv --out runs/byt5_v1 --tag var_english --latency-n 20
+{"char_acc": 0.9922735775223273, "word_acc": 0.9820290751623879, "ambig_word_acc": 0.9824877170793404, "sentence_acc": 0.81, "wer": 0.016472484587975792, "corruption_rate": 0.0, "a_false_conversion_rate": 0.0, "english_corruption_rate": 0.056615017878426696, "n_sentences": 5000, "latency_ms_per_sentence_cpu": 633.2801767508499, "params": 217658945, "ckpt_mb": 870.685368, "ckpt": "/data/teams/team14/checkpoints/byt5_v1/best.pt", "split": "test", "tag": "var_english"}
+
+>>> python -m xettat.evaluate --ckpt /data/teams/team14/checkpoints/byt5_v1/best.pt --data data/processed --split test --tsv data/variants/test_w.tsv --out runs/byt5_v1 --tag var_w --latency-n 20
+{"char_acc": 0.9948978000661165, "word_acc": 0.9879084967320262, "ambig_word_acc": 0.9903503143847042, "sentence_acc": 0.8914, "wer": 0.01102349910219377, "corruption_rate": 0.0, "a_false_conversion_rate": 0.0, "english_corruption_rate": 0.0, "n_sentences": 5000, "latency_ms_per_sentence_cpu": 607.2733624954708, "params": 217658945, "ckpt_mb": 870.685368, "ckpt": "/data/teams/team14/checkpoints/byt5_v1/best.pt", "split": "test", "tag": "var_w"}
+
+>>> python -m xettat.report_table --runs runs --split test --out report/tables/results.md
+Results on **test** split
+
+| Model | Word acc | Ambig. word acc | Char acc | Sent. acc | WER | Corruption | CPU ms/sent | Params | Size MB |
+|---|---|---|---|---|---|---|---|---|---|
+| identity | 0.3171 | 0.2576 | 0.5625 | 0.0000 | 0.6202 | 0.0000 | 0.0001 | – | – |
+| wordfreq | 0.9605 | 0.9789 | 0.9802 | 0.6742 | 0.0358 | 0.0000 | 0.1196 | – | – |
+| bigram | 0.9666 | 0.9880 | 0.9825 | 0.7185 | 0.0303 | 0.0000 | 0.1363 | – | – |
+| bilstm_v2 | 0.9850 | 0.9892 | 0.9937 | 0.8715 | 0.0137 | 0.0000 | 43.7 | 4.0M | 15.9 |
+| transformer_v1 | 0.9863 | 0.9900 | 0.9942 | 0.8790 | 0.0125 | 0.0000 | 21.3 | 4.9M | 19.6 |
+| bilstm_mix | 0.9866 | 0.9900 | 0.9944 | 0.8834 | 0.0122 | 0.0000 | 44.2 | 4.0M | 15.8 |
+| byt5_v1 | 0.9868 | 0.9904 | 0.9944 | 0.8843 | 0.0121 | 0.0000 | 683.1 | 217.7M | 870.7 |
+| bilstm_v1 | 0.9875 | 0.9908 | 0.9948 | 0.8895 | 0.0114 | 0.0000 | 44.0 | 4.0M | 15.8 |
+
+
+===== SUMMARY: 55 ok, 0 failed =====
+bilstm_mix       real_real_user         word  97.79  sent  78.79  eng-corr 20.00%  cpu   32.1 ms
+bilstm_mix       test                   word  98.66  sent  88.34  eng-corr  1.08%  cpu   44.2 ms
+bilstm_mix       test_hplt              word  98.95  sent  91.09  eng-corr  0.50%  cpu   44.7 ms
+bilstm_mix       test_subs              word  99.05  sent  95.96  eng-corr  0.00%  cpu   12.8 ms
+bilstm_mix       test_var_a             word  58.45  sent   5.28  eng-corr  0.00%  cpu   36.3 ms
+bilstm_mix       test_var_digraph       word  81.60  sent  20.66  eng-corr  0.00%  cpu   38.3 ms
+bilstm_mix       test_var_english       word  98.20  sent  81.56  eng-corr  5.18%  cpu   39.3 ms
+bilstm_mix       test_var_mixed         word  78.46  sent  17.66  eng-corr  0.00%  cpu   37.2 ms
+bilstm_mix       test_var_std           word  98.69  sent  88.50  eng-corr  0.00%  cpu   37.3 ms
+bilstm_mix       test_var_w             word  98.79  sent  89.32  eng-corr  0.00%  cpu   38.0 ms
+bilstm_v1        real_real_user         word  97.01  sent  75.76  eng-corr 20.00%  cpu   32.5 ms
+bilstm_v1        test                   word  98.75  sent  88.95  eng-corr  0.00%  cpu   44.0 ms
+bilstm_v1        test_hplt              word  98.69  sent  88.62  eng-corr  0.37%  cpu   44.4 ms
+bilstm_v1        test_subs              word  98.45  sent  93.31  eng-corr  0.00%  cpu   11.9 ms
+bilstm_v1        test_var_a             word  58.53  sent   5.48  eng-corr  0.00%  cpu   36.6 ms
+bilstm_v1        test_var_digraph       word  81.66  sent  20.90  eng-corr  0.00%  cpu   38.7 ms
+bilstm_v1        test_var_english       word  98.26  sent  82.02  eng-corr  5.71%  cpu   41.9 ms
+bilstm_v1        test_var_mixed         word  78.51  sent  17.82  eng-corr  0.00%  cpu   36.6 ms
+bilstm_v1        test_var_std           word  98.80  sent  89.26  eng-corr  0.00%  cpu   39.6 ms
+bilstm_v1        test_var_w             word  98.86  sent  89.76  eng-corr  0.00%  cpu   38.3 ms
+bilstm_v2        real_real_user         word  98.31  sent  83.33  eng-corr  0.00%  cpu   30.0 ms
+bilstm_v2        test                   word  98.50  sent  87.15  eng-corr  0.00%  cpu   43.7 ms
+bilstm_v2        test_hplt              word  98.81  sent  89.93  eng-corr  0.25%  cpu   44.2 ms
+bilstm_v2        test_subs              word  99.01  sent  95.60  eng-corr  0.00%  cpu   12.3 ms
+bilstm_v2        test_var_a             word  97.53  sent  79.26  eng-corr  0.00%  cpu   35.4 ms
+bilstm_v2        test_var_digraph       word  98.50  sent  86.32  eng-corr  0.00%  cpu   39.8 ms
+bilstm_v2        test_var_english       word  98.69  sent  87.24  eng-corr  0.00%  cpu   41.0 ms
+bilstm_v2        test_var_mixed         word  98.19  sent  84.16  eng-corr  0.00%  cpu   37.3 ms
+bilstm_v2        test_var_std           word  98.58  sent  87.62  eng-corr  0.00%  cpu   36.3 ms
+bilstm_v2        test_var_w             word  98.69  sent  88.62  eng-corr  0.00%  cpu   37.1 ms
+byt5_v1          real_real_user         word  97.27  sent  72.73  eng-corr 20.00%  cpu  508.0 ms
+byt5_v1          test                   word  98.68  sent  88.43  eng-corr  0.00%  cpu  683.1 ms
+byt5_v1          test_hplt              word  98.71  sent  89.03  eng-corr  0.37%  cpu  704.3 ms
+byt5_v1          test_subs              word  98.36  sent  93.01  eng-corr  0.00%  cpu  241.0 ms
+byt5_v1          test_var_a             word  58.50  sent   5.44  eng-corr  0.00%  cpu  591.3 ms
+byt5_v1          test_var_digraph       word  81.64  sent  20.66  eng-corr  0.00%  cpu  637.9 ms
+byt5_v1          test_var_english       word  98.20  sent  81.00  eng-corr  5.66%  cpu  633.3 ms
+byt5_v1          test_var_mixed         word  78.51  sent  17.66  eng-corr  0.00%  cpu  603.4 ms
+byt5_v1          test_var_std           word  98.73  sent  88.52  eng-corr  0.00%  cpu  585.9 ms
+byt5_v1          test_var_w             word  98.79  sent  89.14  eng-corr  0.00%  cpu  607.3 ms
+transformer_v1   real_real_user         word  96.61  sent  66.67  eng-corr 20.00%  cpu   16.3 ms
+transformer_v1   test                   word  98.63  sent  87.90  eng-corr  0.54%  cpu   21.3 ms
+transformer_v1   test_hplt              word  98.57  sent  87.65  eng-corr  0.50%  cpu   22.3 ms
+transformer_v1   test_subs              word  98.21  sent  92.29  eng-corr  0.00%  cpu    6.9 ms
+transformer_v1   test_var_a             word  58.46  sent   5.50  eng-corr  0.00%  cpu   19.4 ms
+transformer_v1   test_var_digraph       word  81.59  sent  20.78  eng-corr  0.00%  cpu   19.7 ms
+transformer_v1   test_var_english       word  98.17  sent  81.22  eng-corr  5.51%  cpu   20.9 ms
+transformer_v1   test_var_mixed         word  78.46  sent  17.72  eng-corr  0.00%  cpu   19.3 ms
+transformer_v1   test_var_std           word  98.66  sent  88.18  eng-corr  0.00%  cpu   18.4 ms
+transformer_v1   test_var_w             word  98.75  sent  88.98  eng-corr  0.00%  cpu   20.0 ms

@@ -1,0 +1,9 @@
+distinct words: 1667621, kept: 362399 (min-count 5), 5.1 MB
+  min-count  2: 760831 words
+  min-count  3: 531296 words
+  min-count  5: 362399 words
+  min-count 10: 225672 words
+  min-count 20: 143282 words
+  min-count 50: 79016 words
+-rw-r--r-- 1 team14 team14 5095343 Dec 15 12:39 exported/az_lexicon.tsv
+-rw-r--r-- 1 team14 team14  191959 Dec 15 12:39 exported/spell_gold_sample.txt
