@@ -180,3 +180,15 @@ w-words from the 20k list added to the guard (18,023 → 18,088). Variant style 
 s/ş pair on the w set: P 99.35 / R 99.32 / F1 99.34. The w style scores slightly above std because w → ş is
 unambiguous, so those letters are fixed by the rule and the model sees richer context for the rest. CPU latency in the
 eval job (PyTorch, server CPU): 29.9 ms/sentence. Result file: `runs/bilstm_v2/final_val_var_w.json` (server).
+
+## 2026-12-15 — Deployment measurements (Track 3 deployment note)
+
+| Where | Runtime | Model | Latency per sentence | Other |
+|---|---|---|---|---|
+| Browser (team laptop: Windows, 8 cores, 16 GB; Chromium) | onnxruntime-web 1.20.1 WASM, 1 thread | int8, 4.0 MB | mean 21.3 ms, p50 22.8, p95 35.4 (200 runs, 54 chars avg) | model load 0.29 s; JS heap 36 MB |
+| Python API / Docker (`OnnxRestorer`) | onnxruntime CPU, 1 thread | int8, 4.0 MB | 5.4 ms (300 test sentences, incl. pre/post-processing) | torch-free image, model inside |
+| PyTorch checkpoint (eval job, server CPU) | torch, 1 thread | fp32, 15.9 MB | 29.9 ms | used for evaluation only |
+
+Docker image built and smoke-tested on every change by GitHub Actions (`docker-api` workflow: build, /health,
+/restore exact-output checks, batch, 413 limit, 100-request latency, API unit tests inside the image). Lint + all
+Python and JavaScript tests run on every push (`tests` workflow).
