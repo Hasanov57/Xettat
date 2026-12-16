@@ -212,6 +212,44 @@ body:hover .help{opacity:1}
 </div>
 </div>
 
+</section><section id="deploy" style="padding:128px" data-transition="fade" lang="en">
+<div class="glow-a"></div>
+<div style="position:relative">
+<p class="eyebrow a1">Product · deployment</p>
+<h2 class="title a2">One 4 MB model, three ways to use it, no server needed.</h2>
+</div>
+<div style="position:relative;display:flex;gap:28px;margin-top:56px">
+<div class="card a3" style="flex:1"><h3>Browser extension</h3><p>Any text field on any site: Ctrl Shift Space or right-click. Runs inside the browser.</p></div>
+<div class="card a4" style="flex:1"><h3>Website and demo</h3><p>xettat.vercel.app: try it, download the extension. The model runs on the visitor’s device.</p></div>
+<div class="card a5" style="flex:1"><h3>Docker API</h3><p>docker run -p 8000:8000 xettat. CPU only, model inside the image. Tested by CI on every change.</p></div>
+</div>
+<div class="a6" style="position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:40px">
+<div><p class="num t">4.0 MB</p><p class="small" style="margin-top:8px">int8 model (from 15.9 MB), 99.95% of decisions unchanged</p></div>
+<div><p class="num t">21 ms</p><p class="small" style="margin-top:8px">per sentence in the browser, on our laptop’s CPU</p></div>
+<div><p class="num v">0.3 s</p><p class="small" style="margin-top:8px">model load; ~36 MB memory</p></div>
+<div><p class="num v">5.4 ms</p><p class="small" style="margin-top:8px">per sentence in the API, one CPU thread</p></div>
+</div>
+
+</section><section id="extras" style="padding:128px" data-transition="fade" lang="en">
+<p class="eyebrow a1">Product · beyond the model</p>
+<h2 class="title a2">Two helpers around the network, clearly kept apart from it.</h2>
+<div style="display:flex;gap:32px;margin-top:56px">
+<div class="card a3" style="flex:1;padding:48px">
+<p class="pill" style="display:inline-block">rule, before the model</p>
+<h3 style="margin-top:24px;font-size:40px">w → ş</h3>
+<p style="margin-top:12px">The Azerbaijani alphabet has no w, so a w in an Azerbaijani word can only be ş. English words stay.</p>
+<p style="font-size:34px;margin-top:32px;font-weight:500"><span class="dim">awagidaki iwler</span> → <span class="t">aşağıdakı işlər</span></p>
+<p class="num t" style="margin-top:36px;font-size:56px">98.7%</p><p class="small">word accuracy when every ş is typed as w</p>
+</div>
+<div class="card a4" style="flex:1;padding:48px">
+<p class="pill" style="display:inline-block;background:rgba(248,113,113,.14);color:#F87171">suggestions, website only</p>
+<h3 style="margin-top:24px;font-size:40px">Abbreviations and typos</h3>
+<p style="margin-top:12px">Suggestions from a 362k-word frequency list, shown as a red underline. Never changed automatically.</p>
+<p style="font-size:34px;margin-top:32px;font-weight:500"><span style="text-decoration:underline wavy #F87171;text-underline-offset:8px">slm</span> → <span class="t">salam</span> · <span style="text-decoration:underline wavy #F87171;text-underline-offset:8px">prblem</span> → <span class="t">problem</span></p>
+<p class="num t" style="margin-top:36px;font-size:56px">52% · 0.47%</p><p class="small">first suggestion right · correct words flagged by mistake</p>
+</div>
+</div>
+
 </section><section id="data" style="padding:128px" data-transition="fade" lang="en">
 <div class="glow-c"></div>
 <div style="position:relative">
@@ -406,7 +444,7 @@ body:hover .help{opacity:1}
 <div class="a5" style="display:flex;gap:24px;margin-top:36px">
 <div class="card" style="flex:1;padding:24px 32px"><p class="body"><b style="color:#F4F4F5">Word accuracy:</b> word frequency 96.05 · bigram 96.66 · Transformer 98.63 · ByT5 98.68 · <span class="t">BiLSTM 98.75</span></p></div>
 </div>
-<div class="footer"><span>Doing nothing leaves 31.7% of words correct. Test set read once, after all tuning.</span><span>11</span></div>
+<div class="footer"><span>Doing nothing leaves 31.7% of words correct. Test set read once, after all tuning.</span><span>13</span></div>
 
 </section><section id="robust" class="withfoot" data-transition="fade" lang="en">
 <p class="eyebrow a1">Evaluation · robustness</p>
@@ -442,7 +480,7 @@ body:hover .help{opacity:1}
 <div class="card" style="flex:1;padding:24px 32px"><p class="body">English words broken: <b class="dim">5.7%</b> → <b class="t">0.0%</b></p></div>
 <div class="card" style="flex:1;padding:24px 32px"><p class="body">w for ş (rule + model): <b class="t">98.7%</b> word accuracy</p></div>
 </div>
-<div class="footer"><span>Word accuracy, 5,000 held-out test sentences per style.</span><span>12</span></div>
+<div class="footer"><span>Word accuracy, 5,000 held-out test sentences per style.</span><span>14</span></div>
 
 </section><section id="real" class="withfoot" data-transition="fade" lang="en">
 <div class="glow-a"></div>
@@ -472,7 +510,7 @@ body:hover .help{opacity:1}
 <div class="card" style="flex:1;padding:28px 32px"><p class="body">Messages fully correct: <b class="dim">75.8%</b> → <b class="t">84.8%</b></p></div>
 <div class="card" style="flex:1;padding:28px 32px"><p class="body">Existing open tool (aztext) on our Wikipedia validation: <b class="dim">41.9%</b> word accuracy</p></div>
 </div>
-<div class="footer"><span>Real messages are informal: English words, slang, typos. 66 messages: small, one author.</span><span>13</span></div>
+<div class="footer"><span>Real messages are informal: English words, slang, typos. 66 messages: small, one author.</span><span>15</span></div>
 
 </section><section id="errors" style="padding:128px" data-transition="fade" lang="en">
 <p class="eyebrow a1">Evaluation · what still goes wrong</p>
@@ -488,44 +526,6 @@ body:hover .help{opacity:1}
 </table>
 </div>
 <p class="lead a4" style="font-size:28px">Team-built hard set of 107 sentences from confusable pairs: <span class="t">64 fully right</span>; misses cluster in imperatives (dön, düş, uç) and pairs like şal / sal.</p>
-
-</section><section id="deploy" style="padding:128px" data-transition="fade" lang="en">
-<div class="glow-a"></div>
-<div style="position:relative">
-<p class="eyebrow a1">Product · deployment</p>
-<h2 class="title a2">One 4 MB model, three ways to use it, no server needed.</h2>
-</div>
-<div style="position:relative;display:flex;gap:28px;margin-top:56px">
-<div class="card a3" style="flex:1"><h3>Browser extension</h3><p>Any text field on any site: Ctrl Shift Space or right-click. Runs inside the browser.</p></div>
-<div class="card a4" style="flex:1"><h3>Website and demo</h3><p>xettat.vercel.app: try it, download the extension. The model runs on the visitor’s device.</p></div>
-<div class="card a5" style="flex:1"><h3>Docker API</h3><p>docker run -p 8000:8000 xettat. CPU only, model inside the image. Tested by CI on every change.</p></div>
-</div>
-<div class="a6" style="position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:40px">
-<div><p class="num t">4.0 MB</p><p class="small" style="margin-top:8px">int8 model (from 15.9 MB), 99.95% of decisions unchanged</p></div>
-<div><p class="num t">21 ms</p><p class="small" style="margin-top:8px">per sentence in the browser, on our laptop’s CPU</p></div>
-<div><p class="num v">0.3 s</p><p class="small" style="margin-top:8px">model load; ~36 MB memory</p></div>
-<div><p class="num v">5.4 ms</p><p class="small" style="margin-top:8px">per sentence in the API, one CPU thread</p></div>
-</div>
-
-</section><section id="extras" style="padding:128px" data-transition="fade" lang="en">
-<p class="eyebrow a1">Product · beyond the model</p>
-<h2 class="title a2">Two helpers around the network, clearly kept apart from it.</h2>
-<div style="display:flex;gap:32px;margin-top:56px">
-<div class="card a3" style="flex:1;padding:48px">
-<p class="pill" style="display:inline-block">rule, before the model</p>
-<h3 style="margin-top:24px;font-size:40px">w → ş</h3>
-<p style="margin-top:12px">The Azerbaijani alphabet has no w, so a w in an Azerbaijani word can only be ş. English words stay.</p>
-<p style="font-size:34px;margin-top:32px;font-weight:500"><span class="dim">awagidaki iwler</span> → <span class="t">aşağıdakı işlər</span></p>
-<p class="num t" style="margin-top:36px;font-size:56px">98.7%</p><p class="small">word accuracy when every ş is typed as w</p>
-</div>
-<div class="card a4" style="flex:1;padding:48px">
-<p class="pill" style="display:inline-block;background:rgba(248,113,113,.14);color:#F87171">suggestions, website only</p>
-<h3 style="margin-top:24px;font-size:40px">Abbreviations and typos</h3>
-<p style="margin-top:12px">Suggestions from a 362k-word frequency list, shown as a red underline. Never changed automatically.</p>
-<p style="font-size:34px;margin-top:32px;font-weight:500"><span style="text-decoration:underline wavy #F87171;text-underline-offset:8px">slm</span> → <span class="t">salam</span> · <span style="text-decoration:underline wavy #F87171;text-underline-offset:8px">prblem</span> → <span class="t">problem</span></p>
-<p class="num t" style="margin-top:36px;font-size:56px">52% · 0.47%</p><p class="small">first suggestion right · correct words flagged by mistake</p>
-</div>
-</div>
 
 </section><section id="limits" style="padding:128px" data-transition="fade" lang="en">
 <p class="eyebrow a1">Limitations and next steps</p>
@@ -570,7 +570,7 @@ body:hover .help{opacity:1}
 <div class="help">→ / space: next · ← previous · F full screen · N speaker notes · R replay animation</div>
 <div class="notes"></div>
 <script>
-const S=[...document.querySelectorAll(".stage>section")], N=["Speaker: Samir. Start with the sentence on screen: most of us type Azerbaijani like this every day, on an English keyboard. Watch the letters come back: that is Xəttat. Introduce the team in one sentence.", "Speaker: Samir. The same typed word “seher” can be səhər, morning, or şəhər, city. Only the sentence tells which. That is why we need a model that reads context, not a dictionary.", "Speaker: Samir. Seven letters, eight with capital İ, and each one is its own decision. People also type ş as sh or w, ə as a, and mix in English words. A word-frequency dictionary gets 96.1% of words right on our test set, but only two sentences in three come out fully right. Our goal is the whole sentence being right.", "Speaker: Samir. Demo script (2 minutes): 1) In a Gmail draft type “sabah seher saat 9-da gorusek, meeting linkini share edersen?” and press Ctrl+Shift+Space. 2) On the site type “seherin merkezinde” and “seher yemeyi”, then “awagidaki iwler”. 3) Turn Wi-Fi off and try again. If there is no internet: backup video.", "Speaker: Elmin. Nobody has to label anything: we take correct Azerbaijani text, strip the diacritics, and the original is the answer. C marks the letters that must be converted. Three sources: encyclopedic Wikipedia, everyday web text from HPLT, and subtitles for spoken language. Documents in the old alphabet or already typed without diacritics are filtered out; 77% of subtitle chunks were dropped for that reason, which itself shows how common the problem is.", "Speaker: Elmin. If we split by sentence, near-identical sentences from the same article would land in both train and test and inflate the result. So the split is by document and was fixed with a seed before training. When merging the three sources we removed every training sentence that appears in any validation or test set: that took out about 136 thousand web copies, mostly of Wikipedia.", "Speaker: Elmin. Real users do not all type the same way, so from one correct sentence we generate inputs in several styles, freshly at every training step. The w style is handled by a fixed rule before the model, because in Azerbaijani a w can only be ş. We insert English words so the model learns to leave them alone.", "Speaker: Ramil. Instead of generating new text, which can hallucinate, we tag every letter with one of three decisions. Convert turns e into ə or s into ş; delete removes the h of sh, ch and gh. At prediction time we mask the decisions that are impossible for that letter and pick the most likely of the rest. So the output keeps every letter that should not change.", "Speaker: Ramil. We compared three families on the same data and the same held-out test set. All three are within 0.12 points of each other, which is the size of the seed-to-seed variation we measured, so we call it a tie; size and speed decided. The BiLSTM is 55 times smaller than ByT5 and 15 times faster on a CPU. Why is it this good? The decision depends mostly on nearby letters and words, a bidirectional LSTM captures that very efficiently, and we have millions of training sentences.", "Speaker: Ramil. Everything is shaped by the shared 20 GB GPU slice. Mixed precision halves memory; ByT5 first ran out of memory, so we turned on gradient checkpointing and the peak dropped to 6.4 GB. Jobs have a time limit, so training saves checkpoints and requeues itself, which let long runs go unattended overnight. Early stopping on validation word accuracy keeps the best checkpoint. We retrained the final setups with three seeds to know how much of a difference is noise.", "Speaker: Elmir. Word accuracy hides the difference: every method gets more than 96% of words right. The honest measure for a user is the whole sentence: with a frequency dictionary only two sentences in three are fully right, with the BiLSTM almost nine in ten. The three neural models are within about one point of each other on sentences; the BiLSTM is the best and also the smallest.", "Speaker: Elmir. The first model had only seen standard typing. When people type sh, or a for ə, it dropped to 82% and 59%. After training on all styles every style is above 97.5%, and English words are no longer broken. The price is small: 0.2 points on clean standard text. Seed reruns vary by 0.2 to 0.3 points on the hard styles, far below gains of 17 and 39 points.", "Speaker: Elmir. Generated test data is clean; real messages are not. So we also tested on 66 real chat messages one of us wrote, with hand-written corrections. The shipped model, the 4 MB file users actually run, gets 98.4% of words and 85% of messages fully right. For comparison, the existing open-source tool reached 42% of words on our Wikipedia validation set. The set is small, so we read it as a sanity check that synthetic results carry over, not as a ranking.", "Speaker: Elmir. We read every error. The biggest group is pairs where both spellings are real words, like yeni and yəni, the most frequent error in the real messages. To probe this, a teammate built a deliberately hard set of 107 sentences from confusable pairs: 64 come out fully right. The failures cluster in two places: imperative verbs such as dön, düş, uç, which are rare in encyclopedic and web text, and noun pairs like şal and sal. These are known weak points we plan to fix: conversational training data rich in imperatives, and a word-level language model to re-rank ambiguous pairs.", "Speaker: Samir. The trained model is exported to ONNX and quantized to 8-bit integers: 4 MB instead of 16, with 99.95% of decisions unchanged; on every test set it scores within 0.06 points of the full model, except 0.16 on the a-for-ə style, the cost of a deliberately cautious setting. The same file runs in three places: the extension, the website and the Docker API. In the browser it takes 21 ms per sentence on an ordinary laptop, so it feels instant, and nothing leaves the device. The Chrome Web Store does not accept developers from Azerbaijan yet, so we distribute the extension from our site.", "Speaker: Samir. Two additions that are not deep learning, and we say so openly. The w rule handles the Soviet-era habit of typing ş as w. Typo suggestions come from word frequencies in our corpus; they only underline, the user decides. We tuned them to flag fewer than half a percent of correct words, accepting that only half of the first suggestions are right.", "Speaker: Samir. Say plainly what does not work yet. Then three next steps, each tied to one limitation.", "Everyone. Thank the jury; each of us can take questions on any part."], stage=document.querySelector(".stage");
+const S=[...document.querySelectorAll(".stage>section")], N=["Speaker: Samir. Start with the sentence on screen: most of us type Azerbaijani like this every day, on an English keyboard. Watch the letters come back: that is Xəttat. Introduce the team in one sentence.", "Speaker: Samir. The same typed word “seher” can be səhər, morning, or şəhər, city. Only the sentence tells which. That is why we need a model that reads context, not a dictionary.", "Speaker: Samir. Seven letters, eight with capital İ, and each one is its own decision. People also type ş as sh or w, ə as a, and mix in English words. A word-frequency dictionary gets 96.1% of words right on our test set, but only two sentences in three come out fully right. Our goal is the whole sentence being right.", "Speaker: Samir. Demo script (2 minutes): 1) In a Gmail draft type “sabah seher saat 9-da gorusek, meeting linkini share edersen?” and press Ctrl+Shift+Space. 2) On the site type “seherin merkezinde” and “seher yemeyi”, then “awagidaki iwler”. 3) Turn Wi-Fi off and try again. If there is no internet: backup video. Then: “What you just saw runs as one 4 MB model.”", "Speaker: Samir. The trained model is exported to ONNX and quantized to 8-bit integers: 4 MB instead of 16, with 99.95% of decisions unchanged; on every test set it scores within 0.06 points of the full model, except 0.16 on the a-for-ə style, the cost of a deliberately cautious setting. The same file runs in three places: the extension, the website and the Docker API. In the browser it takes 21 ms per sentence on an ordinary laptop, so it feels instant, and nothing leaves the device. The Chrome Web Store does not accept developers from Azerbaijan yet, so we distribute the extension from our site.", "Speaker: Samir. Two additions that are not deep learning, and we say so openly. The w rule handles the Soviet-era habit of typing ş as w. Typo suggestions come from word frequencies in our corpus; they only underline, the user decides. We tuned them to flag fewer than half a percent of correct words, accepting that only half of the first suggestions are right.", "Speaker: Elmin. Nobody has to label anything: we take correct Azerbaijani text, strip the diacritics, and the original is the answer. C marks the letters that must be converted. Three sources: encyclopedic Wikipedia, everyday web text from HPLT, and subtitles for spoken language. Documents in the old alphabet or already typed without diacritics are filtered out; 77% of subtitle chunks were dropped for that reason, which itself shows how common the problem is.", "Speaker: Elmin. If we split by sentence, near-identical sentences from the same article would land in both train and test and inflate the result. So the split is by document and was fixed with a seed before training. When merging the three sources we removed every training sentence that appears in any validation or test set: that took out about 136 thousand web copies, mostly of Wikipedia.", "Speaker: Elmin. Real users do not all type the same way, so from one correct sentence we generate inputs in several styles, freshly at every training step. The w style is handled by a fixed rule before the model, because in Azerbaijani a w can only be ş. We insert English words so the model learns to leave them alone.", "Speaker: Ramil. Instead of generating new text, which can hallucinate, we tag every letter with one of three decisions. Convert turns e into ə or s into ş; delete removes the h of sh, ch and gh. At prediction time we mask the decisions that are impossible for that letter and pick the most likely of the rest. So the output keeps every letter that should not change.", "Speaker: Ramil. We compared three families on the same data and the same held-out test set. All three are within 0.12 points of each other, which is the size of the seed-to-seed variation we measured, so we call it a tie; size and speed decided. The BiLSTM is 55 times smaller than ByT5 and 15 times faster on a CPU. Why is it this good? The decision depends mostly on nearby letters and words, a bidirectional LSTM captures that very efficiently, and we have millions of training sentences.", "Speaker: Ramil. Everything is shaped by the shared 20 GB GPU slice. Mixed precision halves memory; ByT5 first ran out of memory, so we turned on gradient checkpointing and the peak dropped to 6.4 GB. Jobs have a time limit, so training saves checkpoints and requeues itself, which let long runs go unattended overnight. Early stopping on validation word accuracy keeps the best checkpoint. We retrained the final setups with three seeds to know how much of a difference is noise.", "Speaker: Elmir. Word accuracy hides the difference: every method gets more than 96% of words right. The honest measure for a user is the whole sentence: with a frequency dictionary only two sentences in three are fully right, with the BiLSTM almost nine in ten. The three neural models are within about one point of each other on sentences; the BiLSTM is the best and also the smallest.", "Speaker: Elmir. The first model had only seen standard typing. When people type sh, or a for ə, it dropped to 82% and 59%. After training on all styles every style is above 97.5%, and English words are no longer broken. The price is small: 0.2 points on clean standard text. Seed reruns vary by 0.2 to 0.3 points on the hard styles, far below gains of 17 and 39 points.", "Speaker: Elmir. Generated test data is clean; real messages are not. So we also tested on 66 real chat messages one of us wrote, with hand-written corrections. The shipped model, the 4 MB file users actually run, gets 98.4% of words and 85% of messages fully right. For comparison, the existing open-source tool reached 42% of words on our Wikipedia validation set. The set is small, so we read it as a sanity check that synthetic results carry over, not as a ranking.", "Speaker: Elmir. We read every error. The biggest group is pairs where both spellings are real words, like yeni and yəni, the most frequent error in the real messages. To probe this, a teammate built a deliberately hard set of 107 sentences from confusable pairs: 64 come out fully right. The failures cluster in two places: imperative verbs such as dön, düş, uç, which are rare in encyclopedic and web text, and noun pairs like şal and sal. These are known weak points we plan to fix: conversational training data rich in imperatives, and a word-level language model to re-rank ambiguous pairs.", "Speaker: Elmir. Say plainly what does not work yet: these follow directly from the error analysis on the previous slide. Then three next steps, each tied to one limitation. Hand over to questions.", "Everyone. Thank the jury; each of us can take questions on any part."], stage=document.querySelector(".stage");
 const hud=document.querySelector(".hud"), bar=document.querySelector(".progress"), notes=document.querySelector(".notes");
 let h0=1;try{h0=parseInt(location.hash.slice(1))||1;}catch(e){}
 let i=Math.max(0,Math.min(S.length-1,h0-1));
