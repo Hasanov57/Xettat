@@ -1,0 +1,432 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\usepackage[safe]{tipa}
+\DeclareUnicodeCharacter{0259}{\textschwa}
+\newcommand{\schwa}{\textschwa}
+\newcommand{\az}[1]{\textit{#1}}
+
+\begin{document}
+
+\title{X\schwa ttat: On-Device Restoration of Azerbaijani Letters in English-Keyboard Text}
+
+\author{
+\IEEEauthorblockN{Asgarov, Elmir \quad Hasanov, Samir \quad Mammadaliyev, Ramil \quad Seyidov, Elmin}
+\IEEEauthorblockA{Team 14, M201 Deep Learning, Cohort II 2026\\
+AI Academy, National AI Center, Baku, Azerbaijan}
+}
+
+\maketitle
+
+\begin{abstract}
+Azerbaijani is widely typed on English keyboards, which drops the letters
+\schwa, \u{g}, \i, \"o, \"u, \c{c}, \c{s} and \.I and leaves readers to guess between
+real words such as \az{s\schwa h\schwa r} (morning) and \az{\c{s}\schwa h\schwa r} (city).
+We cast restoration as per-character tagging with three actions (keep, convert, delete the
+\az{h} of \az{sh}/\az{ch}/\az{gh}) and a masked argmax that makes it impossible for the model
+to invent letters. Training pairs are generated on the fly from 5.9M correctly written sentences
+(Wikipedia, HPLT web text, subtitles) in six typing styles, with a document-level, leak-free
+split fixed before any experiment. On 36,890 held-out Wikipedia sentences a 3.96M-parameter
+character BiLSTM restores 98.75\% of words and 88.95\% of whole sentences, against 96.66\% and
+71.85\% for a bigram baseline, and ties a fine-tuned ByT5-small encoder 55$\times$ its size
+(98.68\%, 88.43\%) while running 15$\times$ faster on a CPU. Training on many typing styles
+lifts accuracy on \az{sh}-style and \az{a}-for-\schwa{} input from 81.7\% and 58.5\% to 98.5\%
+and 97.5\%. Quantized to a 4.0~MB int8 ONNX file, the model runs inside the browser at 21~ms per
+sentence and restores 98.44\% of words in real chat messages. We ship it as a Chrome
+extension, a website and a Docker API, and we report its known failures: imperative verbs and
+noun pairs with two real spellings. Code, tracked runs and the deployment:
+\url{https://github.com/Hasanov57/Xettat} (tag \texttt{v1.0-final}).
+\end{abstract}
+
+\begin{IEEEkeywords}
+diacritics restoration, sequence labelling, BiLSTM, ByT5, Azerbaijani, on-device inference
+\end{IEEEkeywords}
+
+\section{Introduction}
+Azerbaijani uses a 32-letter Latin alphabet. Eight letters have no key on an English layout,
+so phones, work laptops and shared computers produce text such as \az{sabah seher gorusek}.
+Seven of the eight hide behind an ASCII stand-in (\az{e}$\to$\schwa, \az{i}$\to$\i,
+\az{o}$\to$\"o, \az{u}$\to$\"u, \az{c}$\to$\c{c}, \az{s}$\to$\c{s}, \az{g}$\to$\u{g}, plus
+\az{I}$\to$\.I), and users add their own habits: \az{sh}, \az{ch}, \az{gh} for \c{s}, \c{c},
+\u{g}; \az{a} for \schwa; a Soviet-era \az{w} for \c{s}; and English words mixed into the
+sentence. A dictionary of the most frequent spelling fixes most words but fails exactly where
+context matters: on our test set it leaves one sentence in three with an error
+(Table~\ref{tab:main}).
+
+We build X\schwa ttat (Track 3, industry product) to solve this end to end. Our contributions are:
+(i) a tagging formulation with three actions and a masked argmax that never changes letters it
+should not; (ii) a self-supervised data pipeline with six typing styles and a leak-free,
+document-level split over three domains; (iii) a controlled comparison of three model
+families under a 20~GB GPU budget, with seed replicates; (iv) an honest evaluation on held-out
+test sets, real messages and a team-built hard set of confusable words; and (v) a 4~MB model
+that runs on the user's device in a browser extension, a website and a Docker API.
+
+\section{Related Work}
+Diacritics restoration is an old instance of lexical ambiguity resolution: Yarowsky
+\cite{yarowsky1994} restored Spanish and French accents with decision lists over local and
+distant context. Later work used word n-grams and morphology, e.g.\ for Hungarian
+\cite{novak2015}. N\'aplava et al.\ \cite{naplava2018} showed that a character-level
+bidirectional RNN, combined with a language model and trained only on raw text, beats
+earlier systems on twelve languages; our tagger follows the same character-level idea but
+predicts actions instead of output characters. For Turkish, the closest language to ours,
+Adal{\i} and Eryi\u{g}it \cite{adali2014} combined a sequence classifier with a language model
+on social-media text, and \"Ozge et al.\ \cite{ozge2022} used a context-aware LSTM
+sequence-to-sequence model. Stankevi\v{c}ius et al.\ \cite{stankevicius2022} fine-tuned the
+byte-level ByT5 \cite{xue2022byt5} to correct diacritics and typos jointly across 13 languages.
+
+For Azerbaijani we found no published neural diacritics restorer with a public evaluation.
+The open \texttt{aztext} toolkit \cite{aztext} offers a \texttt{deasciify} function, which we
+evaluate as an external baseline, and Dashdamirli \cite{dashdamirli2023} studied
+sequence-to-sequence spelling correction. Neither handles the \az{sh}, \az{a}-for-\schwa{} and
+\az{w} habits, protects English words, or targets on-device use. Our project fills this gap
+and asks, under a small compute budget, whether a pretrained byte model is needed at all.
+
+\section{Method}
+\subsection{Task formulation}
+Let $x=x_1\dots x_T$ be the typed characters. For every position the model predicts an action
+$a_t\in\{\textsc{keep},\textsc{convert},\textsc{delete}\}$: \textsc{convert} maps a candidate
+letter to its Azerbaijani form (\az{e}$\to$\schwa, \az{s}$\to$\c{s}, \dots, and
+\az{a}$\to$\schwa), and \textsc{delete} removes an \az{h} that follows \az{s}, \az{c} or \az{g},
+so \az{sh} becomes \c{s}. Positions where no decision is possible (\az{r}, digits, spaces,
+letters already typed correctly) get the ignore label and do not enter the loss, which is the
+cross-entropy over the remaining positions. At inference we apply a \emph{masked argmax}: the
+logits of actions that are illegal for a character are set to $-10^9$, so an \az{r} can only be
+kept and an \az{h} can only be deleted after \az{s}/\az{c}/\az{g}. The output is therefore the
+input with only legal edits, a structural guarantee rather than a learned one. Because a
+wrong \az{a}$\to$\schwa{} is more annoying to users than a missed one, the shipped model adds a
+bias $b_a$ to the \textsc{convert} logit of \az{a}; $b_a=-1.5$ was chosen on validation data
+(Table~\ref{tab:abias}). An earlier version (v1) used a single binary output (convert or not)
+and therefore could not express \textsc{delete} or \az{a}$\to$\schwa.
+
+\subsection{Models}
+All models read the same 124-symbol character vocabulary and return $T\times3$ logits.
+\textbf{Character BiLSTM} \cite{hochreiter1997,graves2005}: a 128-d embedding, three
+bidirectional LSTM layers with 256 units per direction, dropout 0.2 and a linear layer
+from 512 to 3 (3.96M parameters). \textbf{Character Transformer} \cite{vaswani2017}: six
+pre-norm encoder layers, $d=256$, four heads, feed-forward 1024, learned positions up to 512
+(4.90M). \textbf{ByT5-small encoder} \cite{xue2022byt5}: the pretrained byte-level encoder with a
+linear tagging head (217.7M); a character's decision is read from the state of its first UTF-8
+byte.
+
+\subsection{Inference and product rules}
+Lines longer than 512 characters are cut into windows that overlap by 64 characters; each
+character takes the decision from the window in which it is farthest from an edge. Two
+deterministic steps surround the network and are reported separately: a \az{w}$\to$\c{s} rule
+before the model (Azerbaijani has no \az{w}), which skips URLs, e-mail addresses, @/\# tokens
+and English words; and a protected mask that leaves URLs, handles and 18,088 frequent English
+words untouched. The website also underlines likely abbreviations and typos with suggestions
+from a 362k-word frequency list \cite{norvig2009}; this is not part of the neural model and
+never edits text by itself.
+
+\section{Data and Experimental Setup}
+\subsection{Corpora, filtering and splits}
+We use three openly licensed sources (Table~\ref{tab:data}): Azerbaijani Wikipedia
+\cite{wikipedia2023}, the first three shards of HPLT~2.0 web text \cite{burchell2025hplt} and
+OpenSubtitles \cite{lison2016}. Text is NFC-normalised and split into sentences; we keep
+sentences of 15--400 characters that are at least 90\% Latin and contain at least 2\%
+Azerbaijani letters, and drop old-orthography (\"a) and Cyrillic text. Web and subtitle
+documents with fewer than 8\% Azerbaijani letters (normal text has 12--18\%) are dropped as
+already ``deasciified''; this removed 77\% of subtitle chunks, which illustrates how common the
+problem is.
+
+\begin{table}[t]
+\centering
+\caption{Corpora (sentences). Splits are by document hash, fixed before training.}
+\label{tab:data}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lrrrrl@{}}
+\toprule
+Source & Docs & Train & Val & Test & Licence\\
+\midrule
+Wikipedia & 196,158 & 3,019,454 & 34,476 & 36,890 & CC BY-SA\\
+HPLT 2.0 web & 358,505 & 3,000,000\textsuperscript{a} & 85,748 & 100,626 & CC0\\
+Subtitles & 698\textsuperscript{b} & 80,932 & 1,879 & 1,660 & research\\
+\midrule
+Merged (\texttt{data/mix}) & & $\approx$5.9M & 6,000 & per source & \\
+\bottomrule
+\end{tabular}}\\[2pt]
+\textsuperscript{a}capped. \textsuperscript{b}200-line chunks.
+\end{table}
+
+Splits are made per \emph{document}: a SHA-1 hash of the seeded document id assigns about
+98/1/1\% to train/validation/test (96/2/2\% for subtitles), so sentences from one article never
+appear on both sides. Within each source, training sentences that also occur in validation or
+test are removed. When the sources are merged, every training sentence that occurs in
+\emph{any} source's validation or test set is removed; this took out about 136k web sentences,
+mostly copies of Wikipedia. All tuning used validation data; the test sets were read once, in
+a single job, after all choices were frozen.
+
+\subsection{Self-supervised pairs and typing styles}
+Correct text is free labelled data: we strip the diacritics and the original sentence becomes
+the target. Pairs are generated freshly at every training step, so the model never sees the
+same corrupted sentence twice. For v2, 40\% of sentences use the standard style, 25\%
+\az{sh}/\az{ch}/\az{gh} (80\% of \c{s}/\c{c}/\u{g}), 15\% \az{a} for \schwa{} (80\% of \schwa)
+and 20\% a mix; in addition 30\% keep some letters already correct (ignored in the loss), 15\%
+get one or two English words inserted (labelled \textsc{keep}) and 5\% are upper-cased with
+Azerbaijani casing rules (\az{i}$\to$\.I). A unit test checks on 300 random pairs that applying
+the labels to the input reproduces the target exactly.
+
+\subsection{Training}
+We trained on an NVIDIA A100 MIG slice (2g.20gb) shared by our section. All runs use AdamW
+\cite{loshchilov2019} (weight decay 0.01), linear warm-up followed by cosine decay to 5\% of the
+peak rate, gradient clipping at 1.0, bf16 mixed precision \cite{micikevicius2018}, validation
+every 2,000 steps and early stopping on validation word accuracy (patience 6; 5 for ByT5).
+BiLSTM: batch 256, learning rate $2\times10^{-3}$, 60k steps (v1) or 100k (mix, v2);
+Transformer: batch 128, $5\times10^{-4}$, 80k; ByT5: batch 32, $10^{-4}$, 40k with gradient
+checkpointing \cite{chen2016}, which cut its peak memory to 6.6~GB. Jobs stop after 7~h~45~min,
+save the full state and requeue themselves; the final BiLSTM (v2) trained for 5~h~09~min and
+peaked at 1.1~GB. Every headline run reached its step budget, with the best checkpoint in the
+last 10\% of training. The two final setups (\texttt{bilstm\_mix}, \texttt{bilstm\_v2}) were
+retrained with seeds 43 and 44.
+
+\subsection{Metrics and baselines}
+\emph{Word accuracy} counts words that contain at least one candidate letter (others cannot be
+wrong) and are restored exactly; \emph{sentence accuracy} requires the whole sentence to match.
+We also report the share of correctly typed Azerbaijani letters that a system corrupts (zero
+for every neural model, by construction), the share of English words changed, and CPU latency
+with one thread and one sentence at a time. Baselines, fitted on the training split, are
+\emph{identity}, \emph{word frequency} (most frequent diacritised form of each stripped word)
+and \emph{bigram} (the previous word disambiguates ambiguous forms); \texttt{aztext}
+\cite{aztext} is an external baseline.
+
+\section{Results}
+\subsection{Main comparison}
+Table~\ref{tab:main} gives the held-out Wikipedia test results. All neural models cut word
+errors by about a factor of three against the bigram baseline and raise fully correct
+sentences from 72\% to 88--89\%. The three families lie within 0.12 points of word accuracy, a
+gap of the same size as the seed-to-seed spread we measured (Table~\ref{tab:seeds}); we
+therefore treat them as tied. The BiLSTM is the smallest and 15$\times$ faster than ByT5, which
+is why we ship it. Fig.~\ref{fig:training}(a) shows that ByT5 learns fastest per example but
+was still improving when its budget ended; with more compute it might pull ahead slightly.
+
+\begin{table}[t]
+\centering
+\caption{Held-out Wikipedia test set (36,890 sentences). Latency: PyTorch, 1 CPU thread.}
+\label{tab:main}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+System & Params & Word \% & Sent.\ \% & Ambig.\ \% & ms/sent\\
+\midrule
+Identity & -- & 31.71 & 0.00 & -- & --\\
+\texttt{aztext} (val) \cite{aztext} & -- & 41.85 & 0.59 & -- & --\\
+Word frequency & -- & 96.05 & 67.42 & 97.89 & --\\
+Bigram & -- & 96.66 & 71.85 & 98.80 & --\\
+\midrule
+Char Transformer & 4.90M & 98.63 & 87.90 & 99.00 & 21.3\\
+ByT5-small encoder & 217.7M & 98.68 & 88.43 & 99.04 & 683.1\\
+Char BiLSTM v1 & 3.96M & \textbf{98.75} & \textbf{88.95} & \textbf{99.08} & 44.0\\
+\midrule
+BiLSTM mix (3 domains) & 3.96M & 98.66 & 88.34 & 99.00 & 44.2\\
+BiLSTM v2 (final) & 3.96M & 98.50 & 87.15 & 98.92 & 43.7\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_training.pdf}
+\caption{Validation word accuracy during training; dots mark the best checkpoint. (a) Model
+families on Wikipedia validation; ByT5 was validated on the first 2,000 of the same sentences,
+which reads about 0.4 points high. (b, c) Seed replicates of the two final setups on their
+mixed-style and mixed-domain validation sets.}
+\label{fig:training}
+\end{figure*}
+
+\subsection{Robustness to typing styles and domains}
+The v1 model, trained on standard stripping only, collapses when users type \az{sh} or
+\az{a} for \schwa{} (Fig.~\ref{fig:styles}, Table~\ref{tab:styles}); by construction its binary
+output cannot delete the \az{h} or convert an \az{a}. The v2 model keeps 97.5--98.7\% on every
+style, stops breaking inserted English words (5.7\%$\to$0.0\%), and pays 0.22 points on clean
+standard text. Adding web and subtitle data (\texttt{bilstm\_mix}) gives the best web and
+subtitle results (Table~\ref{tab:domains}); v2, which also uses the mixed data, is within 0.14
+points of it on both.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_styles.pdf}
+\caption{Test word accuracy by typing style (5,000 sentences each) and on 66 real messages:
+binary v1 against the 3-class, multi-style v2.}
+\label{fig:styles}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Typing styles, test (5,000 sentences each): word / sentence \%. ``English'': share of
+inserted English words changed. The \az{w} style is solved by the rule for every model.}
+\label{tab:styles}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Model & standard & \az{sh/ch/gh} & \az{a} for \schwa & mixed & English\\
+\midrule
+BiLSTM v1 & 98.80/89.3 & 81.66/20.9 & 58.53/5.5 & 78.51/17.8 & 5.71\%\\
+Transformer & 98.66/88.2 & 81.59/20.8 & 58.46/5.5 & 78.46/17.7 & 5.51\%\\
+ByT5 & 98.73/88.5 & 81.64/20.7 & 58.50/5.4 & 78.51/17.7 & 5.66\%\\
+BiLSTM mix & 98.69/88.5 & 81.60/20.7 & 58.45/5.3 & 78.46/17.7 & 5.18\%\\
+BiLSTM v2 & 98.58/87.6 & \textbf{98.50/86.3} & \textbf{97.53/79.3} & \textbf{98.19/84.2} & \textbf{0.00\%}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Other domains and real messages: word / sentence \%.}
+\label{tab:domains}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Model & Web (100,626) & Subtitles (1,660) & Real (66 msgs)\\
+\midrule
+Identity & -- & -- & 34.38 / 0.0\\
+BiLSTM v1 & 98.69 / 88.6 & 98.45 / 93.3 & 97.01 / 75.8\\
+Transformer & 98.57 / 87.7 & 98.21 / 92.3 & 96.61 / 66.7\\
+ByT5 & 98.71 / 89.0 & 98.36 / 93.0 & 97.27 / 72.7\\
+BiLSTM mix & \textbf{98.95 / 91.1} & \textbf{99.05 / 96.0} & 97.79 / 78.8\\
+BiLSTM v2 & 98.81 / 89.9 & 99.01 / 95.6 & 98.31 / 83.3\\
+v2 shipped (int8, $b_a{=}{-}1.5$) & 98.82 / 90.0 & 99.01 / 95.7 & \textbf{98.44 / 84.8}\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Real messages}
+A team member contributed 66 chat messages (837 words) typed on an English keyboard during the
+project; the corrected versions were written by hand without the model. The shipped model
+restores 98.44\% of words and 84.8\% of messages exactly and changes no English word, while
+the earlier models change one English word in five (Table~\ref{tab:domains}). The set is small
+and from one writer, so its 95\% interval on message accuracy is about $\pm$9 points; we read it
+as evidence that the synthetic results carry over to real text (validation $\approx$98.5\%),
+not as a ranking of models.
+
+\subsection{Seeds, the $a$-bias and quantization}
+Table~\ref{tab:seeds} shows the seed spread. On standard text the result does not depend on the
+seed ($\pm$0.01); on the hard styles it varies by 0.2--0.3 points, and the shipped seed-42 run is
+the best of three there, so its style numbers are slightly optimistic. Both are far below the
+v1$\to$v2 gains of 17 and 39 points.
+Table~\ref{tab:abias} shows the validation sweep for $b_a$: $-1.5$ halves false \az{a}$\to$\schwa{}
+conversions on standard text at a cost of 0.16 points on the \az{a} style. Dynamic int8
+quantization \cite{jacob2018} with ONNX Runtime \cite{onnxruntime} shrinks the model from 15.9 to
+4.0~MB and leaves 99.95\% of decisions unchanged on validation (our acceptance threshold was
+99.9\%); on every test set the shipped model is within 0.06 points of the fp32 model, except the
+expected $-$0.16 on the \az{a} style.
+
+\begin{table}[t]
+\centering
+\caption{Seed replicates, validation word accuracy \%. SD: sample standard deviation.}
+\label{tab:seeds}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Setup / set & s42 & s43 & s44 & mean $\pm$ SD\\
+\midrule
+mix, mixed-domain val & 98.89 & 98.93 & 98.83 & 98.88 $\pm$ 0.05\\
+v2, mixed-style val & 98.78 & 98.57 & 98.55 & 98.63 $\pm$ 0.13\\
+v2, standard & 98.54 & 98.56 & 98.56 & 98.55 $\pm$ 0.01\\
+v2, \az{sh/ch/gh} & 98.83 & 98.48 & 98.46 & 98.59 $\pm$ 0.21\\
+v2, \az{a} for \schwa & 97.92 & 97.45 & 97.47 & 97.61 $\pm$ 0.26\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Choosing $b_a$ on validation (int8, 2,000 sentences per style): word \% / share of
+correct \az{a} wrongly turned into \schwa.}
+\label{tab:abias}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+$b_a$ & standard & \az{sh/ch/gh} & \az{a} for \schwa & mixed\\
+\midrule
+0.0 & 98.65 / 0.10 & 98.90 / 0.08 & 97.95 / 0.46 & 98.45 / 0.27\\
+$-$1.0 & 98.65 / 0.08 & 98.91 / 0.07 & 97.82 / 0.33 & 98.37 / 0.19\\
+$\mathbf{-1.5}$ & 98.66 / 0.05 & 98.91 / 0.05 & 97.79 / 0.29 & 98.34 / 0.17\\
+$-$3.0 & 98.68 / 0.03 & 98.92 / 0.03 & 97.36 / 0.22 & 98.13 / 0.10\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion and Limitations}
+\textbf{Why a small BiLSTM is enough.} The decision for a letter depends mostly on its own word
+and one or two neighbours, which a bidirectional LSTM models efficiently; with millions of
+self-labelled sentences, pretraining adds little. ByT5 was also budget-limited (40k steps at
+batch 32 versus 100k at batch 256), so the tie is a statement about this compute envelope.
+
+\textbf{Error analysis and known weak points.} Most remaining errors involve words whose two
+spellings are both real. In the real messages the most frequent is \az{yeni}/\az{y\schwa ni}
+(4 of 66 messages). Other recurring cases are English stems with Azerbaijani suffixes
+(\az{teammatelere}), lower-case abbreviations (\az{gpu}$\to$\az{gp\"u}) and very short sentences
+(\az{sabah seher gorusek}). To probe this, a team member built a deliberately hard set of 107
+sentences from confusable pairs. The shipped model restores 64 of them fully; we reproduced all
+44 word errors in the other 43. They fall into two groups: \emph{imperative verbs} (21 errors:
+\az{d\"on}$\to$\az{don}, \az{d\"u\c{s}}$\to$\az{du\c{s}}, \az{u\c{c}}$\to$\az{\"u\c{c}},
+\az{\"ol}$\to$\az{ol}, \az{s\"on}$\to$\az{son}), which are rare in encyclopedic and web text, and
+\emph{noun and adjective pairs} (23 errors: \az{\c{s}al}/\az{sal}, \az{yas}/\az{ya\c{s}},
+\az{sac}/\az{sa\c{c}}, \az{ac{\i}q}/\az{a\c{c}{\i}q}). In 33 of the 44 errors the model's
+probability for its wrong choice exceeds 0.9, so a confidence warning would not catch them. The
+set was chosen adversarially and does not estimate everyday accuracy, but it shows where the
+model is blind. These are known weak points that we plan to fix with conversational training
+data rich in imperatives and a word-level language model that re-ranks ambiguous pairs.
+
+\textbf{Other limitations.} The real-message set is small and from a single writer. Subtitle
+splits are by 200-line chunk rather than by film. Model families were trained with one seed
+each. The \az{w} rule and the typo suggestions are hand-designed, not learned.
+
+\section{Deployment}
+The BiLSTM is exported to ONNX (opset 17, dynamic batch and length) and quantized to int8. The
+same 4~MB file and the same decision code, implemented in Python and JavaScript and kept equal
+by parity tests, run in three products. A \emph{Chrome extension} (Manifest V3) restores the
+selected text in any field with Ctrl+Shift+Space; the model runs in an offscreen document with
+onnxruntime-web, needs no host permissions and makes no network requests. Because the Chrome
+Web Store does not accept developers from Azerbaijan, it is distributed as a download from the
+\emph{website} \url{https://xettat.vercel.app}, which also hosts a live demo; its
+Content-Security-Policy forbids connections to other origins, so typed text cannot leave the
+page. A \emph{Docker API} (FastAPI, CPU only, model inside the image) serves \texttt{/restore}
+and \texttt{/restore/batch}. On an 8-core laptop the browser needs 21.3~ms per sentence (p95
+35.4~ms) and loads the model in 0.29~s; the API needs 5.4~ms per sentence on one thread. GitHub
+Actions run lint, about 100 Python and 49 JavaScript tests on every push and build and smoke-test
+the Docker image. \texttt{scripts/reproduce.sh} regenerates the data with fixed seeds and reruns
+the full held-out evaluation.
+
+\section{Conclusion}
+Framing diacritics restoration as masked per-character tagging gives a model that cannot invent
+letters, trains on free labels, and fits a 4~MB file. Under a 20~GB GPU budget a 3.96M-parameter
+BiLSTM matches a 217.7M-parameter pretrained encoder; the largest gains came from data and task
+design (typing styles, three actions, leak-free domains), not from model size. X\schwa ttat restores
+98.5\% of words on held-out text and on real messages, runs on the user's own device, and has
+clearly identified failure modes to address next.
+
+\section*{Tools and Acknowledgements}
+We thank the AI Academy MLOps team for the A100 slice and the Slurm setup. We used PyTorch,
+Hugging Face \texttt{transformers}/\texttt{datasets}, ONNX Runtime, FastAPI, Docker, GitHub
+Actions and Vercel. \textbf{AI-assistance disclosure:} we used Anthropic's Claude substantially
+throughout the project: to draft and review code (data pipeline, models, training loop,
+evaluation, browser extension, website, API), to design experiments, to analyse results, and to
+draft this paper and the slides. All experiments were run by the team on the course hardware;
+every number in this paper comes from the logged runs in the repository (\texttt{runs/},
+\texttt{docs/RESULTS\_LOG.md}), and each member has reviewed and can explain the module they own
+and how it connects to the others.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

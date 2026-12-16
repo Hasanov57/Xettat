@@ -44,3 +44,12 @@ dist/
 # the website ships its own copy of the int8 model + runtime (served by Vercel)
 !web/model/model.int8.onnx
 web/model/model.onnx
+
+# --- latex build ---
+report/*.aux
+report/*.log
+report/*.out
+report/*.bbl
+report/*.blg
+report/*.fls
+report/*.fdb_latexmk
