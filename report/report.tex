@@ -404,8 +404,9 @@ page. A \emph{Docker API} (FastAPI, CPU only, model inside the image) serves \te
 and \texttt{/restore/batch}. On an 8-core laptop the browser needs 21.3~ms per sentence (p95
 35.4~ms) and loads the model in 0.29~s; the API needs 5.4~ms per sentence on one thread. GitHub
 Actions run lint, about 100 Python and 49 JavaScript tests on every push and build and smoke-test
-the Docker image. \texttt{scripts/reproduce.sh} regenerates the data with fixed seeds and reruns
-the full held-out evaluation.
+the Docker image. \texttt{scripts/reproduce.sh} is the single entry point: from a clean checkout it rebuilds the
+seeded Wikipedia split and re-evaluates the shipped model in the repository, matching Table~\ref{tab:domains};
+on the course server, with the checkpoints, it reruns the full held-out evaluation behind every table.
 
 \section{Conclusion}
 Framing diacritics restoration as masked per-character tagging gives a model that cannot invent

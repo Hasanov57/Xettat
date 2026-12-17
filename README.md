@@ -74,14 +74,31 @@ cd web && node --test tests/*.test.mjs   # JavaScript tests (core, extension, we
 
 ## Data, training, reproduction
 
+**One command, from a clean checkout** (CPU is enough, no checkpoints needed):
+
 ```bash
-python -m xettat.data.prepare --source wiki --out data/processed --seed 42      # + hplt, opensubs, mix
-sbatch slurm/train.sbatch configs/bilstm_v2.yaml bilstm_v2                       # train
-bash scripts/reproduce.sh                                                       # all reported numbers, one command
+pip install -r requirements.txt && pip install -e .
+bash scripts/reproduce.sh
 ```
 
-`reproduce.sh` prepares the seeded data splits if they are missing, evaluates every model in `runs/HEADLINE` on all
-test sets and writes `report/tables/results.md`. Server walkthrough (Azerbaijani): [`docs/SERVER_GUIDE_AZ.md`](docs/SERVER_GUIDE_AZ.md).
+Without the team's checkpoints, `reproduce.sh` downloads the Azerbaijani Wikipedia dump (`wikimedia/wikipedia`,
+`20231101.az`, via Hugging Face `datasets`), rebuilds the seeded document-level split, evaluates the shipped int8 model
+in `web/model/` on the held-out Wikipedia test set (36,890 sentences) and on the 66 real messages in
+`data/real_test/`, and checks the result against the committed numbers in `runs/bilstm_v2_shipped/`
+(98.51% / 87.12% and 98.44% / 84.85% word / sentence accuracy).
+
+**Every table in the paper** (on the course server, where the checkpoints are in `/data/teams/team14/checkpoints`):
+the same `bash scripts/reproduce.sh` also prepares HPLT 2.0 (`HPLT/HPLT2.0_cleaned`, `azj_Latn`, first 3 shards) and
+OpenSubtitles (OPUS v2024) if missing, merges them leak-free, evaluates every model in `runs/HEADLINE` on all test
+sets and writes `report/tables/results.md`. To retrain instead of using a checkpoint:
+
+```bash
+python -m xettat.data.prepare --source wiki --out data/processed --seed 42      # + hplt, opensubs, mix
+sbatch slurm/train.sbatch configs/bilstm_v2.yaml bilstm_v2                       # or: python -m xettat.train --config ... --run-id ...
+```
+
+Tracked runs: every run's config, metric log (`metrics.jsonl`), final results and error samples are in `runs/`, Slurm
+logs in `logs/`. Server walkthrough (Azerbaijani): [`docs/SERVER_GUIDE_AZ.md`](docs/SERVER_GUIDE_AZ.md).
 
 ## API (Docker)
 
